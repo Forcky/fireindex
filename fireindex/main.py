@@ -118,7 +118,7 @@ def main(argv=None):
     text = captions.build(final, results, scores, cfg)
     args.out.mkdir(parents=True, exist_ok=True)
     png = args.out / "gauge.png"
-    gauge.render(final.score, local.strftime("%a %-d %b %Y"), png)
+    gauge.render(final.score, f"{local:%a} {local.day} {local:%b %Y}", png)  # no %-d: Windows lacks it
     (args.out / "caption.txt").write_text(text + "\n", encoding="utf-8")
     (args.out / "summary.json").write_text(json.dumps({
         "date": today.isoformat(), "score": final.score, "band": final.band,
