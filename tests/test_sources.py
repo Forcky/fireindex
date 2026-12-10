@@ -110,3 +110,22 @@ def test_breaches(cfg, run_utc):
 
     with pytest.raises(SourceError):
         breaches.compute(entries[:2], current, baseline, cfg)  # history too short for a baseline
+
+
+def test_affected_people_takes_largest_alternative():
+    from fireindex.sources.breaches import affected_people
+    text = ("Database holds about 14 million Australian member and customer records (company figure); "
+            "seller claims 10.3 million customers (claimed, unverified)")
+    assert affected_people(text) == 14_000_000
+
+
+def test_sensitive_ignores_denials_and_substrings(cfg):
+    from fireindex.sources.breaches import sensitive_hits
+    b = cfg["breaches"]
+    assert sensitive_hits("Customer data was limited to names. It says no banking, card or identity "
+                          "document data was involved.", b) == []
+    assert sensitive_hits("Woolworths says cyber criminals accessed records; card, bank and password "
+                          "data were not affected.", b) == []
+    assert sensitive_hits("PetSure, which handles claims for Medibank, confirmed access.", b) == []
+    assert sensitive_hits("Passport numbers and Medicare details were taken.", b) == ["passport", "medicare"]
+    assert sensitive_hits("Banking details exposed.\n\nSector: Health · Type: x", b) == ["bank"]

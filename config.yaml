@@ -46,9 +46,11 @@ breaches:
     - [10000000, 6]
   undisclosed_points: 1.5    # "Not disclosed" or no count given
   sensitive_multiplier: 2    # description mentions any keyword below
+  # Matched at the start of a word, in sentences that don't deny it ("were not accessed")
   sensitive_keywords: [passport, licence, license, medicare, tax file, TFN, health, medical,
                        pathology, test results, card details, credit card, bank, biometric,
-                       identity document, ID document, visa, centrelink, criminal]
+                       identity document, ID document, visa, centrelink, criminal record,
+                       criminal history]
   claimed_multiplier: 0.75   # attacker claim, not yet confirmed
   mega_people: 5000000       # any single breach this big sets the signal to 10
 

@@ -40,7 +40,21 @@ COUNT = re.compile(
 
 
 def affected_people(text):
-    """Sum the people/record counts in an "Affected" string. None if none found."""
+    """People/record count from an "Affected" string. None if none found.
+
+    Counts within one clause are added ("5 million customers and 335,000 staff").
+    Clauses split by ";" are alternative figures for the same data (company
+    figure; attacker's claim), so the largest clause wins rather than adding up.
+    """
+    best = None
+    for clause in (text or "").split(";"):
+        n = _clause_people(clause)
+        if n is not None and (best is None or n > best):
+            best = n
+    return best
+
+
+def _clause_people(text):
     total, found = 0, False
     for num, unit, in ((m.group(1), (m.group(2) or "").lower()) for m in COUNT.finditer(text or "")):
         try:
@@ -61,6 +75,30 @@ def _field(desc, name):
     return m.group(1).strip() if m else ""
 
 
+NEGATION = re.compile(r"\b(not|no|never|without|nor|wasn't|weren't|isn't|aren't|none)\b", re.I)
+SENTENCE = re.compile(r"(?<=[.!?;])\s+|\n+")
+
+
+def sensitive_hits(description, bcfg):
+    """Sensitive keywords found in the description, ignoring sentences that deny
+    them ("card details were not accessed"). Keywords match at the start of a
+    word, so "bank" finds "banking" but not "Medibank"."""
+    text = re.sub(r"<[^>]+>", " ", description or "")
+    text = text.split("Sector:")[0]  # the metadata line isn't about the data taken
+    hits = []
+    for sentence in SENTENCE.split(text):
+        if NEGATION.search(sentence):
+            continue
+        for kw in bcfg["sensitive_keywords"]:
+            if kw not in hits and re.search(r"\b" + re.escape(kw), sentence, re.I):
+                hits.append(kw)
+    return hits
+
+
+def is_sensitive(description, bcfg):
+    return bool(sensitive_hits(description, bcfg))
+
+
 def impact(entry, bcfg):
     """Points for one breach."""
     people = entry["people"]
@@ -71,8 +109,7 @@ def impact(entry, bcfg):
         for threshold, p in bcfg["size_points"]:
             if people >= threshold:
                 pts = float(p)
-    text = (entry["description"] or "").lower()
-    if any(k.lower() in text for k in bcfg["sensitive_keywords"]):
+    if is_sensitive(entry["description"], bcfg):
         pts *= bcfg["sensitive_multiplier"]
     if entry["status"] == "claimed":
         pts *= bcfg["claimed_multiplier"]
