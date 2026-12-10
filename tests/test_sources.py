@@ -129,3 +129,18 @@ def test_sensitive_ignores_denials_and_substrings(cfg):
     assert sensitive_hits("PetSure, which handles claims for Medibank, confirmed access.", b) == []
     assert sensitive_hits("Passport numbers and Medicare details were taken.", b) == ["passport", "medicare"]
     assert sensitive_hits("Banking details exposed.\n\nSector: Health · Type: x", b) == ["bank"]
+
+
+def test_subset_count_with_undisclosed_total_is_undisclosed():
+    from fireindex.sources.breaches import affected_people
+    assert affected_people("Total not disclosed; bank account or card details of 53 patients") is None
+
+
+def test_org_name_does_not_trigger_keywords(cfg):
+    from fireindex.sources.breaches import sensitive_hits
+    b = cfg["breaches"]
+    desc = "4Cyte Pathology is investigating. There is no evidence patient test results were accessed."
+    assert sensitive_hits(desc, b, "4Cyte Pathology") == []
+    assert sensitive_hits("Estia Health (aged care) says 15,000 files were taken.", b,
+                          "Estia Health (aged care)") == []
+    assert sensitive_hits("Estia Health says health records were taken.", b, "Estia Health") == ["health"]

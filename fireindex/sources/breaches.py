@@ -46,8 +46,12 @@ def affected_people(text):
     Clauses split by ";" are alternative figures for the same data (company
     figure; attacker's claim), so the largest clause wins rather than adding up.
     """
+    clauses = (text or "").split(";")
+    # "Total not disclosed; card details of 53 patients": the count is only a subset
+    if any(re.match(r"\s*(total\s+)?(not disclosed|undisclosed|unknown)", c, re.I) for c in clauses):
+        return None
     best = None
-    for clause in (text or "").split(";"):
+    for clause in clauses:
         n = _clause_people(clause)
         if n is not None and (best is None or n > best):
             best = n
@@ -79,12 +83,17 @@ NEGATION = re.compile(r"\b(not|no|never|without|nor|wasn't|weren't|isn't|aren't|
 SENTENCE = re.compile(r"(?<=[.!?;])\s+|\n+")
 
 
-def sensitive_hits(description, bcfg):
+def sensitive_hits(description, bcfg, org=""):
     """Sensitive keywords found in the description, ignoring sentences that deny
     them ("card details were not accessed"). Keywords match at the start of a
     word, so "bank" finds "banking" but not "Medibank"."""
     text = re.sub(r"<[^>]+>", " ", description or "")
     text = text.split("Sector:")[0]  # the metadata line isn't about the data taken
+    if org:  # "Estia Health" or "4Cyte Pathology" says nothing about the data taken
+        base = re.sub(r"\s*\(.*?\)", "", org).strip()
+        for name in {org, base}:
+            if name:
+                text = re.sub(re.escape(name), " ", text, flags=re.I)
     hits = []
     for sentence in SENTENCE.split(text):
         if NEGATION.search(sentence):
@@ -95,8 +104,8 @@ def sensitive_hits(description, bcfg):
     return hits
 
 
-def is_sensitive(description, bcfg):
-    return bool(sensitive_hits(description, bcfg))
+def is_sensitive(description, bcfg, org=""):
+    return bool(sensitive_hits(description, bcfg, org))
 
 
 def impact(entry, bcfg):
@@ -109,7 +118,7 @@ def impact(entry, bcfg):
         for threshold, p in bcfg["size_points"]:
             if people >= threshold:
                 pts = float(p)
-    if is_sensitive(entry["description"], bcfg):
+    if is_sensitive(entry["description"], bcfg, entry.get("org", "")):
         pts *= bcfg["sensitive_multiplier"]
     if entry["status"] == "claimed":
         pts *= bcfg["claimed_multiplier"]
