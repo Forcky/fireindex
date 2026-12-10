@@ -6,7 +6,7 @@ from dataclasses import dataclass, field
 
 from .gauge import band_for
 
-SIGNALS = ("kev", "ransomware", "acsc", "nvd")
+SIGNALS = ("kev", "ransomware", "breaches", "acsc", "nvd")
 
 
 class TooManyFailures(RuntimeError):

@@ -1,9 +1,10 @@
 """Build the Slack caption (mrkdwn)."""
 
-SHORT = {"kev": "KEV", "ransomware": "ransomware.live", "acsc": "ACSC", "nvd": "NVD"}
+SHORT = {"kev": "KEV", "ransomware": "ransomware.live", "breaches": "breach tracker", "acsc": "ACSC", "nvd": "NVD"}
 LABEL = {
     "kev": "Exploited in the wild",
     "ransomware": "Ransomware tempo",
+    "breaches": "Aussie breaches",
     "acsc": "Local alarm",
     "nvd": "Critical CVEs",
 }
@@ -21,6 +22,14 @@ def _names(items, n, fmt=lambda it: esc(it.title)):
     return ", ".join(shown)
 
 
+def _people(n):
+    if n >= 1_000_000:
+        return f"{n / 1_000_000:.1f}M".replace(".0M", "M")
+    if n >= 1_000:
+        return f"{n // 1_000}K"
+    return str(n)
+
+
 def _plural(n, one, many=None):
     return f"{n} {one if n == 1 else (many or one + 's')}"
 
@@ -33,7 +42,7 @@ def build(final, results, scores, cfg):
         head += " (" + ", ".join(f"{SHORT[u]} unavailable" for u in final.unavailable) + ")"
     lines = [head]
 
-    for name in ("kev", "ransomware", "acsc", "nvd"):
+    for name in ("kev", "ransomware", "breaches", "acsc", "nvd"):
         r, s = results.get(name), scores.get(name)
         if r is None or s is None:
             lines.append(f"• {LABEL[name]}: unavailable")
@@ -50,6 +59,12 @@ def build(final, results, scores, cfg):
         elif name == "ransomware":
             body = _plural(r.extra.get("posts", 0), "victim post")
             body += f" ({r.extra.get('home', 0)} {r.extra.get('home_country', 'AU')})"
+        elif name == "breaches":
+            body = _plural(r.extra.get("breaches", 0), "breach", "breaches") + " reported"
+            if r.extra.get("people"):
+                body += f", {_people(r.extra['people'])} people"
+            if r.items:
+                body += f" ({_names(r.items, n)})"
         elif name == "acsc":
             if not r.items:
                 body = "no ACSC alerts or advisories"

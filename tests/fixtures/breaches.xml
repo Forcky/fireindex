@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Australian Data Breach Tracker</title>
+    <link>https://ironsights.com.au/australian-data-breach-tracker</link>
+    <description>Australian data breaches</description>
+    <item>
+      <title>4WD Supacentre — Confirmed</title>
+      <link>https://ironsights.com.au/australian-data-breach-tracker</link>
+      <guid isPermaLink="false">breach:0001</guid>
+      <pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate>
+      <description><![CDATA[The company says card details, names, postal and email addresses and phone numbers were taken.<br>Sector: Retail &amp; consumer · Threat actor: Unknown · Type: Unauthorised access · Affected: Not disclosed · Source: iTnews]]></description>
+      <category>Retail &amp; consumer</category>
+      <category>confirmed</category>
+    </item>
+    <item>
+      <title>Australia Post — Confirmed</title>
+      <link>https://ironsights.com.au/australian-data-breach-tracker</link>
+      <guid isPermaLink="false">breach:0002</guid>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 GMT</pubDate>
+      <description><![CDATA[Customer data was limited to names, addresses and emails.<br>Sector: Transport &amp; logistics · Threat actor: Unknown · Type: Unauthorised access · Affected: About 5 million customers and 335,000 current and former staff (company figures) · Source: Cyber Daily]]></description>
+      <category>Transport &amp; logistics</category>
+      <category>confirmed</category>
+    </item>
+    <item>
+      <title>Example Pathology — Investigating</title>
+      <link>https://ironsights.com.au/australian-data-breach-tracker</link>
+      <guid isPermaLink="false">breach:0003</guid>
+      <pubDate>Mon, 30 Nov 2026 00:00:00 GMT</pubDate>
+      <description><![CDATA[Group claims to hold pathology test results.<br>Sector: Healthcare · Threat actor: ExampleGroup · Type: Data theft · Affected: Claimed: about 350 staff records and about 11,500 laboratory request rows · Source: DeXpose]]></description>
+      <category>Healthcare</category>
+      <category>investigating</category>
+    </item>
+    <item>
+      <title>Old Council — Claimed</title>
+      <link>https://ironsights.com.au/australian-data-breach-tracker</link>
+      <guid isPermaLink="false">breach:0004</guid>
+      <pubDate>Fri, 02 Oct 2026 00:00:00 GMT</pubDate>
+      <category>Government</category>
+      <category>claimed</category>
+    </item>
+  </channel>
+</rss>

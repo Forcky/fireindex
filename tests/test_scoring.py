@@ -68,34 +68,34 @@ def test_acsc_rule(cfg):
 
 
 def test_weighted_sum(cfg):
-    f = combine({"kev": 8.2, "ransomware": 6.1, "acsc": 3.0, "nvd": 4.4}, cfg)
-    # 0.35*8.2 + 0.30*6.1 + 0.20*3 + 0.15*4.4 = 2.87 + 1.83 + 0.6 + 0.66 = 5.96
-    assert f.score == 6.0
+    f = combine({"kev": 8.2, "ransomware": 6.1, "breaches": 5.0, "acsc": 3.0, "nvd": 4.4}, cfg)
+    # 0.30*8.2 + 0.25*6.1 + 0.15*5 + 0.15*3 + 0.15*4.4 = 2.46 + 1.525 + 0.75 + 0.45 + 0.66 = 5.845
+    assert f.score == 5.8
     assert f.band == "Running hot"
     assert f.unavailable == []
 
 
 def test_one_failure_renormalises(cfg):
-    f = combine({"kev": None, "ransomware": 5.0, "acsc": 5.0, "nvd": 5.0}, cfg)
+    f = combine({"kev": None, "ransomware": 5.0, "breaches": 5.0, "acsc": 5.0, "nvd": 5.0}, cfg)
     assert f.score == 5.0
     assert f.unavailable == ["kev"]
     assert sum(f.weights_used.values()) == pytest.approx(1.0)
-    assert f.weights_used["ransomware"] == pytest.approx(0.30 / 0.65)
-    f = combine({"kev": 10.0, "ransomware": 0.0, "acsc": None, "nvd": 0.0}, cfg)
-    assert f.score == pytest.approx(round(10 * 0.35 / 0.80, 1))
+    assert f.weights_used["ransomware"] == pytest.approx(0.25 / 0.70)
+    f = combine({"kev": 10.0, "ransomware": 0.0, "breaches": 0.0, "acsc": None, "nvd": 0.0}, cfg)
+    assert f.score == pytest.approx(round(10 * 0.30 / 0.85, 1))
 
 
 def test_two_failures_raise(cfg):
     with pytest.raises(TooManyFailures):
-        combine({"kev": None, "ransomware": None, "acsc": 5.0, "nvd": 5.0}, cfg)
+        combine({"kev": None, "ransomware": None, "breaches": 5.0, "acsc": 5.0, "nvd": 5.0}, cfg)
 
 
 def test_acsc_floor(cfg):
-    f = combine({"kev": 1.0, "ransomware": 1.0, "acsc": 10.0, "nvd": 1.0}, cfg, acsc_critical=True)
+    f = combine({"kev": 1.0, "ransomware": 1.0, "breaches": 1.0, "acsc": 10.0, "nvd": 1.0}, cfg, acsc_critical=True)
     assert f.score == 7.0 and f.floor_applied and f.band == "On fire"
     # floor only lifts, never lowers
-    f = combine({"kev": 9.0, "ransomware": 9.0, "acsc": 10.0, "nvd": 9.0}, cfg, acsc_critical=True)
-    assert f.score == 9.2 and not f.floor_applied
+    f = combine({"kev": 9.0, "ransomware": 9.0, "breaches": 9.0, "acsc": 10.0, "nvd": 9.0}, cfg, acsc_critical=True)
+    assert f.score == 9.1 and not f.floor_applied
 
 
 @pytest.mark.parametrize("score,band", [
@@ -104,20 +104,20 @@ def test_acsc_floor(cfg):
     (9.0, "Dumpster fire"), (10.0, "Dumpster fire"),
 ])
 def test_band_boundaries(cfg, score, band):
-    f = combine({"kev": score, "ransomware": score, "acsc": score, "nvd": score}, cfg)
+    f = combine({n: score for n in ("kev", "ransomware", "breaches", "acsc", "nvd")}, cfg)
     assert f.score == score
     assert f.band == band
 
 
 def test_rounding_happens_before_banding(cfg):
     # 2.96 rounds to 3.0, which is Smouldering, not Calm
-    f = combine({"kev": 2.96, "ransomware": 2.96, "acsc": 2.96, "nvd": 2.96}, cfg)
+    f = combine({n: 2.96 for n in ("kev", "ransomware", "breaches", "acsc", "nvd")}, cfg)
     assert f.score == 3.0 and f.band == "Smouldering"
 
 
 def test_weights_must_sum_to_one(tmp_path):
     from fireindex.config import load_config
     p = tmp_path / "c.yaml"
-    p.write_text("weights: {kev: 0.5, ransomware: 0.3, acsc: 0.2, nvd: 0.15}\n")
+    p.write_text("weights: {kev: 0.5, ransomware: 0.3, breaches: 0.1, acsc: 0.2, nvd: 0.15}\n")
     with pytest.raises(ValueError):
         load_config(p)

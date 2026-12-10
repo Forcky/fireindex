@@ -71,3 +71,42 @@ def test_nvd(cfg, windows):
     assert r.raw == 3  # 9001 de-duplicated across v3 and v4
     assert r.items[0].title == "CVE-2026-9003"
     assert sum(r.baseline) >= 1  # 8000 on 15 Nov
+
+
+def test_affected_people():
+    from fireindex.sources.breaches import affected_people
+    assert affected_people("About 5 million customers and 335,000 current and former staff") == 5_335_000
+    assert affected_people("Claimed: about 350 staff records and about 11,500 laboratory request rows") == 350
+    assert affected_people("Five physical servers compromised; number of customers affected not disclosed") is None
+    assert affected_people("Not disclosed") is None
+    assert affected_people("12.9M customer records") == 12_900_000
+    assert affected_people("about 15,000 files") is None
+
+
+def test_breaches(cfg, run_utc):
+    import pytest
+    from fireindex.sources import breaches
+    from fireindex.sources.common import SourceError
+
+    entries = breaches.parse(load_bytes("breaches.xml"))
+    assert [e["org"] for e in entries][:2] == ["4WD Supacentre", "Australia Post"]
+    assert entries[0]["status"] == "confirmed" and entries[2]["status"] == "investigating"
+    assert entries[1]["people"] == 5_335_000
+    b = cfg["breaches"]
+    assert breaches.impact(entries[0], b) == 3.0   # undisclosed 1.5 x card details 2
+    assert breaches.impact(entries[1], b) == 5.0   # 5M+ people, names/addresses only
+
+    current, baseline = make_windows(run_utc, 24, 90)
+    r = breaches.compute(entries, current, baseline, cfg)
+    assert r.raw == 3.0  # window covers Sydney dates 9-10 Dec: only 4WD Supacentre
+    current, baseline = make_windows(run_utc, 336, 90)
+    r = breaches.compute(entries, current, baseline, cfg)
+    assert r.extra["breaches"] == 3 and r.extra["mega"] == 1
+    assert [i.title for i in r.items][0] == "Australia Post"  # biggest first
+    assert r.raw == 5.0 + 3.0 + 2.0  # pathology: 350 people -> 1 point, x2 for health data
+    # only windows starting on/after 2 Oct (oldest entry) are used
+    assert r.extra["since"] == "2026-10-02"
+    assert len(r.baseline) == r.extra["baseline_windows"] < 90
+
+    with pytest.raises(SourceError):
+        breaches.compute(entries[:2], current, baseline, cfg)  # history too short for a baseline

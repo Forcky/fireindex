@@ -7,26 +7,33 @@ A small Python job that posts a daily 0 to 10 cyber threat gauge to Slack at
 
 ## The score
 
-Four public cyber threat signals, weighted (all numbers live in [`config.yaml`](config.yaml)):
+Five public cyber threat signals, weighted (all numbers live in [`config.yaml`](config.yaml)):
 
 | Signal | Source | Weight |
 |---|---|---|
-| Exploited in the wild: KEV entries added, +1 each if linked to ransomware | [CISA KEV](https://www.cisa.gov/known-exploited-vulnerabilities-catalog) | 35% |
-| Ransomware tempo: leak-site victim posts, Australian victims count double | [ransomware.live](https://www.ransomware.live) PRO API | 30% |
-| Local alarm: alerts and advisories | [ASD's ACSC](https://www.cyber.gov.au) RSS | 20% |
+| Exploited in the wild: KEV entries added, +1 each if linked to ransomware | [CISA KEV](https://www.cisa.gov/known-exploited-vulnerabilities-catalog) | 30% |
+| Ransomware tempo: leak-site victim posts, Australian victims count double | [ransomware.live](https://www.ransomware.live) PRO API | 25% |
+| Aussie breaches: Australian data breaches, weighted by people affected and data sensitivity | [IronSights breach tracker](https://ironsights.com.au/australian-data-breach-tracker) RSS | 15% |
+| Local alarm: alerts and advisories | [ASD's ACSC](https://www.cyber.gov.au) RSS | 15% |
 | Critical CVE volume: CRITICAL CVEs (CVSS v3.x or v4.0) published | [NVD](https://nvd.nist.gov) CVE API 2.0 | 15% |
 
 - **Window:** the 14 days before the run (`window` in `config.yaml`; set it back to 24/72 hours for a daily view).
 - **Normalising:** KEV, ransomware and NVD are each scored against their own 90 days of
   same-length rolling windows, rebuilt from source history every run. 0 maps to 0, the
   median to 3.5, the 90th percentile to 7, and median + 2 × (p90 − median) or more to 10.
+- **Aussie breaches:** each breach scores 1 to 6 points by people affected (parsed from the
+  tracker's "Affected" text; "Not disclosed" scores 1.5), doubled if sensitive data is involved
+  (ID documents, Medicare, health, card or bank details…), and cut by a quarter while it's
+  only an attacker's claim. The fortnight's total is normalised like the others, against the
+  baseline windows the feed's history covers. A single breach of 5 million people or more sets
+  the signal to 10.
 - **ACSC:** 3 points per alert or advisory, capped at 6. A title starting "CRITICAL ALERT"
   sets the signal to 10 and puts a floor of 7.0 under the final score.
 - **Bands:** Calm (0–3), Smouldering (3–5), Running hot (5–7), On fire (7–9), Dumpster fire (9–10).
 - **Failures:** if one source fails, its weight is spread across the rest and the caption
   says so. If two or more fail, nothing is posted and the run fails (GitHub emails the owner).
 
-Source: Ransomware.live. CVE data from the NVD. KEV data from CISA. Alerts and advisories from ASD's ACSC.
+Source: Ransomware.live. Australian breach list from IronSights. CVE data from the NVD. KEV data from CISA. Alerts and advisories from ASD's ACSC.
 
 ## Running it locally
 

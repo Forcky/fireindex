@@ -1,3 +1,3 @@
-from . import acsc, kev, nvd, ransomware
+from . import acsc, breaches, kev, nvd, ransomware
 
-SOURCES = {"kev": kev, "ransomware": ransomware, "acsc": acsc, "nvd": nvd}
+SOURCES = {"kev": kev, "ransomware": ransomware, "breaches": breaches, "acsc": acsc, "nvd": nvd}

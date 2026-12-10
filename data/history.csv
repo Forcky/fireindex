@@ -1,1 +1,1 @@
-date,score,band,kev_raw,kev_score,ransomware_raw,ransomware_score,acsc_raw,acsc_score,nvd_raw,nvd_score,unavailable
+date,score,band,kev_raw,kev_score,ransomware_raw,ransomware_score,acsc_raw,acsc_score,nvd_raw,nvd_score,breaches_raw,breaches_score,unavailable

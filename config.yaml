@@ -2,10 +2,12 @@
 # Change a value, push, and the next run uses it. No code changes needed.
 
 weights:              # must add up to 1.0
-  kev: 0.35           # Exploited in the wild (CISA KEV)
-  ransomware: 0.30    # Ransomware tempo (ransomware.live PRO)
-  acsc: 0.20          # Local alarm (ASD's ACSC)
+  kev: 0.30           # Exploited in the wild (CISA KEV)
+  ransomware: 0.25    # Ransomware tempo (ransomware.live PRO)
+  breaches: 0.15      # Aussie breaches (IronSights tracker RSS)
+  acsc: 0.15          # Local alarm (ASD's ACSC)
   nvd: 0.15           # Critical CVE volume (NVD)
+  # Original four-signal weights: kev 0.35, ransomware 0.30, acsc 0.20, nvd 0.15
 
 # How far back "how on fire" looks. Baselines use rolling windows of the same length.
 # Originally 24h (72h on Mondays); changed to 14 days so the score tracks the
@@ -30,6 +32,25 @@ kev:
 ransomware:
   home_country: AU
   home_multiplier: 2         # Australian victims count double
+
+# Aussie breaches: each breach in the window scores impact points, and the
+# window's total is normalised against its baseline like KEV/ransomware/NVD.
+breaches:
+  min_baseline_windows: 14   # need at least this many baseline windows inside the feed's history
+  size_points:               # [people affected at least, points]; highest match wins
+    - [0, 1]
+    - [10000, 2]
+    - [100000, 3]
+    - [1000000, 4]
+    - [5000000, 5]
+    - [10000000, 6]
+  undisclosed_points: 1.5    # "Not disclosed" or no count given
+  sensitive_multiplier: 2    # description mentions any keyword below
+  sensitive_keywords: [passport, licence, license, medicare, tax file, TFN, health, medical,
+                       pathology, test results, card details, credit card, bank, biometric,
+                       identity document, ID document, visa, centrelink, criminal]
+  claimed_multiplier: 0.75   # attacker claim, not yet confirmed
+  mega_people: 5000000       # any single breach this big sets the signal to 10
 
 acsc:
   points_per_item: 3         # each alert or advisory in the window adds this

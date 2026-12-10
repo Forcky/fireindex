@@ -80,6 +80,8 @@ def collect(current, baseline, cfg, env):
                 s = scoring.normalise(r.raw, r.baseline, cfg["normalise"])
                 if s is None:
                     raise RuntimeError("empty baseline")
+                if name == "breaches" and r.extra.get("mega"):
+                    s = float(cfg["normalise"]["top_score"])
             results[name], scores[name] = r, s
             log.info("%s: raw=%s score=%.2f", name, r.raw, s)
         except Exception as e:  # one bad source mustn't sink the run
@@ -118,7 +120,8 @@ def main(argv=None):
     text = captions.build(final, results, scores, cfg)
     args.out.mkdir(parents=True, exist_ok=True)
     png = args.out / "gauge.png"
-    gauge.render(final.score, f"{local:%a} {local.day} {local:%b %Y}", png)  # no %-d: Windows lacks it
+    gauge.render(final.score, f"{local:%a} {local.day} {local:%b %Y}", png,  # no %-d: Windows lacks it
+                 footer="CISA KEV · ransomware.live · IronSights · ASD's ACSC · NVD")
     (args.out / "caption.txt").write_text(text + "\n", encoding="utf-8")
     (args.out / "summary.json").write_text(json.dumps({
         "date": today.isoformat(), "score": final.score, "band": final.band,

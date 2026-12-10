@@ -22,7 +22,7 @@ def test_history_roundtrip(tmp_path, cfg):
     assert not main.already_posted(day, p)
     results = {n: SourceResult(raw=3) for n in scoring.SIGNALS}
     results["nvd"] = None
-    scores = {"kev": 5.0, "ransomware": 4.0, "acsc": 3.0, "nvd": None}
+    scores = {"kev": 5.0, "ransomware": 4.0, "breaches": 2.0, "acsc": 3.0, "nvd": None}
     final = scoring.combine(scores, cfg)
     main.append_history(day, final, results, scores, p)
     assert main.already_posted(day, p)
@@ -37,9 +37,11 @@ def test_caption(cfg):
                             extra={"adds": 4}),
         "ransomware": SourceResult(raw=43, extra={"posts": 41, "home": 2, "home_country": "AU"}),
         "acsc": SourceResult(raw=1, items=[Item("Patch <now>", "https://www.cyber.gov.au/x", "advisory")]),
+        "breaches": SourceResult(raw=8, items=[Item("Australia Post"), Item("4WD Supacentre")],
+                                 extra={"breaches": 2, "people": 5_335_000}),
         "nvd": None,
     }
-    scores = {"kev": 8.2, "ransomware": 6.1, "acsc": 3.0, "nvd": None}
+    scores = {"kev": 8.2, "ransomware": 6.1, "breaches": 10.0, "acsc": 3.0, "nvd": None}
     final = scoring.combine(scores, cfg)
     text = caption.build(final, results, scores, cfg)
     lines = text.splitlines()
@@ -48,8 +50,9 @@ def test_caption(cfg):
     assert lines[1].endswith(", …)")
     assert lines[1].count("CVE-") == 3
     assert lines[2] == "• Ransomware tempo 6.1 · 41 victim posts (2 AU)"
-    assert lines[3] == "• Local alarm 3.0 · 1 ACSC advisory: <https://www.cyber.gov.au/x|Patch &lt;now&gt;>"
-    assert lines[4] == "• Critical CVEs: unavailable"
+    assert lines[3] == "• Aussie breaches 10.0 · 2 breaches reported, 5.3M people (Australia Post, 4WD Supacentre)"
+    assert lines[4] == "• Local alarm 3.0 · 1 ACSC advisory: <https://www.cyber.gov.au/x|Patch &lt;now&gt;>"
+    assert lines[5] == "• Critical CVEs: unavailable"
 
 
 def test_render_size(tmp_path):
@@ -70,8 +73,10 @@ def test_inter_registered():
 def test_dry_run_end_to_end(tmp_path, monkeypatch):
     """Whole pipeline with fixtures standing in for the network."""
     from conftest import load_bytes, load_json
-    from fireindex.sources import acsc, kev, nvd, ransomware
+    from fireindex.sources import acsc, breaches, kev, nvd, ransomware
 
+    monkeypatch.setattr(breaches, "fetch", lambda c, b, cfg, env: breaches.compute(
+        breaches.parse(load_bytes("breaches.xml")), c, b, cfg))
     monkeypatch.setattr(kev, "fetch", lambda c, b, cfg, env: kev.compute(kev.parse(load_json("kev.json")), c, b, cfg))
     monkeypatch.setattr(ransomware, "fetch", lambda c, b, cfg, env: ransomware.compute(
         ransomware.parse(ransomware._records(load_json("ransomware_victims.json"))), c, b, cfg))
@@ -90,10 +95,10 @@ def test_dry_run_end_to_end(tmp_path, monkeypatch):
 
 
 def test_two_failures_exit_nonzero(tmp_path, monkeypatch):
-    from fireindex.sources import acsc, kev, nvd, ransomware
+    from fireindex.sources import acsc, breaches, kev, nvd, ransomware
 
     def down(*a):
         raise RuntimeError("down")
-    for m in (kev, ransomware, acsc, nvd):
+    for m in (kev, ransomware, breaches, acsc, nvd):
         monkeypatch.setattr(m, "fetch", down)
     assert main.main(["--dry-run", "--date", "2026-12-10", "--out", str(tmp_path)]) == 1
