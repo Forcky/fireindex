@@ -8,7 +8,8 @@ import requests
 from dateutil import parser as dtparser
 
 log = logging.getLogger(__name__)
-USER_AGENT = "fireindex/1.0 (+https://github.com/Forcky/fireindex)"
+# Keep this plain: cyber.gov.au stalls requests whose User-Agent contains a URL.
+USER_AGENT = "fireindex/1.0"
 
 
 class SourceError(RuntimeError):

@@ -42,6 +42,9 @@ def build(final, results, scores, cfg):
         if name == "kev":
             adds = r.extra.get("adds", 0)
             body = _plural(adds, "KEV add")
+            linked = r.extra.get("ransomware_linked", 0)
+            if linked:
+                body += f", {linked} ransomware-linked"
             if r.items:
                 body += f" ({_names(r.items, n)})"
         elif name == "ransomware":
