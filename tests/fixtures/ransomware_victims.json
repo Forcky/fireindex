@@ -1,0 +1,13 @@
+{
+  "client": "fireindex",
+  "count": 6,
+  "next_offset": null,
+  "victims": [
+    {"id": "dmljdGltMUBha2lyYQ==", "victim": "Example Pty Ltd", "group": "akira", "country": "AU", "activity": "Construction", "attackdate": "2026-12-08 00:00:00", "discovered": "2026-12-09 09:15:22.481000", "website": "example.com.au"},
+    {"id": "dmljdGltMkBxaWxpbg==", "victim": "Acme Corp", "group": "qilin", "country": "US", "activity": "Manufacturing", "attackdate": "2026-12-09 00:00:00", "discovered": "2026-12-09 14:01:00.000000"},
+    {"id": "dmljdGltMkBxaWxpbg==", "victim": "Acme Corp", "group": "qilin", "country": "US", "activity": "Manufacturing", "attackdate": "2026-12-09 00:00:00", "discovered": "2026-12-09 14:01:00.000000"},
+    {"id": "dmljdGltM0BwbGF5", "victim": "Beispiel GmbH", "group": "play", "country": "de", "activity": "Technology", "attackdate": "2026-12-01 00:00:00", "discovered": "2026-12-02 03:00:00.000000"},
+    {"id": "dmljdGltNEBsb2NrYml0", "post_title": "Southern Widgets", "group_name": "lockbit5", "country": "AU", "published": "2026-12-09 18:30:00"},
+    {"id": "dmljdGltNUBub2RhdGU=", "victim": "No Date Ltd", "group": "akira", "country": "GB"}
+  ]
+}

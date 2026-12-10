@@ -1,0 +1,81 @@
+name: Daily gauge
+
+on:
+  schedule:
+    # Cron is UTC and Hobart moves between UTC+10 and UTC+11, so run at both
+    # 20:30 and 21:30 UTC (Sun-Thu UTC = Mon-Fri Hobart). The script only posts
+    # between 07:00 and 08:59 Hobart, and only once per day (data/history.csv).
+    - cron: "30 20 * * 0-4"
+    - cron: "30 21 * * 0-4"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run: build the gauge and caption but don't post"
+        type: boolean
+        default: true
+      date:
+        description: "Optional Hobart date to run as (YYYY-MM-DD), for testing"
+        type: string
+        required: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-gauge
+  cancel-in-progress: false
+
+jobs:
+  gauge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Build and post the gauge
+        env:
+          SLACK_BOT_TOKEN: ${{ secrets.SLACK_BOT_TOKEN }}
+          SLACK_CHANNEL_ID: ${{ secrets.SLACK_CHANNEL_ID }}
+          RANSOMWARE_LIVE_API_KEY: ${{ secrets.RANSOMWARE_LIVE_API_KEY }}
+          NVD_API_KEY: ${{ secrets.NVD_API_KEY }}
+          EVENT: ${{ github.event_name }}
+          DRY_RUN: ${{ inputs.dry_run }}
+          RUN_DATE: ${{ inputs.date }}
+        run: |
+          args=()
+          if [ "$EVENT" = "workflow_dispatch" ]; then
+            args+=(--force)
+            [ "$DRY_RUN" = "true" ] && args+=(--dry-run)
+            [ -n "$RUN_DATE" ] && args+=(--date "$RUN_DATE")
+          fi
+          python -m fireindex.main "${args[@]}"
+
+      - name: Upload gauge and caption
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: gauge-${{ github.run_id }}
+          path: out/
+          if-no-files-found: ignore
+          retention-days: 30
+
+      - name: Commit history
+        if: success()
+        run: |
+          if git diff --quiet -- data/history.csv; then
+            echo "No new history row."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/history.csv
+          git commit -m "Record today's score"
+          git pull --rebase
+          git push

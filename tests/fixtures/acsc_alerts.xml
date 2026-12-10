@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xml:base="https://www.cyber.gov.au/rss/alerts" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>Alerts</title>
+    <link>https://www.cyber.gov.au/rss/alerts</link>
+    <description>ASD's ACSC alerts</description>
+    <language>en</language>
+    <item>
+      <title>CRITICAL ALERT: Active exploitation of Example VPN appliances</title>
+      <link>https://www.cyber.gov.au/about-us/view-all-content/alerts-and-advisories/critical-alert-example-vpn</link>
+      <description>ASD's ACSC is aware of active exploitation...</description>
+      <pubDate>Wed, 09 Dec 2026 12:10:00 +0000</pubDate>
+      <guid isPermaLink="false">1001</guid>
+    </item>
+    <item>
+      <title>Old alert about something</title>
+      <link>https://www.cyber.gov.au/about-us/view-all-content/alerts-and-advisories/old-alert</link>
+      <description>Older.</description>
+      <pubDate>Mon, 30 Nov 2026 01:00:00 +0000</pubDate>
+      <guid isPermaLink="false">1000</guid>
+    </item>
+  </channel>
+</rss>

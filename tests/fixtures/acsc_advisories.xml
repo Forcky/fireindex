@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xml:base="https://www.cyber.gov.au/rss/advisories" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>Advisories</title>
+    <link>https://www.cyber.gov.au/rss/advisories</link>
+    <description>ASD's ACSC advisories</description>
+    <item>
+      <title>Mitigating threats to &amp; from edge devices</title>
+      <link>https://www.cyber.gov.au/about-us/view-all-content/alerts-and-advisories/edge-devices</link>
+      <description>Guidance...</description>
+      <pubDate>Wed, 09 Dec 2026 05:00:00 +0000</pubDate>
+      <guid isPermaLink="false">2001</guid>
+    </item>
+    <item>
+      <title>CRITICAL ALERT: Active exploitation of Example VPN appliances</title>
+      <link>https://www.cyber.gov.au/about-us/view-all-content/alerts-and-advisories/critical-alert-example-vpn/</link>
+      <description>Duplicate of the alert feed item.</description>
+      <pubDate>Wed, 09 Dec 2026 12:10:00 +0000</pubDate>
+      <guid isPermaLink="false">1001</guid>
+    </item>
+  </channel>
+</rss>

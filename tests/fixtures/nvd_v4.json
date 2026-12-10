@@ -1,0 +1,5 @@
+{"resultsPerPage": 2, "startIndex": 0, "totalResults": 2, "format": "NVD_CVE", "version": "2.0", "timestamp": "2026-12-09T20:30:02.456",
+ "vulnerabilities": [
+  {"cve": {"id": "CVE-2026-9001", "published": "2026-12-09T15:15:10.123", "metrics": {"cvssMetricV40": [{"cvssData": {"baseScore": 9.3, "baseSeverity": "CRITICAL"}}]}}},
+  {"cve": {"id": "CVE-2026-9003", "published": "2026-12-09T19:00:00.000", "metrics": {"cvssMetricV40": [{"cvssData": {"baseScore": 9.5, "baseSeverity": "CRITICAL"}}]}}}
+ ]}

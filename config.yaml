@@ -1,0 +1,52 @@
+# Every tunable number for the "How on fire is the world?" score lives here.
+# Change a value, push, and the next run uses it. No code changes needed.
+
+weights:              # must add up to 1.0
+  kev: 0.35           # Exploited in the wild (CISA KEV)
+  ransomware: 0.30    # Ransomware tempo (ransomware.live PRO)
+  acsc: 0.20          # Local alarm (ASD's ACSC)
+  nvd: 0.15           # Critical CVE volume (NVD)
+
+# How far back "how on fire" looks. Baselines use rolling windows of the same length.
+# Originally 24h (72h on Mondays); changed to 14 days so the score tracks the
+# fortnight rather than a single day. With 14 days, Monday needs no special case.
+window:
+  weekday_hours: 336  # 14 days
+  monday_hours: 336   # 14 days
+
+# Piecewise-linear map from a raw count to 0-10, against the signal's own
+# rolling windows over the last `baseline_days` days.
+normalise:
+  baseline_days: 90
+  median_score: 3.5          # value == 90-day median lands here
+  p90_score: 7.0             # value == 90-day 90th percentile lands here
+  top_score: 10.0            # value >= median + top_multiplier * (p90 - median) lands here
+  top_multiplier: 2.0
+  min_spread: 1.0            # guard for quiet signals: if p90 - median < this, use this instead
+
+kev:
+  ransomware_bonus: 1        # extra count when knownRansomwareCampaignUse == "Known"
+
+ransomware:
+  home_country: AU
+  home_multiplier: 2         # Australian victims count double
+
+acsc:
+  points_per_item: 3         # each alert or advisory in the window adds this
+  cap: 6                     # ...up to this
+  critical_prefix: "CRITICAL ALERT"
+  critical_signal: 10        # a CRITICAL ALERT sets the signal to this
+  critical_floor: 7.0        # ...and puts this floor under the final score
+
+schedule:
+  timezone: Australia/Hobart
+  earliest_hour: 7           # post only between 07:00 and 08:59 local, Monday to Friday
+  latest_hour: 9             # (exclusive) allows for GitHub starting scheduled jobs late
+
+http:
+  timeout_seconds: 30
+  retries: 1                 # one retry after the first attempt
+  backoff_seconds: 10
+
+caption:
+  max_items: 3               # name at most this many items per line, then "…"

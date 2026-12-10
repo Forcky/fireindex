@@ -1,0 +1,73 @@
+"""Parser tests against saved sample responses. No live calls."""
+from datetime import timedelta
+
+from conftest import load_bytes, load_json
+
+from fireindex.sources import acsc, kev, nvd, ransomware
+from fireindex.sources.common import make_windows
+
+
+def test_kev(cfg, windows):
+    current, baseline = windows
+    entries = kev.parse(load_json("kev.json"))
+    assert len(entries) == 4  # bad date skipped
+    r = kev.compute(entries, current, baseline, cfg)
+    # window covers US Eastern dates 8 and 9 Dec: 1234 (ransomware, counts 2), 2222, 3333
+    assert r.raw == 4
+    assert r.extra == {"adds": 3, "ransomware_linked": 1}
+    assert r.items[0].title in ("CVE-2026-1234 Fortinet FortiOS", "CVE-2026-2222 Microsoft Windows")
+    assert len(r.baseline) == 90
+    # Cisco (20 Nov, ransomware) shows up in the baseline windows that cover 20 Nov ET
+    assert r.baseline[0] == 1  # the window a day earlier covers ET dates 7-8 Dec: only 3333
+    assert 2 in r.baseline
+
+
+def test_kev_monday_window_spans_weekend(cfg, run_utc):
+    current, baseline = make_windows(run_utc, 72, 90)
+    r = kev.compute(kev.parse(load_json("kev.json")), current, baseline, cfg)
+    assert r.raw == 4
+
+
+def test_ransomware(cfg, windows):
+    current, baseline = windows
+    victims = ransomware.parse(ransomware._records(load_json("ransomware_victims.json")))
+    assert len(victims) == 4  # duplicate and dateless records dropped
+    r = ransomware.compute(victims, current, baseline, cfg)
+    assert r.extra["posts"] == 3
+    assert r.extra["home"] == 2
+    assert r.raw == 5  # 1 US + 2 AU counted double
+    assert {i.title for i in r.items} == {"Example Pty Ltd (akira)", "Southern Widgets (lockbit5)"}
+    assert len(r.baseline) == 90
+    assert r.baseline[6] == 1  # the German post on 2 Dec falls in the window a week earlier
+
+
+def test_ransomware_accepts_bare_list():
+    assert ransomware._records([{"victim": "x"}]) == [{"victim": "x"}]
+
+
+def test_months_between(run_utc):
+    months = list(ransomware.months_between(run_utc - timedelta(days=93), run_utc))
+    assert months == [(2026, 9), (2026, 10), (2026, 11), (2026, 12)]
+
+
+def test_acsc(cfg, windows):
+    current, _ = windows
+    entries = acsc.parse({"alert": load_bytes("acsc_alerts.xml"), "advisory": load_bytes("acsc_advisories.xml")})
+    assert len(entries) == 3  # duplicate link (trailing slash) merged
+    r = acsc.compute(entries, current)
+    assert r.raw == 2
+    titles = [i.title for i in r.items]
+    assert titles[0].startswith("CRITICAL ALERT")
+    assert "Mitigating threats to & from edge devices" in titles
+    assert r.items[0].link.startswith("https://www.cyber.gov.au/")
+    assert r.items[0].kind == "alert"
+
+
+def test_nvd(cfg, windows):
+    current, baseline = windows
+    cves = nvd.parse([load_json("nvd_v3.json"), load_json("nvd_v4.json")])
+    assert set(cves) == {"CVE-2026-9001", "CVE-2026-9002", "CVE-2026-9003", "CVE-2026-8000"}
+    r = nvd.compute(cves, current, baseline)
+    assert r.raw == 3  # 9001 de-duplicated across v3 and v4
+    assert r.items[0].title == "CVE-2026-9003"
+    assert sum(r.baseline) >= 1  # 8000 on 15 Nov

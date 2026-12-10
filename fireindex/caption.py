@@ -1,0 +1,68 @@
+"""Build the Slack caption (mrkdwn)."""
+
+SHORT = {"kev": "KEV", "ransomware": "ransomware.live", "acsc": "ACSC", "nvd": "NVD"}
+LABEL = {
+    "kev": "Exploited in the wild",
+    "ransomware": "Ransomware tempo",
+    "acsc": "Local alarm",
+    "nvd": "Critical CVEs",
+}
+
+
+def esc(text):
+    """Escape Slack mrkdwn control characters."""
+    return str(text).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+
+
+def _names(items, n, fmt=lambda it: esc(it.title)):
+    shown = [fmt(it) for it in items[:n]]
+    if len(items) > n:
+        shown.append("…")
+    return ", ".join(shown)
+
+
+def _plural(n, one, many=None):
+    return f"{n} {one if n == 1 else (many or one + 's')}"
+
+
+def build(final, results, scores, cfg):
+    """final: FinalScore; results: {name: SourceResult|None}; scores: {name: float|None}."""
+    n = cfg["caption"]["max_items"]
+    head = f"*How on fire is the world? {final.score:.1f}: {final.band}*"
+    if final.unavailable:
+        head += " (" + ", ".join(f"{SHORT[u]} unavailable" for u in final.unavailable) + ")"
+    lines = [head]
+
+    for name in ("kev", "ransomware", "acsc", "nvd"):
+        r, s = results.get(name), scores.get(name)
+        if r is None or s is None:
+            lines.append(f"• {LABEL[name]}: unavailable")
+            continue
+        prefix = f"• {LABEL[name]} {s:.1f} · "
+        if name == "kev":
+            adds = r.extra.get("adds", 0)
+            body = _plural(adds, "KEV add")
+            if r.items:
+                body += f" ({_names(r.items, n)})"
+        elif name == "ransomware":
+            body = _plural(r.extra.get("posts", 0), "victim post")
+            body += f" ({r.extra.get('home', 0)} {r.extra.get('home_country', 'AU')})"
+        elif name == "acsc":
+            if not r.items:
+                body = "no ACSC alerts or advisories"
+            else:
+                kinds = {it.kind for it in r.items}
+                if kinds == {"alert"}:
+                    noun = _plural(len(r.items), "ACSC alert")
+                elif kinds == {"advisory"}:
+                    noun = _plural(len(r.items), "ACSC advisory", "ACSC advisories")
+                else:
+                    noun = f"{len(r.items)} ACSC alerts and advisories"
+                link = lambda it: f"<{it.link}|{esc(it.title)}>" if it.link else esc(it.title)
+                body = f"{noun}: {_names(r.items, n, link)}"
+        else:
+            body = f"{int(r.raw)} published"
+        if final.floor_applied and name == "acsc":
+            body += " (critical alert floor applied)"
+        lines.append(prefix + body)
+    return "\n".join(lines)
