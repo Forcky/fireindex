@@ -89,8 +89,11 @@ def combine(signal_scores, cfg, acsc_critical=False):
     """
     weights = cfg["weights"]
     unavailable = [n for n in SIGNALS if signal_scores.get(n) is None]
-    if len(unavailable) >= 2:
-        raise TooManyFailures(f"{len(unavailable)} sources unavailable: {', '.join(unavailable)}")
+    optional = set(cfg.get("failures", {}).get("optional", []))
+    counted = [n for n in unavailable if n not in optional]
+    limit = cfg.get("failures", {}).get("max_unavailable", 1)
+    if len(counted) > limit:
+        raise TooManyFailures(f"{len(counted)} sources unavailable: {', '.join(counted)}")
     live = [n for n in SIGNALS if n not in unavailable]
     live_total = sum(weights[n] for n in live)
     used = {n: weights[n] / live_total for n in live}

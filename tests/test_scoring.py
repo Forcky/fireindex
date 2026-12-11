@@ -121,3 +121,10 @@ def test_weights_must_sum_to_one(tmp_path):
     p.write_text("weights: {kev: 0.5, ransomware: 0.3, breaches: 0.1, acsc: 0.2, nvd: 0.15}\n")
     with pytest.raises(ValueError):
         load_config(p)
+
+
+def test_optional_source_does_not_count_towards_failures(cfg):
+    f = combine({"kev": None, "ransomware": 5.0, "breaches": 5.0, "acsc": None, "nvd": 5.0}, cfg)
+    assert f.unavailable == ["kev", "acsc"] and f.score == 5.0
+    with pytest.raises(TooManyFailures):
+        combine({"kev": None, "ransomware": None, "breaches": 5.0, "acsc": None, "nvd": 5.0}, cfg)

@@ -102,3 +102,12 @@ def test_two_failures_exit_nonzero(tmp_path, monkeypatch):
     for m in (kev, ransomware, breaches, acsc, nvd):
         monkeypatch.setattr(m, "fetch", down)
     assert main.main(["--dry-run", "--date", "2026-12-10", "--out", str(tmp_path)]) == 1
+
+
+def test_caption_hides_optional_acsc(cfg):
+    results = {n: SourceResult(raw=1, extra={}) for n in scoring.SIGNALS}
+    results["acsc"] = None
+    scores = {n: 5.0 for n in scoring.SIGNALS}
+    scores["acsc"] = None
+    text = caption.build(scoring.combine(scores, cfg), results, scores, cfg)
+    assert "ACSC" not in text.splitlines()[0] and "Local alarm" not in text

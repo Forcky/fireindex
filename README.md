@@ -34,6 +34,10 @@ Five public cyber threat signals, weighted (all numbers live in [`config.yaml`](
 - **Bands:** Calm (0–3), Smouldering (3–5), Running hot (5–7), On fire (7–9), Dumpster fire (9–10).
 - **Failures:** if one source fails, its weight is spread across the rest and the caption
   says so. If two or more fail, nothing is posted and the run fails (GitHub emails the owner).
+- **ACSC is optional:** cyber.gov.au blocks GitHub Actions runners, so on GitHub the Local
+  alarm signal is usually missing. It doesn't count towards the failure limit and isn't
+  flagged in the caption; its weight goes to the other signals. It works when the job runs
+  from an Australian IP (e.g. locally).
 
 Source: Ransomware.live. Australian breach list from IronSights. CVE data from the NVD. KEV data from CISA. Alerts and advisories from ASD's ACSC.
 

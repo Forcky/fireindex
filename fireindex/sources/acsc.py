@@ -42,5 +42,7 @@ def compute(entries, current):
 def fetch(current, baseline, cfg, env):
     raw = {}
     for kind, url in FEEDS.items():
-        raw[kind] = http_get(url, http_cfg=cfg["http"], name=f"ACSC {kind}").content
+        # cyber.gov.au blocks GitHub Actions runners, so fail fast rather than retry
+        http_cfg = {**cfg["http"], **cfg["acsc"].get("http", {})}
+        raw[kind] = http_get(url, http_cfg=http_cfg, name=f"ACSC {kind}").content
     return compute(parse(raw), current)

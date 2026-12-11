@@ -39,14 +39,17 @@ def build(final, results, scores, cfg):
     """final: FinalScore; results: {name: SourceResult|None}; scores: {name: float|None}."""
     n = cfg["caption"]["max_items"]
     head = f"*How on fire is the world? {final.score:.1f}: {final.band}*"
-    if final.unavailable:
-        head += " (" + ", ".join(f"{SHORT[u]} unavailable" for u in final.unavailable) + ")"
+    hidden = set(cfg.get("failures", {}).get("optional", []))  # expected to fail often; don't nag
+    shown = [u for u in final.unavailable if u not in hidden]
+    if shown:
+        head += " (" + ", ".join(f"{SHORT[u]} unavailable" for u in shown) + ")"
     lines = [head]
 
     for name in ("kev", "ransomware", "breaches", "acsc", "nvd"):
         r, s = results.get(name), scores.get(name)
         if r is None or s is None:
-            lines.append(f"• {LABEL[name]}: unavailable")
+            if name not in hidden:
+                lines.append(f"• {LABEL[name]}: unavailable")
             continue
         prefix = f"• {LABEL[name]} {s:.1f} · "
         if name == "kev":

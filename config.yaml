@@ -63,6 +63,16 @@ acsc:
   critical_prefix: "CRITICAL ALERT"
   critical_signal: 10        # a CRITICAL ALERT sets the signal to this
   critical_floor: 7.0        # ...and puts this floor under the final score
+  http:                      # fail fast: cyber.gov.au blocks GitHub's runners
+    timeout_seconds: 10
+    retries: 0
+
+failures:
+  max_unavailable: 1         # more than this many sources down -> don't post, exit non-zero
+  # Sources here don't count towards that limit, and aren't flagged in the caption when
+  # they fail; their weight is spread over the rest as usual. cyber.gov.au blocks GitHub
+  # Actions runners, so ACSC only works when the job runs from an Australian IP.
+  optional: [acsc]
 
 schedule:
   timezone: Australia/Hobart
