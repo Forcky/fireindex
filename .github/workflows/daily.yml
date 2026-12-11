@@ -13,6 +13,10 @@ on:
         description: "Dry run: build the gauge and caption but don't post"
         type: boolean
         default: true
+      repost:
+        description: "Post even if today has already been posted (for testing)"
+        type: boolean
+        default: false
       date:
         description: "Optional Hobart date to run as (YYYY-MM-DD), for testing"
         type: string
@@ -48,12 +52,14 @@ jobs:
           EVENT: ${{ github.event_name }}
           DRY_RUN: ${{ inputs.dry_run }}
           RUN_DATE: ${{ inputs.date }}
+          REPOST: ${{ inputs.repost }}
         run: |
           args=()
           if [ "$EVENT" = "workflow_dispatch" ]; then
             args+=(--force)
             [ "$DRY_RUN" = "true" ] && args+=(--dry-run)
             [ -n "$RUN_DATE" ] && args+=(--date "$RUN_DATE")
+            [ "$REPOST" = "true" ] && args+=(--repost)
           fi
           python -m fireindex.main "${args[@]}"
 

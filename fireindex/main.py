@@ -32,6 +32,8 @@ def parse_args(argv=None):
     p.add_argument("--dry-run", action="store_true", help="build the PNG and caption but don't post or record history")
     p.add_argument("--date", type=date.fromisoformat, help="Hobart date to run as (07:30 local); implies --force")
     p.add_argument("--force", action="store_true", help="skip the weekday 7-9am Hobart check")
+    p.add_argument("--repost", action="store_true",
+                   help="post even if today is already in history.csv (testing); doesn't add a second row")
     p.add_argument("--out", type=Path, default=ROOT / "out", help="output folder for gauge.png and caption.txt")
     p.add_argument("--config", type=Path, default=None)
     return p.parse_args(argv)
@@ -101,7 +103,8 @@ def main(argv=None):
     if not (args.force or args.date) and not in_posting_window(local, cfg):
         log.info("Outside the posting window (%s Hobart). Nothing to do.", local.strftime("%a %H:%M"))
         return 0
-    if not args.dry_run and already_posted(today):
+    posted_before = already_posted(today)
+    if not args.dry_run and posted_before and not args.repost:
         log.info("Already posted for %s. Nothing to do.", today)
         return 0
 
@@ -145,8 +148,11 @@ def main(argv=None):
     except RuntimeError as e:
         log.error("%s", e)
         return 1
-    append_history(today, final, results, scores)
-    log.info("Posted %.1f (%s) and recorded it in history.csv", final.score, final.band)
+    if posted_before:
+        log.info("Reposted %.1f (%s); history.csv already has today", final.score, final.band)
+    else:
+        append_history(today, final, results, scores)
+        log.info("Posted %.1f (%s) and recorded it in history.csv", final.score, final.band)
     return 0
 
 
