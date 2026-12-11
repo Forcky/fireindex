@@ -1,4 +1,5 @@
 """Build the Slack caption (mrkdwn)."""
+from datetime import date
 
 SHORT = {"kev": "KEV", "ransomware": "ransomware.live", "breaches": "breach tracker", "acsc": "ACSC", "nvd": "NVD"}
 LABEL = {
@@ -80,6 +81,9 @@ def build(final, results, scores, cfg):
                 body = f"{noun}: {_names(r.items, n, link)}"
         else:
             body = f"{int(r.raw)} published"
+            if r.extra.get("lag_days"):
+                end = date.fromisoformat(r.extra["window_end"])
+                body += f" in the window to {end.day} {end:%b} (NVD rating lag)"
         if final.floor_applied and name == "acsc":
             body += " (critical alert floor applied)"
         lines.append(prefix + body)

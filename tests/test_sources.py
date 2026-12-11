@@ -144,3 +144,20 @@ def test_org_name_does_not_trigger_keywords(cfg):
     assert sensitive_hits("Estia Health (aged care) says 15,000 files were taken.", b,
                           "Estia Health (aged care)") == []
     assert sensitive_hits("Estia Health says health records were taken.", b, "Estia Health") == ["health"]
+
+
+def test_nvd_lag_shifts_windows(cfg, windows):
+    current, baseline = windows
+    cves = nvd.parse([load_json("nvd_v3.json"), load_json("nvd_v4.json")])
+    r = nvd.compute(cves, current, baseline, lag_days=21)
+    assert r.raw == 0  # fixture CVEs are all newer than 21 days before the run, except 8000
+    assert r.extra["lag_days"] == 21
+    r = nvd.compute(cves, current, baseline, lag_days=24)  # window now covers 15 Nov
+    assert r.raw == 1 and r.items[0].title == "CVE-2026-8000"
+
+
+def test_nvd_chunks(run_utc):
+    start = run_utc - timedelta(days=125)
+    parts = list(nvd.chunks(start, run_utc))
+    assert len(parts) == 2 and parts[0][0] == start and parts[-1][1] == run_utc
+    assert all((b - a).days <= 120 for a, b in parts)

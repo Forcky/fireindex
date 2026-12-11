@@ -3,8 +3,8 @@
 
 weights:              # must add up to 1.0
   kev: 0.30           # Exploited in the wild (CISA KEV)
-  ransomware: 0.25    # Ransomware tempo (ransomware.live PRO)
-  breaches: 0.15      # Aussie breaches (IronSights tracker RSS)
+  ransomware: 0.20    # Ransomware tempo (ransomware.live PRO)
+  breaches: 0.20      # Aussie breaches (IronSights tracker RSS)
   acsc: 0.15          # Local alarm (ASD's ACSC)
   nvd: 0.15           # Critical CVE volume (NVD)
   # Original four-signal weights: kev 0.35, ransomware 0.30, acsc 0.20, nvd 0.15
@@ -25,6 +25,9 @@ normalise:
   top_score: 10.0            # value >= median + top_multiplier * (p90 - median) lands here
   top_multiplier: 2.0
   min_spread: 1.0            # guard for quiet signals: if p90 - median < this, use this instead
+
+nvd:
+  lag_days: 21               # NVD takes weeks to rate new CVEs, so look at windows this many days back
 
 kev:
   ransomware_bonus: 1        # extra count when knownRansomwareCampaignUse == "Known"

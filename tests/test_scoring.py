@@ -69,7 +69,7 @@ def test_acsc_rule(cfg):
 
 def test_weighted_sum(cfg):
     f = combine({"kev": 8.2, "ransomware": 6.1, "breaches": 5.0, "acsc": 3.0, "nvd": 4.4}, cfg)
-    # 0.30*8.2 + 0.25*6.1 + 0.15*5 + 0.15*3 + 0.15*4.4 = 2.46 + 1.525 + 0.75 + 0.45 + 0.66 = 5.845
+    # 0.30*8.2 + 0.20*6.1 + 0.20*5 + 0.15*3 + 0.15*4.4 = 2.46 + 1.22 + 1.0 + 0.45 + 0.66 = 5.79
     assert f.score == 5.8
     assert f.band == "Running hot"
     assert f.unavailable == []
@@ -80,7 +80,7 @@ def test_one_failure_renormalises(cfg):
     assert f.score == 5.0
     assert f.unavailable == ["kev"]
     assert sum(f.weights_used.values()) == pytest.approx(1.0)
-    assert f.weights_used["ransomware"] == pytest.approx(0.25 / 0.70)
+    assert f.weights_used["ransomware"] == pytest.approx(0.20 / 0.70)
     f = combine({"kev": 10.0, "ransomware": 0.0, "breaches": 0.0, "acsc": None, "nvd": 0.0}, cfg)
     assert f.score == pytest.approx(round(10 * 0.30 / 0.85, 1))
 
@@ -95,7 +95,7 @@ def test_acsc_floor(cfg):
     assert f.score == 7.0 and f.floor_applied and f.band == "On fire"
     # floor only lifts, never lowers
     f = combine({"kev": 9.0, "ransomware": 9.0, "breaches": 9.0, "acsc": 10.0, "nvd": 9.0}, cfg, acsc_critical=True)
-    assert f.score == 9.1 and not f.floor_applied
+    assert f.score == 9.2 and not f.floor_applied
 
 
 @pytest.mark.parametrize("score,band", [
