@@ -2,6 +2,14 @@
 from datetime import date
 
 SHORT = {"kev": "KEV", "ransomware": "ransomware.live", "breaches": "breach tracker", "acsc": "ACSC", "nvd": "NVD"}
+SOURCE_URL = {
+    "kev": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+    "ransomware": "https://www.ransomware.live",
+    "breaches": "https://ironsights.com.au/australian-data-breach-tracker",
+    "acsc": "https://www.cyber.gov.au/about-us/view-all-content/alerts-and-advisories",
+    "nvd": "https://nvd.nist.gov/vuln/search",
+}
+CVE_URL = "https://nvd.nist.gov/vuln/detail/{}"
 LABEL = {
     "kev": "Exploited in the wild",
     "ransomware": "Ransomware tempo",
@@ -23,6 +31,19 @@ def _names(items, n, fmt=lambda it: esc(it.title)):
     return ", ".join(shown)
 
 
+def _label(name):
+    """Signal name linked to where its data comes from."""
+    return f"<{SOURCE_URL[name]}|{LABEL[name]}>"
+
+
+def _cve_link(item):
+    """'CVE-2026-1234 Fortinet FortiOS' with the CVE ID linked to its NVD page."""
+    cve, _, rest = item.title.partition(" ")
+    if not cve.startswith("CVE-"):
+        return esc(item.title)
+    return f"<{CVE_URL.format(cve)}|{cve}>" + (f" {esc(rest)}" if rest else "")
+
+
 def _people(n):
     if n >= 1_000_000:
         return f"{n / 1_000_000:.1f}M".replace(".0M", "M")
@@ -38,7 +59,7 @@ def _plural(n, one, many=None):
 def build(final, results, scores, cfg):
     """final: FinalScore; results: {name: SourceResult|None}; scores: {name: float|None}."""
     n = cfg["caption"]["max_items"]
-    head = f"*How on fire is the world? {final.score:.1f}: {final.band}*"
+    head = f"*How on fire is the world? {final.score:.1f}/10: {final.band}*"
     hidden = set(cfg.get("failures", {}).get("optional", []))  # expected to fail often; don't nag
     shown = [u for u in final.unavailable if u not in hidden]
     if shown:
@@ -49,9 +70,9 @@ def build(final, results, scores, cfg):
         r, s = results.get(name), scores.get(name)
         if r is None or s is None:
             if name not in hidden:
-                lines.append(f"• {LABEL[name]}: unavailable")
+                lines.append(f"• {_label(name)}: unavailable")
             continue
-        prefix = f"• {LABEL[name]} {s:.1f} · "
+        prefix = f"• {_label(name)} {s:.1f}/10 · "
         if name == "kev":
             adds = r.extra.get("adds", 0)
             body = _plural(adds, "KEV add")
@@ -59,7 +80,7 @@ def build(final, results, scores, cfg):
             if linked:
                 body += f", {linked} ransomware-linked"
             if r.items:
-                body += f" ({_names(r.items, n)})"
+                body += f" ({_names(r.items, n, _cve_link)})"
         elif name == "ransomware":
             body = _plural(r.extra.get("posts", 0), "victim post")
             body += f" ({r.extra.get('home', 0)} {r.extra.get('home_country', 'AU')})"

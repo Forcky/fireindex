@@ -45,14 +45,18 @@ def test_caption(cfg):
     final = scoring.combine(scores, cfg)
     text = caption.build(final, results, scores, cfg)
     lines = text.splitlines()
-    assert lines[0] == f"*How on fire is the world? {final.score:.1f}: {final.band}* (NVD unavailable)"
-    assert lines[1].startswith("• Exploited in the wild 8.2 · 4 KEV adds (CVE-2026-0 Vendor Product,")
+    assert lines[0] == f"*How on fire is the world? {final.score:.1f}/10: {final.band}* (NVD unavailable)"
+    assert lines[1].startswith("• <https://www.cisa.gov/known-exploited-vulnerabilities-catalog|Exploited in the wild>"
+                               " 8.2/10 · 4 KEV adds (<https://nvd.nist.gov/vuln/detail/CVE-2026-0|CVE-2026-0>"
+                               " Vendor Product,")
     assert lines[1].endswith(", …)")
-    assert lines[1].count("CVE-") == 3
-    assert lines[2] == "• Ransomware tempo 6.1 · 41 victim posts (2 AU)"
-    assert lines[3] == "• Aussie breaches 10.0 · 2 breaches reported, 5.3M people (Australia Post, 4WD Supacentre)"
-    assert lines[4] == "• Local alarm 3.0 · 1 ACSC advisory: <https://www.cyber.gov.au/x|Patch &lt;now&gt;>"
-    assert lines[5] == "• Critical CVEs: unavailable"
+    assert lines[1].count("|CVE-") == 3
+    assert lines[2] == "• <https://www.ransomware.live|Ransomware tempo> 6.1/10 · 41 victim posts (2 AU)"
+    assert lines[3] == ("• <https://ironsights.com.au/australian-data-breach-tracker|Aussie breaches> 10.0/10 · "
+                        "2 breaches reported, 5.3M people (Australia Post, 4WD Supacentre)")
+    assert lines[4] == ("• <https://www.cyber.gov.au/about-us/view-all-content/alerts-and-advisories|Local alarm>"
+                        " 3.0/10 · 1 ACSC advisory: <https://www.cyber.gov.au/x|Patch &lt;now&gt;>")
+    assert lines[5] == "• <https://nvd.nist.gov/vuln/search|Critical CVEs>: unavailable"
 
 
 def test_render_size(tmp_path):
@@ -90,7 +94,7 @@ def test_dry_run_end_to_end(tmp_path, monkeypatch):
     assert main.main(["--dry-run", "--date", "2026-12-10", "--out", str(tmp_path)]) == 0
     text = (tmp_path / "caption.txt").read_text()
     assert "(NVD unavailable)" in text
-    assert "critical alert floor" in text or "Local alarm 10.0" in text
+    assert "critical alert floor" in text or "Local alarm> 10.0/10" in text
     assert (tmp_path / "gauge.png").exists()
 
 
