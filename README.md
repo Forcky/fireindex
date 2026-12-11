@@ -27,8 +27,10 @@ Five public cyber threat signals, weighted (all numbers live in [`config.yaml`](
   only an attacker's claim. The fortnight's total is normalised like the others, against the
   baseline windows the feed's history covers. A single breach of 5 million people or more sets
   the signal to 10.
-- **NVD lag:** NVD takes weeks to rate new CVEs, so the NVD windows are shifted back 21 days
-  (`nvd.lag_days`). Otherwise the latest window always looks quiet next to the fully rated baseline.
+- **NVD:** NVD's own analysts now score only a few percent of new CVEs, and the API's severity
+  filter only sees those. So the bot fetches every CVE in the range and rates each one itself:
+  NVD's score where it exists, otherwise the vendor's (CNA) score. New CVEs take a few days to
+  get any score, so the NVD windows are shifted back 7 days (`nvd.lag_days`).
 - **ACSC:** 3 points per alert or advisory, capped at 6. A title starting "CRITICAL ALERT"
   sets the signal to 10 and puts a floor of 7.0 under the final score.
 - **Bands:** Calm (0–3), Smouldering (3–5), Running hot (5–7), On fire (7–9), Dumpster fire (9–10).

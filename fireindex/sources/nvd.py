@@ -1,13 +1,18 @@
-"""Signal 4, Critical CVE volume: CVEs published to NVD with CRITICAL severity.
+"""Signal 4, Critical CVE volume: CVEs published to NVD rated CRITICAL (CVSS v3.x or v4.0).
 
-Two queries over the full baseline range (cvssV3Severity=CRITICAL and
-cvssV4Severity=CRITICAL), paged at 2,000 results, merged by CVE ID and bucketed
-by `published`. No per-day calls (the range is split into 120-day chunks, the
-API's limit, only when it's longer than that).
+NVD's own analysts now score only a few percent of new CVEs, and the API's
+cvssV3Severity / cvssV4Severity filters only match those NVD ("Primary")
+scores. Filtering on them measures NVD's analyst throughput, not CVE volume.
+So we fetch every CVE published in the range (2,000 per page, 120-day chunks,
+the API's limit) and rate each one ourselves:
 
-NVD takes weeks to rate new CVEs, so the newest ones aren't CRITICAL yet and a
-recent window always looks quiet next to a fully rated baseline. To avoid that,
-every NVD window (current and baseline) is shifted back by `nvd.lag_days`.
+- nvd.severity_rule "primary_then_cna" (default): NVD's own score wins where it
+  exists; otherwise the CNA's (vendor's) score is used. A CNA's over-rating
+  doesn't count when NVD disagrees.
+- "any": critical if any v3.x/v4.0 score says CRITICAL.
+
+New CVEs take a few days to get any score, so every NVD window (current and
+baseline) is shifted back by nvd.lag_days.
 """
 import logging
 import time
@@ -21,8 +26,24 @@ PAGE = 2000
 MAX_RANGE_DAYS = 120
 
 
-def parse(pages):
-    """pages: list of NVD JSON responses -> {cve_id: published UTC datetime}."""
+METRIC_KEYS = ("cvssMetricV40", "cvssMetricV31", "cvssMetricV30")
+
+
+def is_critical(cve, rule="primary_then_cna"):
+    """Rate one CVE record from its v3.x/v4.0 metrics."""
+    primary, secondary = [], []
+    for key in METRIC_KEYS:
+        for m in (cve.get("metrics") or {}).get(key, []) or []:
+            sev = str((m.get("cvssData") or {}).get("baseSeverity", "")).upper()
+            (primary if m.get("type") == "Primary" else secondary).append(sev)
+    if rule == "any":
+        return "CRITICAL" in primary + secondary
+    scores = primary or secondary
+    return "CRITICAL" in scores
+
+
+def parse(pages, rule="primary_then_cna"):
+    """pages: NVD JSON responses -> {cve_id: published UTC datetime} for critical CVEs."""
     out = {}
     for data in pages:
         try:
@@ -32,8 +53,8 @@ def parse(pages):
         for v in vulns:
             cve = v.get("cve") or {}
             cid, ts = cve.get("id"), parse_ts(cve.get("published"))
-            if cid and ts:
-                out.setdefault(cid, ts)
+            if cid and ts and cid not in out and is_critical(cve, rule):
+                out[cid] = ts
     return out
 
 
@@ -74,27 +95,30 @@ def fetch(current, baseline, cfg, env):
     headers = {"apiKey": key} if key else {}
     pause = 0.8 if key else 6.5  # 50 or 5 requests per rolling 30 seconds
 
-    pages = []
-    for (c_start, c_end), sev_param in ((c, s) for c in chunks(start, end)
-                                        for s in ("cvssV3Severity", "cvssV4Severity")):
+    rule = cfg.get("nvd", {}).get("severity_rule", "primary_then_cna")
+    cves, seen = {}, 0
+    for c_start, c_end in chunks(start, end):
         index = 0
         while True:
             params = {
                 "pubStartDate": _fmt(c_start), "pubEndDate": _fmt(c_end),
-                sev_param: "CRITICAL", "resultsPerPage": PAGE, "startIndex": index,
+                "resultsPerPage": PAGE, "startIndex": index,
             }
-            resp = http_get(URL, params=params, headers=headers, http_cfg=cfg["http"], name="NVD")
+            http_cfg = {**cfg["http"], **cfg.get("nvd", {}).get("http", {})}
+            resp = http_get(URL, params=params, headers=headers, http_cfg=http_cfg, name="NVD")
             try:
                 data = resp.json()
             except ValueError as e:
                 raise SourceError("NVD: response wasn't JSON") from e
-            pages.append(data)
+            # Rate each page as it arrives; full records are large, so don't keep them
+            for cid, ts in parse([data], rule).items():
+                cves.setdefault(cid, ts)
             got = len(data.get("vulnerabilities", []))
+            seen += got
             total = int(data.get("totalResults", 0))
             index += got
             time.sleep(pause)
             if got == 0 or index >= total:
                 break
-    cves = parse(pages)
-    log.info("NVD: %d critical CVEs in range", len(cves))
+    log.info("NVD: %d CVEs in range, %d rated critical (%s)", seen, len(cves), rule)
     return compute(cves, current, baseline, lag)

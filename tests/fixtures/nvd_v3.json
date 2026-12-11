@@ -1,6 +1,106 @@
-{"resultsPerPage": 3, "startIndex": 0, "totalResults": 3, "format": "NVD_CVE", "version": "2.0", "timestamp": "2026-12-09T20:30:01.123",
+{
+ "resultsPerPage": 5,
+ "startIndex": 0,
+ "totalResults": 5,
+ "format": "NVD_CVE",
+ "version": "2.0",
+ "timestamp": "2026-12-09T20:30:01.123",
  "vulnerabilities": [
-  {"cve": {"id": "CVE-2026-9001", "sourceIdentifier": "psirt@example.com", "published": "2026-12-09T15:15:10.123", "lastModified": "2026-12-09T15:15:10.123", "vulnStatus": "Received", "metrics": {"cvssMetricV31": [{"cvssData": {"baseScore": 9.8, "baseSeverity": "CRITICAL"}}]}}},
-  {"cve": {"id": "CVE-2026-9002", "sourceIdentifier": "psirt@example.com", "published": "2026-12-09T02:00:00.000", "lastModified": "2026-12-09T02:00:00.000", "vulnStatus": "Received", "metrics": {}}},
-  {"cve": {"id": "CVE-2026-8000", "sourceIdentifier": "psirt@example.com", "published": "2026-11-15T10:00:00.000", "lastModified": "2026-11-16T10:00:00.000", "vulnStatus": "Analyzed", "metrics": {}}}
- ]}
+  {
+   "cve": {
+    "id": "CVE-2026-9001",
+    "sourceIdentifier": "psirt@example.com",
+    "published": "2026-12-09T15:15:10.123",
+    "lastModified": "2026-12-09T15:15:10.123",
+    "vulnStatus": "Received",
+    "metrics": {
+     "cvssMetricV31": [
+      {
+       "source": "nvd@nist.gov",
+       "type": "Primary",
+       "cvssData": {
+        "baseScore": 9.8,
+        "baseSeverity": "CRITICAL"
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "cve": {
+    "id": "CVE-2026-9002",
+    "sourceIdentifier": "psirt@example.com",
+    "published": "2026-12-09T02:00:00.000",
+    "lastModified": "2026-12-09T02:00:00.000",
+    "vulnStatus": "Received",
+    "metrics": {
+     "cvssMetricV31": [
+      {
+       "source": "psirt@example.com",
+       "type": "Secondary",
+       "cvssData": {
+        "baseScore": 9.1,
+        "baseSeverity": "CRITICAL"
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "cve": {
+    "id": "CVE-2026-8000",
+    "sourceIdentifier": "psirt@example.com",
+    "published": "2026-11-15T10:00:00.000",
+    "lastModified": "2026-11-16T10:00:00.000",
+    "vulnStatus": "Analyzed",
+    "metrics": {
+     "cvssMetricV31": [
+      {
+       "source": "psirt@example.com",
+       "type": "Secondary",
+       "cvssData": {
+        "baseScore": 9.0,
+        "baseSeverity": "CRITICAL"
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "cve": {
+    "id": "CVE-2026-9004",
+    "published": "2026-12-09T10:00:00.000",
+    "metrics": {
+     "cvssMetricV31": [
+      {
+       "source": "nvd@nist.gov",
+       "type": "Primary",
+       "cvssData": {
+        "baseScore": 8.1,
+        "baseSeverity": "HIGH"
+       }
+      },
+      {
+       "source": "psirt@example.com",
+       "type": "Secondary",
+       "cvssData": {
+        "baseScore": 9.8,
+        "baseSeverity": "CRITICAL"
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "cve": {
+    "id": "CVE-2026-9005",
+    "published": "2026-12-09T11:00:00.000",
+    "metrics": {}
+   }
+  }
+ ]
+}

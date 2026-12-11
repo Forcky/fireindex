@@ -27,7 +27,13 @@ normalise:
   min_spread: 1.0            # guard for quiet signals: if p90 - median < this, use this instead
 
 nvd:
-  lag_days: 21               # NVD takes weeks to rate new CVEs, so look at windows this many days back
+  # The API's severity filter only sees NVD's own scores (a few % of CVEs now), so we
+  # rate every CVE ourselves. primary_then_cna: NVD's score if it has one, else the
+  # vendor's (CNA) score. "any": critical if any v3.x/v4.0 score says so.
+  severity_rule: primary_then_cna
+  lag_days: 7                # new CVEs take a few days to get any score
+  http:
+    timeout_seconds: 120     # unfiltered pages of 2,000 full CVE records are big
 
 kev:
   ransomware_bonus: 1        # extra count when knownRansomwareCampaignUse == "Known"

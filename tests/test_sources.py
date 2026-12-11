@@ -66,7 +66,9 @@ def test_acsc(cfg, windows):
 def test_nvd(cfg, windows):
     current, baseline = windows
     cves = nvd.parse([load_json("nvd_v3.json"), load_json("nvd_v4.json")])
+    # 9004: CNA says critical but NVD says high, so NVD wins; 9005 has no score
     assert set(cves) == {"CVE-2026-9001", "CVE-2026-9002", "CVE-2026-9003", "CVE-2026-8000"}
+    assert "CVE-2026-9004" in nvd.parse([load_json("nvd_v3.json")], rule="any")
     r = nvd.compute(cves, current, baseline)
     assert r.raw == 3  # 9001 de-duplicated across v3 and v4
     assert r.items[0].title == "CVE-2026-9003"
