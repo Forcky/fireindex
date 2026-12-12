@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+<channel>
+  <title>Australian Data Breach Tracker — IronSights</title>
+  <link>https://ironsights.com.au/australian-data-breach-tracker</link>
+  <item>
+    <title>Example Retail &amp; Co — Confirmed</title>
+    <link>https://ironsights.com.au/australian-data-breach-tracker</link>
+    <guid isPermaLink="false">breach:aaaa-1111</guid>
+    <pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
+    <description><![CDATA[Example Retail posted a notice after unauthorised access to a customer system. Names, emails & dates of birth may be involved.
+
+Sector: Retail & consumer · Threat actor: Unknown · Type: Unauthorised access · Affected: About 12,000 customers · Source: iTnews; company notice]]></description>
+    <category>Retail &amp; consumer</category>
+    <category>confirmed</category>
+  </item>
+  <item>
+    <title>Sample Health — Claimed</title>
+    <link>https://ironsights.com.au/australian-data-breach-tracker</link>
+    <guid isPermaLink="false">breach:bbbb-2222</guid>
+    <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
+    <description><![CDATA[A group claims to hold patient records.
+
+Sector: Healthcare · Threat actor: ExampleGroup · Type: Data theft · Source: DeXpose]]></description>
+    <category>Healthcare</category>
+    <category>claimed</category>
+  </item>
+  <item>
+    <title>Old Council — Resolved</title>
+    <link>https://ironsights.com.au/australian-data-breach-tracker</link>
+    <guid isPermaLink="false">breach:cccc-3333</guid>
+    <pubDate>Mon, 02 Nov 2026 00:00:00 GMT</pubDate>
+    <description><![CDATA[Old incident.]]></description>
+  </item>
+  <item>
+    <title>Duplicate — Confirmed</title>
+    <guid isPermaLink="false">breach:aaaa-1111</guid>
+    <pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
+  </item>
+</channel>
+</rss>

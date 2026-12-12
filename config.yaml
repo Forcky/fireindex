@@ -92,3 +92,20 @@ http:
 
 caption:
   max_items: 3               # name at most this many items per line, then "…"
+
+# Near-real-time alerts (python -m fireindex.alerts.main, .github/workflows/alerts.yml).
+# Each new item from these feeds is posted to Slack once. Separate from the gauge.
+alerts:
+  max_age_days: 7            # newly seen items older than this are recorded, not posted
+  max_posts_per_run: 10      # oldest first; the rest wait for the next run
+  fail_after: 8              # a source down this many runs in a row fails the job (~2h at 15 min)
+  keep_days: 400             # forget seen items after this long (feeds only hold recent items)
+  sources:
+    # type: ironsights = IronSights breach tracker formatting; rss = any RSS/Atom feed.
+    # Add another feed by adding an entry with a new name, type: rss, url and kind.
+    au_breaches:
+      type: ironsights
+      kind: New Australian data breach
+      url: https://ironsights.com.au/australian-data-breach-tracker/feed.xml
+      home: https://ironsights.com.au/australian-data-breach-tracker
+      max_summary_chars: 500
