@@ -1,9 +1,11 @@
 {
  "failures": {},
  "seen": {
+  "au_breaches:breach:00e8b113-5301-4f0a-abe8-29b2d242f81c": "2026-12-12",
   "au_breaches:breach:04951c74-a274-43a2-914d-7215649e9983": "2026-12-12",
   "au_breaches:breach:053e1ce2-ce65-42ef-b4ec-9fa2e69b7c8b": "2026-12-12",
   "au_breaches:breach:0ad92078-91d6-471b-ae82-982c9cfadfa8": "2026-12-12",
+  "au_breaches:breach:0e07f4d7-5143-4a18-8476-76be52622516": "2026-12-12",
   "au_breaches:breach:0ea6cfed-d373-4e81-b436-c73140e8f525": "2026-12-12",
   "au_breaches:breach:0fec63c3-97ef-4191-b0cd-7e772559c4fa": "2026-12-12",
   "au_breaches:breach:1059ad79-d31b-4f95-87e1-4884acd22cfd": "2026-12-12",
@@ -39,6 +41,7 @@
   "au_breaches:breach:7c8d73e2-7017-4d87-ba35-10af7e0d8d95": "2026-12-12",
   "au_breaches:breach:80eb461f-9075-42c7-aa25-4365c0e4d587": "2026-12-12",
   "au_breaches:breach:83a0bf44-42a7-40aa-9b00-fe2f3e25e6d2": "2026-12-12",
+  "au_breaches:breach:8c7e5857-7791-4ce9-b975-bef37e575530": "2026-12-12",
   "au_breaches:breach:8d698f69-eb36-43b3-80f6-3d56b9eb5809": "2026-12-12",
   "au_breaches:breach:91592115-5688-4587-a93a-8ba14a7ec12d": "2026-12-12",
   "au_breaches:breach:946ca96b-e295-4316-bc83-2af5f9d2bf57": "2026-12-12",
