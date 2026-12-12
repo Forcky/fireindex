@@ -1,0 +1,73 @@
+name: Breach alerts
+
+on:
+  schedule:
+    # Every 15 minutes. GitHub can start scheduled jobs late when it's busy.
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run: show what would be posted, don't post or record"
+        type: boolean
+        default: true
+      post_latest:
+        description: "Testing: also post the N newest items again (0 = off)"
+        type: string
+        default: "0"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: alerts
+  cancel-in-progress: false
+
+jobs:
+  alerts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Post new alerts
+        env:
+          SLACK_BOT_TOKEN: ${{ secrets.SLACK_BOT_TOKEN }}
+          # Optional: a separate channel for alerts. Falls back to the gauge's channel.
+          SLACK_ALERTS_CHANNEL_ID: ${{ secrets.SLACK_ALERTS_CHANNEL_ID }}
+          SLACK_CHANNEL_ID: ${{ secrets.SLACK_CHANNEL_ID }}
+          EVENT: ${{ github.event_name }}
+          DRY_RUN: ${{ inputs.dry_run }}
+          POST_LATEST: ${{ inputs.post_latest }}
+        run: |
+          args=()
+          if [ "$EVENT" = "workflow_dispatch" ]; then
+            [ "$DRY_RUN" = "true" ] && args+=(--dry-run)
+            [[ "$POST_LATEST" =~ ^[0-9]+$ ]] && [ "$POST_LATEST" -gt 0 ] && args+=(--post-latest "$POST_LATEST")
+          fi
+          python -m fireindex.alerts.main "${args[@]}"
+
+      - name: Commit seen alerts
+        # Also after a failed run, so items that did post aren't posted again.
+        if: always()
+        run: |
+          if [ ! -f data/alerts_seen.json ] || { git ls-files --error-unmatch data/alerts_seen.json >/dev/null 2>&1 && git diff --quiet -- data/alerts_seen.json; }; then
+            echo "No change to seen alerts."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/alerts_seen.json
+          git commit -m "Record posted alerts"
+          # The daily gauge job also pushes to main; retry if we race it.
+          for i in 1 2 3 4; do
+            git pull --rebase && git push && exit 0
+            sleep $((i * 5))
+          done
+          exit 1

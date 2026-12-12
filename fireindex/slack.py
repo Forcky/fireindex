@@ -21,3 +21,14 @@ def post(png_path, caption, token, channel_id, title="How on fire is the world?"
     except SlackApiError as e:
         # Only the Slack error code, never the request (which carries the token).
         raise RuntimeError(f"Slack upload failed: {e.response.get('error', 'unknown_error')}") from None
+
+
+def post_text(text, token, channel_id):
+    """Post a plain mrkdwn message (used by the alerts job). No link previews,
+    so a run of several alerts stays compact."""
+    client = WebClient(token=token, timeout=30)
+    try:
+        client.chat_postMessage(channel=channel_id, text=text, mrkdwn=True,
+                                unfurl_links=False, unfurl_media=False)
+    except SlackApiError as e:
+        raise RuntimeError(f"Slack post failed: {e.response.get('error', 'unknown_error')}") from None

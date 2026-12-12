@@ -43,6 +43,31 @@ Five public cyber threat signals, weighted (all numbers live in [`config.yaml`](
 
 Source: Ransomware.live. Australian breach list from IronSights. CVE data from the NVD. KEV data from CISA. Alerts and advisories from ASD's ACSC.
 
+## Breach alerts
+
+A second job, [`alerts.yml`](.github/workflows/alerts.yml), checks every 15 minutes for new
+Australian data breaches on the [IronSights breach tracker](https://ironsights.com.au/australian-data-breach-tracker)
+and posts each new one to Slack as its own message: organisation, status (confirmed,
+investigating, claimed), a short summary, sector, people affected and who reported it.
+
+- **Once only:** posted items are recorded in [`data/alerts_seen.json`](data/alerts_seen.json),
+  which the job commits when it changes. A later status change on the tracker (claimed to
+  confirmed) isn't posted again.
+- **First run:** everything already in the feed is recorded without posting, so the channel
+  isn't flooded with old breaches. Newly seen items older than 7 days aren't posted either.
+- **Channel:** `SLACK_ALERTS_CHANNEL_ID` if that secret is set, otherwise the gauge's `SLACK_CHANNEL_ID`.
+- **Failures:** a feed that's down is skipped. After 8 failed runs in a row (about 2 hours)
+  the job fails, so GitHub emails the owner.
+- **Testing:** run the workflow by hand. `dry_run` (on by default) shows what would be posted;
+  `post_latest: 1` posts the newest breach again.
+- **More sources:** add an entry under `alerts.sources` in `config.yaml`. Any RSS or Atom
+  feed works with `type: rss`; a source that needs its own formatting gets a class in
+  [`fireindex/alerts/sources.py`](fireindex/alerts/sources.py).
+
+```bash
+python -m fireindex.alerts.main --dry-run
+```
+
 ## Running it locally
 
 ```bash
