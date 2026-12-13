@@ -16,14 +16,21 @@ KEYS = {"ABUSEIPDB_API_KEY": "a", "VIRUSTOTAL_API_KEY": "v", "ABUSECH_AUTH_KEY":
     ("Evil-Example[.]com", "domain", "evil-example.com", "domain"),
     ("hxxps://evil.example[.]com/a?b=1", "url", "https://evil.example.com/a?b=1", "URL"),
     ("hxxp[:]//evil.example.com/x", "url", "http://evil.example.com/x", "URL"),
-    ("D41D8CD98F00B204E9800998ECF8427E", "hash", "d41d8cd98f00b204e9800998ecf8427e", "MD5"),
-    ("da39a3ee5e6b4b0d3255bfef95601890afd80709", "hash", "da39a3ee5e6b4b0d3255bfef95601890afd80709", "SHA-1"),
-    ("e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "hash",
-     "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "SHA-256"),
+    ("44D88612FEA8A8F36DE82E1278ABB02F", "hash", "44d88612fea8a8f36de82e1278abb02f", "MD5"),
+    ("3395856ce81f2b7382dee72602f798b642f14140", "hash", "3395856ce81f2b7382dee72602f798b642f14140", "SHA-1"),
+    ("275a021bbfb6489e54d471899f7db9d1663fc695ec2fe2a2c4538aabf651fd0f", "hash",
+     "275a021bbfb6489e54d471899f7db9d1663fc695ec2fe2a2c4538aabf651fd0f", "SHA-256"),
 ])
 def test_classify(text, kind, value, label):
     ind = ioc.classify(text)
     assert (ind.kind, ind.value, ind.label) == (kind, value, label)
+
+
+def test_empty_file_hashes_are_explained():
+    for h in ("d41d8cd98f00b204e9800998ecf8427e", "da39a3ee5e6b4b0d3255bfef95601890afd80709",
+              "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"):
+        with pytest.raises(ioc.NotAnIndicator, match="empty"):
+            ioc.classify(h)
 
 
 @pytest.mark.parametrize("text", ["10.0.0.1", "127.0.0.1", "192.168.1.1", "::1", "hello", "a b", "",
@@ -103,10 +110,10 @@ def test_url_and_hash_paths(monkeypatch):
     assert report.findings[0].summary == "not seen before"
     assert report.findings[1].summary == "listed as malware_download (online), tags elf, mirai"
     calls.clear()
-    ioc.lookup(ioc.classify("d41d8cd98f00b204e9800998ecf8427e"), KEYS, BCFG)
-    assert calls[1]["data"] == {"md5_hash": "d41d8cd98f00b204e9800998ecf8427e"}
+    ioc.lookup(ioc.classify("44d88612fea8a8f36de82e1278abb02f"), KEYS, BCFG)
+    assert calls[1]["data"] == {"md5_hash": "44d88612fea8a8f36de82e1278abb02f"}
     calls.clear()
-    ioc.lookup(ioc.classify("da39a3ee5e6b4b0d3255bfef95601890afd80709"), KEYS, BCFG)
+    ioc.lookup(ioc.classify("3395856ce81f2b7382dee72602f798b642f14140"), KEYS, BCFG)
     assert [c["name"] for c in calls] == ["VirusTotal"]  # URLhaus has no SHA-1
 
 

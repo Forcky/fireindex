@@ -34,6 +34,12 @@ VT_GUI = "https://www.virustotal.com/gui/{}/{}"
 URLHAUS_API = "https://urlhaus-api.abuse.ch/v1/{}/"
 
 HASH_KINDS = {32: "MD5", 40: "SHA-1", 64: "SHA-256"}
+# Hashes of an empty (zero-byte) file: every source has seen these, so a lookup says nothing.
+EMPTY_FILE_HASHES = {
+    "d41d8cd98f00b204e9800998ecf8427e",
+    "da39a3ee5e6b4b0d3255bfef95601890afd80709",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+}
 DOMAIN_RE = re.compile(r"^(?=.{1,253}$)(?:[a-z0-9_](?:[a-z0-9_-]{0,61}[a-z0-9])?\.)+[a-z][a-z0-9-]{1,62}$", re.I)
 
 
@@ -82,6 +88,10 @@ def classify(text):
             raise NotAnIndicator(f"`{t}` is a private or reserved address, so open sources won't know it.")
         return Indicator("ip", str(ip), f"IPv{ip.version}")
     if re.fullmatch(r"[0-9a-fA-F]+", t) and len(t) in HASH_KINDS:
+        if t.lower() in EMPTY_FILE_HASHES:
+            raise NotAnIndicator(f"`{t.lower()}` is the {HASH_KINDS[len(t)]} of an empty (zero-byte) file. "
+                                 "Malware sites serve empty files too, so sources list it, but it tells you nothing. "
+                                 "The download was probably blocked or failed.")
         return Indicator("hash", t.lower(), HASH_KINDS[len(t)])
     if re.match(r"^https?://", t, re.I):
         return Indicator("url", t, "URL")
