@@ -1,32 +1,42 @@
 name: Breach alerts
+run-name: ${{ (github.event_name == 'schedule' || inputs.loop) && 'Breach alerts loop' || 'Breach alerts' }}
+
+# GitHub's cron is unreliable on busy free runners, so the real schedule is a
+# loop (scripts/alerts_loop.sh): one run checks the feeds every 15 minutes for
+# about 5h40m, also starts the daily gauge in its posting window, then starts the
+# next loop run itself. The cron below only restarts the loop if the chain breaks;
+# a scheduled run exits straight away if a loop is already running.
 
 on:
   schedule:
-    # Every 15 minutes, off the hour. GitHub delays or drops scheduled jobs at
-    # busy times like :00 and :15, and can start them late anyway.
-    - cron: "7,22,37,52 * * * *"
+    - cron: "7,37 * * * *"
   workflow_dispatch:
     inputs:
+      loop:
+        description: "Start the 15-minute loop (posts for real). Leave off for a one-off check."
+        type: boolean
+        default: false
       dry_run:
-        description: "Dry run: show what would be posted, don't post or record"
+        description: "One-off check only: show what would be posted, don't post or record"
         type: boolean
         default: true
+      previous_run:
+        description: "Set by the loop: the run that started this one"
+        type: string
+        default: "0"
       post_latest:
-        description: "Testing: also post the N newest items again (0 = off)"
+        description: "One-off check only: also post the N newest items again (0 = off)"
         type: string
         default: "0"
 
 permissions:
   contents: write
-
-concurrency:
-  group: alerts
-  cancel-in-progress: false
+  actions: write    # lets the loop start the next loop run and the daily gauge
 
 jobs:
   alerts:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 355
     steps:
       - uses: actions/checkout@v5
 
@@ -39,36 +49,31 @@ jobs:
 
       - name: Post new alerts
         env:
+          GH_TOKEN: ${{ github.token }}
           SLACK_BOT_TOKEN: ${{ secrets.SLACK_BOT_TOKEN }}
           # Optional: a separate channel for alerts. Falls back to the gauge's channel.
           SLACK_ALERTS_CHANNEL_ID: ${{ secrets.SLACK_ALERTS_CHANNEL_ID }}
           SLACK_CHANNEL_ID: ${{ secrets.SLACK_CHANNEL_ID }}
           EVENT: ${{ github.event_name }}
+          LOOP: ${{ inputs.loop }}
+          PREVIOUS_RUN: ${{ inputs.previous_run }}
           DRY_RUN: ${{ inputs.dry_run }}
           POST_LATEST: ${{ inputs.post_latest }}
         run: |
-          args=()
-          if [ "$EVENT" = "workflow_dispatch" ]; then
-            [ "$DRY_RUN" = "true" ] && args+=(--dry-run)
-            [[ "$POST_LATEST" =~ ^[0-9]+$ ]] && [ "$POST_LATEST" -gt 0 ] && args+=(--post-latest "$POST_LATEST")
-          fi
-          python -m fireindex.alerts.main "${args[@]}"
-
-      - name: Commit seen alerts
-        # Also after a failed run, so items that did post aren't posted again.
-        if: always()
-        run: |
-          if [ ! -f data/alerts_seen.json ] || { git ls-files --error-unmatch data/alerts_seen.json >/dev/null 2>&1 && git diff --quiet -- data/alerts_seen.json; }; then
-            echo "No change to seen alerts."
-            exit 0
-          fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/alerts_seen.json
-          git commit -m "Record posted alerts"
-          # The daily gauge job also pushes to main; retry if we race it.
-          for i in 1 2 3 4; do
-            git pull --rebase && git push && exit 0
-            sleep $((i * 5))
-          done
-          exit 1
+          if [ "$EVENT" = "schedule" ] || [ "$LOOP" = "true" ]; then
+            exec scripts/alerts_loop.sh
+          fi
+          # One-off manual check
+          args=()
+          [ "$DRY_RUN" = "true" ] && args+=(--dry-run)
+          [[ "$POST_LATEST" =~ ^[0-9]+$ ]] && [ "$POST_LATEST" -gt 0 ] && args+=(--post-latest "$POST_LATEST")
+          rc=0
+          python -m fireindex.alerts.main "${args[@]}" || rc=$?
+          if [ -f data/alerts_seen.json ] && ! git diff --quiet -- data/alerts_seen.json; then
+            git add data/alerts_seen.json
+            git commit -q -m "Record posted alerts"
+            for i in 1 2 3 4; do git pull -q --rebase && git push -q && break; sleep $((i * 5)); done
+          fi
+          exit $rc

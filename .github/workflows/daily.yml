@@ -21,6 +21,10 @@ on:
         description: "Optional Hobart date to run as (YYYY-MM-DD), for testing"
         type: string
         required: false
+      as_schedule:
+        description: "Behave exactly like a scheduled run (posting window and once-a-day checks apply). Used by the alerts loop."
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -53,9 +57,11 @@ jobs:
           DRY_RUN: ${{ inputs.dry_run }}
           RUN_DATE: ${{ inputs.date }}
           REPOST: ${{ inputs.repost }}
+          AS_SCHEDULE: ${{ inputs.as_schedule }}
         run: |
           args=()
-          if [ "$EVENT" = "workflow_dispatch" ]; then
+          # A dispatch with as_schedule runs with no arguments, like the cron.
+          if [ "$EVENT" = "workflow_dispatch" ] && [ "$AS_SCHEDULE" != "true" ]; then
             args+=(--force)
             [ "$DRY_RUN" = "true" ] && args+=(--dry-run)
             [ -n "$RUN_DATE" ] && args+=(--date "$RUN_DATE")

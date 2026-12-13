@@ -58,7 +58,14 @@ investigating, claimed), a short summary, sector, people affected and who report
 - **Channel:** `SLACK_ALERTS_CHANNEL_ID` if that secret is set, otherwise the gauge's `SLACK_CHANNEL_ID`.
 - **Failures:** a feed that's down is skipped. After 8 failed runs in a row (about 2 hours)
   the job fails, so GitHub emails the owner.
-- **Testing:** run the workflow by hand. `dry_run` (on by default) shows what would be posted;
+- **Scheduling:** GitHub's cron often delays or skips runs on free runners, so the job
+  keeps itself going instead ([`scripts/alerts_loop.sh`](scripts/alerts_loop.sh)). One run
+  checks every 15 minutes for about 5h40m, then starts the next run. While it runs, it also
+  starts the daily gauge (as a normal scheduled-style run, so the 7 to 9am weekday window
+  and once-a-day checks still apply) if today hasn't been posted. The cron in `alerts.yml`
+  only restarts the loop if the chain ever breaks. To start it by hand, run the workflow
+  with `loop` ticked.
+- **Testing:** run the workflow by hand with `loop` off. `dry_run` (on by default) shows what would be posted;
   `post_latest: 1` posts the newest breach again.
 - **More sources:** add an entry under `alerts.sources` in `config.yaml`. Any RSS or Atom
   feed works with `type: rss`; a source that needs its own formatting gets a class in
