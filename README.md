@@ -68,6 +68,27 @@ investigating, claimed), a short summary, sector, people affected and who report
 python -m fireindex.alerts.main --dry-run
 ```
 
+## Weekly roundup
+
+[`roundup.yml`](.github/workflows/roundup.yml) posts one message to the gauge channel every Friday at
+about 3pm Hobart time, covering the last 7 days:
+
+1. **Gauge trend:** each day's score, the weekly average and the change on last week (from `data/history.csv`).
+2. **Top breaches:** the three biggest breaches on the IronSights tracker, ranked by the gauge's impact points.
+3. **New on CISA KEV:** how many were added, how many are linked to ransomware, and the first five.
+4. **One notable read:** put a link (and an optional note after `|`) in
+   [`data/notable_read.txt`](data/notable_read.txt) during the week, or pass `read_url` when running it by
+   hand. Otherwise the bot picks from the feeds under `roundup.reads` in `config.yaml`, preferring
+   stories that mention Australia, then this week's breached organisations and KEV vendors.
+
+It posts once per week (`data/roundup_history.csv`) and clears `notable_read.txt` after posting. Set
+`SLACK_ROUNDUP_CHANNEL_ID` to send it somewhere other than the gauge's channel. A manual run is a dry run
+by default.
+
+```bash
+python -m fireindex.roundup --dry-run --force
+```
+
 ## Running it locally
 
 ```bash
@@ -101,6 +122,7 @@ Add these under **Settings → Secrets and variables → Actions**:
 | `SLACK_CHANNEL_ID` | Channel details in Slack (starts with `C`) |
 | `RANSOMWARE_LIVE_API_KEY` | [my.ransomware.live](https://my.ransomware.live) |
 | `NVD_API_KEY` | [nvd.nist.gov/developers/request-an-api-key](https://nvd.nist.gov/developers/request-an-api-key) |
+| `SLACK_ROUNDUP_CHANNEL_ID` | Optional: channel for the weekly roundup (defaults to `SLACK_CHANNEL_ID`) |
 
 ### Slack app setup
 
