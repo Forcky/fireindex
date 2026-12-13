@@ -2,8 +2,9 @@ name: Breach alerts
 
 on:
   schedule:
-    # Every 15 minutes. GitHub can start scheduled jobs late when it's busy.
-    - cron: "*/15 * * * *"
+    # Every 15 minutes, off the hour: GitHub delays or drops scheduled jobs at
+    # busy times like :00 and :15, and can start them late anyway.
+    - cron: "7,22,37,52 * * * *"
   workflow_dispatch:
     inputs:
       dry_run:
