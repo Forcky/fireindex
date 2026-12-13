@@ -251,3 +251,65 @@ def test_only_and_skip(cfg, tmp_path, monkeypatch):
     _, _, _, state = run(cfg, tmp_path, monkeypatch, sources=[a, b],
                          env={"SLACK_BOT_TOKEN": "x", "SLACK_CHANNEL_ID": "C1", "ALERTS_SKIP": "a"})
     assert list(json.loads(state.read_text())["failures"]) == ["b"]
+
+
+# --- ransomware.live claims against Australian organisations -----------------
+
+def rl_source(cfg, env=None):
+    from fireindex.alerts.sources import RansomwareLiveClaims
+    return RansomwareLiveClaims("au_ransomware", cfg["alerts"]["sources"]["au_ransomware"], cfg["http"], env)
+
+
+def test_parse_ransomware_claims_au_only(cfg):
+    from conftest import load_json
+    records = load_json("ransomware_victims.json")["victims"]
+    items = rl_source(cfg).parse(records, now=NOW)
+    assert [a.title for a in items] == ["Example Pty Ltd", "Southern Widgets"]
+    a = items[0]
+    assert a.key == "au_ransomware:dmljdGltMUBha2lyYQ=="
+    head, facts, tail = a.text.split("\n")
+    assert head == ":skull: *Ransomware claim: Example Pty Ltd* (claimed by akira)"
+    assert facts == "_Sector: Construction · Website: example[.]com[.]au · Listed: 09 Dec 2026_"
+    assert tail == ("<https://www.ransomware.live/id/dmljdGltMUBha2lyYQ==|View on Ransomware.live> · "
+                    "Leak-site claims are unverified. Source: Ransomware.live")
+    assert "claimed by lockbit5" in items[1].text
+
+
+def test_ransomware_claims_recent_days_and_description(cfg):
+    records = [
+        {"id": "old", "victim": "Old Co", "group": "x", "country": "AU", "discovered": "2026-09-01 00:00:00"},
+        {"id": "new", "victim": "New Co", "group": "y", "country": "au", "discovered": "2026-12-11 00:00:00",
+         "description": "Claims <b>200 GB</b> of data", "activity": "Not Found"},
+    ]
+    items = rl_source(cfg).parse(records, now=NOW)
+    assert [a.id for a in items] == ["new"]
+    assert "Claims 200 GB of data" in items[0].text and "Sector" not in items[0].text
+
+
+def test_ransomware_claims_need_key(cfg):
+    import pytest
+    from fireindex.sources.common import SourceError
+    with pytest.raises(SourceError):
+        rl_source(cfg, env={}).fetch(now=NOW)
+
+
+def test_ransomware_claims_fetch_months(cfg, monkeypatch):
+    from fireindex.alerts import sources as srcmod
+    calls = []
+
+    class Resp:
+        def __init__(self, payload):
+            self.payload = payload
+
+        def json(self):
+            return self.payload
+
+    def fake_get(url, params=None, headers=None, http_cfg=None, name=""):
+        calls.append((params["year"], params["month"], headers["X-API-KEY"]))
+        return Resp({"victims": [{"id": f"{params['month']}", "victim": "Co", "group": "g",
+                                  "country": "AU", "discovered": "2026-12-10 00:00:00"}]})
+
+    monkeypatch.setattr(srcmod, "http_get", fake_get)
+    items = rl_source(cfg, env={"RANSOMWARE_LIVE_API_KEY": "k"}).fetch(now=NOW)
+    assert calls == [(2026, 11, "k"), (2026, 12, "k")]
+    assert len(items) == 2

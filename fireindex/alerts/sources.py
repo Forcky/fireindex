@@ -21,7 +21,8 @@ import feedparser
 
 from ..sources import acsc as acsc_source
 from ..sources import kev as kev_source
-from ..sources.common import SourceError, http_get
+from ..sources import ransomware as rl_source
+from ..sources.common import SourceError, http_get, parse_ts
 from ..sources.breaches import STATUS_SUFFIX, _field
 
 EASTERN = ZoneInfo("America/New_York")
@@ -274,7 +275,106 @@ class AcscSource(Source):
                      {"kind": kind, "critical": critical})
 
 
-KINDS = {"rss": RssSource, "ironsights": IronSightsBreaches, "kev": KevSource, "acsc": AcscSource}
+class RansomwareLiveClaims(Source):
+    """Ransomware leak-site claims against organisations in one country, from the
+    ransomware.live PRO API (the same /victims/ endpoint the gauge uses).
+
+    Only victims discovered in the last `recent_days` days are returned. Their
+    terms ask us to credit "Source: Ransomware.live", which every post does.
+    """
+
+    VICTIM_URL = "https://www.ransomware.live/id/{}"
+
+    def __init__(self, name, scfg, http_cfg, env=None):
+        super().__init__(name, scfg, http_cfg, env)
+        self.country = scfg.get("country", "AU").upper()
+
+    def fetch(self, now=None):
+        key = self.env.get("RANSOMWARE_LIVE_API_KEY")
+        if not key:
+            raise SourceError(f"{self.name}: RANSOMWARE_LIVE_API_KEY not set")
+        now = now or datetime.now(timezone.utc)
+        since = now - timedelta(days=int(self.cfg.get("recent_days", 30)))
+        headers = {"X-API-KEY": key, "Accept": "application/json"}
+        records = []
+        for year, month in rl_source.months_between(since, now):
+            offset = 0
+            for _ in range(rl_source.MAX_PAGES):
+                params = {"year": year, "month": month, "limit": rl_source.PAGE_LIMIT}
+                if offset:
+                    params["offset"] = offset
+                resp = http_get(f"{rl_source.BASE}/victims/", params=params, headers=headers,
+                                http_cfg=self.http_cfg, name=self.name)
+                try:
+                    payload = resp.json()
+                except ValueError as e:
+                    raise SourceError(f"{self.name}: response wasn't JSON") from e
+                page = rl_source._records(payload)
+                records.extend(page)
+                nxt = payload.get("next_offset") if isinstance(payload, dict) else None
+                if not nxt or not page:
+                    break
+                offset = nxt
+        return self.parse(records, now)
+
+    def parse(self, records, now=None):
+        now = now or datetime.now(timezone.utc)
+        since = now - timedelta(days=int(self.cfg.get("recent_days", 30)))
+        out, seen = [], set()
+        for r in records:
+            if not isinstance(r, dict):
+                continue
+            if str(r.get("country") or "").strip().upper() != self.country:
+                continue
+            ts = None
+            for f in rl_source.DATE_FIELDS:
+                ts = parse_ts(r.get(f))
+                if ts:
+                    break
+            if ts is None or ts < since:
+                continue
+            name = (r.get("victim") or r.get("post_title") or "").strip()
+            group = (r.get("group") or r.get("group_name") or "").strip()
+            uid = str(r.get("id") or f"{group.lower()}:{name.lower()}")
+            if not name or uid in seen:
+                continue
+            seen.add(uid)
+            out.append(self.build(r, uid, ts, name, group))
+        return out
+
+    def build(self, r, uid, published, name, group):
+        link = r.get("permalink") or r.get("url") or (self.VICTIM_URL.format(r["id"]) if r.get("id") else "")
+        if not str(link).startswith("http"):
+            link = ""
+        lines = [f":skull: *{slack_escape(self.kind)}: {slack_escape(name)}*"
+                 + (f" (claimed by {slack_escape(group)})" if group else "")]
+        desc = shorten(clean(r.get("description") or ""), self.cfg.get("max_summary_chars", 400))
+        if desc:
+            lines.append(slack_escape(desc))
+        facts = []
+        sector = (r.get("activity") or r.get("sector") or "").strip()
+        if sector and sector.lower() not in ("not found", "unknown"):
+            facts.append(f"Sector: {sector}")
+        site = (r.get("website") or r.get("domain") or "").strip()
+        if site:
+            facts.append(f"Website: {defang(site)}")
+        facts.append(f"Listed: {published:%d %b %Y}")
+        lines.append("_" + slack_escape(" · ".join(facts)) + "_")
+        tail = "Leak-site claims are unverified. Source: Ransomware.live"
+        if link:
+            tail = f"<{link}|View on Ransomware.live> · " + tail
+        lines.append(tail)
+        return Alert(self.name, uid, self.kind, name, published, "\n".join(lines), link,
+                     {"group": group, "sector": sector})
+
+
+def defang(host):
+    """example.com.au -> example[.]com[.]au, so Slack doesn't make it a link."""
+    return host.replace("http://", "hxxp://").replace("https://", "hxxps://").replace(".", "[.]")
+
+
+KINDS = {"rss": RssSource, "ironsights": IronSightsBreaches, "kev": KevSource, "acsc": AcscSource,
+         "ransomware_live": RansomwareLiveClaims}
 
 
 def build_sources(cfg, env=None):

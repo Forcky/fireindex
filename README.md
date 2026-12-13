@@ -68,6 +68,15 @@ investigating, claimed), a short summary, sector, people affected and who report
 python -m fireindex.alerts.main --dry-run
 ```
 
+### Ransomware claims against Australian organisations
+
+The `au_ransomware` source posts each new [ransomware.live](https://www.ransomware.live) leak-site victim
+listed with country AU to the breach alerts channel. These claims often show up before a breach is
+public. Each post names the victim, the gang, the sector and website where given, and when it was listed,
+says the claim is unverified, and credits "Source: Ransomware.live" as their terms require. It uses the
+same PRO API key as the gauge (`RANSOMWARE_LIVE_API_KEY`) and only tracks claims listed in the last
+30 days. Change `country` in `config.yaml` to follow another country.
+
 ### Advisories channel: CISA KEV and ACSC
 
 The same job can post to a separate, opt-in advisories channel:
