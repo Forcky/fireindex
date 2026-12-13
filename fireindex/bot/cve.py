@@ -46,6 +46,8 @@ CWE_NAMES = {
     "CWE-918": "server-side request forgery (SSRF)", "CWE-1321": "prototype pollution",
 }
 
+GENERIC_CWES = {"CWE-20", "CWE-119", "CWE-200", "CWE-269", "CWE-284", "CWE-285"}
+
 ATTACK_VECTOR = {"N": "over the network", "A": "from the same local network",
                  "L": "with local access to the machine", "P": "with physical access to the device"}
 PRIVILEGES = {"N": "without logging in", "L": "with an ordinary user account", "H": "with an admin account"}
@@ -177,7 +179,10 @@ def vector_parts(vector):
 
 def plain_english(info):
     """One or two sentences a non-specialist can follow."""
-    weakness = next((CWE_NAMES[c] for c in info.cwes if c in CWE_NAMES), "")
+    # Prefer a specific weakness ("command injection") over a broad one ("input validation")
+    known = [c for c in info.cwes if c in CWE_NAMES]
+    specific = [c for c in known if c not in GENERIC_CWES]
+    weakness = CWE_NAMES[(specific or known)[0]] if known else ""
     # KEV has the vendor's own capitalisation ("FortiOS"); CPE names are lower case
     kev_product = (f"{info.kev.get('vendorProject', '')} {info.kev.get('product', '')}".strip()
                    if info.kev else "")
