@@ -51,6 +51,8 @@ def test_plain_english():
     assert cve.plain_english(info) == (
         "A cross-site scripting (XSS) flaw. An attacker can exploit it over the network, without logging in "
         "and if someone is tricked into opening a link or file, and would have limited impact.")
+    info.cwes = ["CWE-20", "CWE-77"]
+    assert cve.plain_english(info).startswith("A command injection flaw.")
     info.cwes = ["CWE-416"]
     info.score = cve.Score(7.8, "High", "4.0", "CVSS:4.0/AV:L/AC:L/AT:N/PR:L/UI:N/VC:H/VI:N/VA:H", False)
     assert cve.plain_english(info).startswith("A use-after-free flaw.")
