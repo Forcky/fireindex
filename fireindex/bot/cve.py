@@ -297,8 +297,10 @@ def format_reply(info, max_description=400):
     elif "CISA KEV" not in info.errors:
         lines.append(":large_green_circle: *Exploited in the wild:* not in CISA KEV.")
     if info.epss is not None:
+        rank = ("in the top 1% of CVEs" if info.percentile >= 0.99
+                else f"higher than {int(info.percentile * 100)}% of CVEs")
         lines.append(f":crystal_ball: *Exploit odds:* {info.epss:.1%} chance of exploitation in the next 30 days "
-                     f"(EPSS; higher than {int(info.percentile * 100)}% of CVEs).")
+                     f"(EPSS; {rank}).")
     if info.exploit_refs:
         n = info.exploit_refs
         lines.append(f":hammer: *Public exploit:* NVD links {n} exploit reference{'s' if n != 1 else ''}.")
