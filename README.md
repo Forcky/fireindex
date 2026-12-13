@@ -80,6 +80,13 @@ server, a small VM). GitHub Actions can't do this, because Slack needs an answer
   (and linked to ransomware), the [EPSS](https://www.first.org/epss/) chance of exploitation in the next
   30 days, whether NVD links a public exploit, a plain-English line built from the CVSS vector and
   weakness type, and NVD's description. Set `bot.cve_response: ephemeral` to make replies private.
+- **`/ioc <indicator>`** checks an IP, domain, URL or MD5/SHA-1/SHA-256 hash against
+  [AbuseIPDB](https://www.abuseipdb.com) (IPs), [VirusTotal](https://www.virustotal.com) and
+  [URLhaus](https://urlhaus.abuse.ch), and gives a verdict (malicious, suspicious, no hits) with each
+  source's detail. Defanged input (`1.2.3[.]4`, `hxxps://`) is fine, and replies always show the
+  indicator defanged. Replies go only to the person who asked, since they may be working an incident;
+  `/ioc share <indicator>` posts to the channel. Private and reserved IPs are refused. Answers are cached
+  for an hour, and VirusTotal's free limits (4 a minute, 500 a day) are enforced locally.
 
 ### Running the listener
 
@@ -97,11 +104,17 @@ python -m fireindex.bot
 | `SLACK_BOT_TOKEN` | Same bot token as the scheduled jobs |
 | `SLACK_APP_TOKEN` | App-level token (`xapp-…`) with `connections:write`, from **Basic Information → App-Level Tokens** |
 | `NVD_API_KEY` | Optional, but raises NVD's rate limit |
+| `ABUSEIPDB_API_KEY` | `/ioc`: free key from [abuseipdb.com/account/api](https://www.abuseipdb.com/account/api) |
+| `VIRUSTOTAL_API_KEY` | `/ioc`: free community key from your VirusTotal profile (not for commercial use) |
+| `ABUSECH_AUTH_KEY` | `/ioc`: free key from [auth.abuse.ch](https://auth.abuse.ch/) (URLhaus) |
+
+Each `/ioc` key is optional: a source without a key is left out of the reply.
 
 ### Slack app setup for commands
 
 1. **Socket Mode:** turn it on under **Settings → Socket Mode** (this creates or uses the app-level token).
-2. **Slash Commands:** add `/cve` with the usage hint `CVE-2026-1234`. No request URL is needed in Socket Mode.
+2. **Slash Commands:** add `/cve` with the usage hint `CVE-2026-1234`, and `/ioc` with the hint
+   `1.2.3.4, domain, URL or hash`. No request URL is needed in Socket Mode.
 3. **OAuth & Permissions:** add the `commands` bot scope, then reinstall the app to the workspace.
 
 ## Running it locally
