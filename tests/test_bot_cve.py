@@ -68,7 +68,7 @@ def test_format_reply_in_kev():
     assert lines[1] == ":red_circle: *Score:* 9.8 Critical (CVSS 3.1, NVD)"
     assert "since 9 Dec 2026, used in ransomware campaigns." in lines[2]
     assert lines[3] == (":crystal_ball: *Exploit odds:* 94.3% chance of exploitation in the next 30 days "
-                        "(EPSS; higher than 99% of CVEs).")
+                        "(EPSS; in the top 1% of CVEs).")
     assert lines[4] == ":hammer: *Public exploit:* NVD links 1 exploit reference."
     assert lines[5].startswith("*In plain English:* A heap-based buffer overflow flaw in Fortinet FortiOS.")
     assert lines[6].startswith("> A heap-based")
@@ -104,6 +104,7 @@ def test_lookup_and_handler(monkeypatch):
     kev = cve.KevCache(fetch=lambda: {"CVE-2026-1234": KEV_ROW})
     reply, kind = botapp.handle_cve("cve-2026-1234", {"NVD_API_KEY": "k"}, kev, {"cve_response": "in_channel"})
     assert kind == "in_channel" and "CISA KEV" in reply and "50.0% chance" in reply
+    assert "higher than 97% of CVEs" in reply
     assert calls[0] == ("NVD", {"cveId": "CVE-2026-1234"}, {"apiKey": "k"})
     reply, kind = botapp.handle_cve("nonsense", {}, kev, {})
     assert kind == "ephemeral" and reply.startswith("Usage")
