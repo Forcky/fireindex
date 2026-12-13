@@ -313,3 +313,14 @@ def test_ransomware_claims_fetch_months(cfg, monkeypatch):
     items = rl_source(cfg, env={"RANSOMWARE_LIVE_API_KEY": "k"}).fetch(now=NOW)
     assert calls == [(2026, 11, "k"), (2026, 12, "k")]
     assert len(items) == 2
+
+
+def test_ransomware_claims_website_must_be_a_host(cfg):
+    from fireindex.alerts.sources import looks_like_host
+    assert looks_like_host("example.com.au") and looks_like_host("https://www.example.com/about")
+    assert not looks_like_host("H.J. Langdon & Co Pty Ltd") and not looks_like_host("")
+    records = [{"id": "x", "victim": "H.J. Langdon & Co Pty Ltd", "group": "aurora", "country": "AU",
+                "discovered": "2026-12-11 00:00:00", "website": "H.J. Langdon & Co Pty Ltd",
+                "permalink": "https://www.ransomware.live/id/eA"}]
+    text = rl_source(cfg).parse(records, now=NOW)[0].text
+    assert "Website" not in text and "<https://www.ransomware.live/id/eA|View on Ransomware.live>" in text

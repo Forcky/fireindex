@@ -356,7 +356,7 @@ class RansomwareLiveClaims(Source):
         if sector and sector.lower() not in ("not found", "unknown"):
             facts.append(f"Sector: {sector}")
         site = (r.get("website") or r.get("domain") or "").strip()
-        if site:
+        if looks_like_host(site):  # the field sometimes holds the company name instead
             facts.append(f"Website: {defang(site)}")
         facts.append(f"Listed: {published:%d %b %Y}")
         lines.append("_" + slack_escape(" · ".join(facts)) + "_")
@@ -366,6 +366,14 @@ class RansomwareLiveClaims(Source):
         lines.append(tail)
         return Alert(self.name, uid, self.kind, name, published, "\n".join(lines), link,
                      {"group": group, "sector": sector})
+
+
+HOST_RE = re.compile(r"^(?:https?://)?(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}(?:[/:]\S*)?$", re.I)
+
+
+def looks_like_host(value):
+    """True for 'example.com.au' or 'https://example.com/x', not for 'H.J. Langdon & Co Pty Ltd'."""
+    return bool(value) and bool(HOST_RE.match(value))
 
 
 def defang(host):
