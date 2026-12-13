@@ -68,6 +68,42 @@ investigating, claimed), a short summary, sector, people affected and who report
 python -m fireindex.alerts.main --dry-run
 ```
 
+## Slash commands
+
+A small always-on listener answers slash commands in Slack. It uses
+[Socket Mode](https://api.slack.com/apis/socket-mode): the bot opens an outbound connection to Slack,
+so it needs no public URL, open port or certificate and can run on any always-on box (a home
+server, a small VM). GitHub Actions can't do this, because Slack needs an answer within 3 seconds.
+
+- **`/cve CVE-2026-1234`** replies in the channel with the CVSS score (NVD's own rating, else the
+  vendor's), whether it's in [CISA KEV](https://www.cisa.gov/known-exploited-vulnerabilities-catalog)
+  (and linked to ransomware), the [EPSS](https://www.first.org/epss/) chance of exploitation in the next
+  30 days, whether NVD links a public exploit, a plain-English line built from the CVSS vector and
+  weakness type, and NVD's description. Set `bot.cve_response: ephemeral` to make replies private.
+
+### Running the listener
+
+```bash
+# Docker (recommended): secrets from the environment or a .env file next to compose.yaml
+SLACK_BOT_TOKEN=xoxb-... SLACK_APP_TOKEN=xapp-... NVD_API_KEY=... docker compose up -d --build
+
+# or straight from a checkout
+pip install -r requirements-bot.txt
+python -m fireindex.bot
+```
+
+| Variable | What it's for |
+|---|---|
+| `SLACK_BOT_TOKEN` | Same bot token as the scheduled jobs |
+| `SLACK_APP_TOKEN` | App-level token (`xapp-…`) with `connections:write`, from **Basic Information → App-Level Tokens** |
+| `NVD_API_KEY` | Optional, but raises NVD's rate limit |
+
+### Slack app setup for commands
+
+1. **Socket Mode:** turn it on under **Settings → Socket Mode** (this creates or uses the app-level token).
+2. **Slash Commands:** add `/cve` with the usage hint `CVE-2026-1234`. No request URL is needed in Socket Mode.
+3. **OAuth & Permissions:** add the `commands` bot scope, then reinstall the app to the workspace.
+
 ## Running it locally
 
 ```bash
@@ -126,6 +162,7 @@ fireindex/gauge.py      gauge renderer
 fireindex/caption.py    Slack caption
 fireindex/slack.py      files_upload_v2
 fireindex/main.py       CLI: --dry-run, --date, --force
+fireindex/bot/          slash commands over Socket Mode (python -m fireindex.bot; Dockerfile, compose.yaml)
 config.yaml             every tunable number
 data/history.csv        one row per post
 assets/fonts/           Inter (SIL Open Font License, see OFL.txt)

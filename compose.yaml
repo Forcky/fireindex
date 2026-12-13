@@ -1,0 +1,15 @@
+# docker compose up -d --build
+# Secrets come from the environment (e.g. `bws run -- docker compose up -d --build`)
+# or a .env file next to this one (never commit it; .env is in .gitignore).
+services:
+  bot:
+    build: .
+    restart: unless-stopped
+    environment:
+      SLACK_BOT_TOKEN: ${SLACK_BOT_TOKEN:?set SLACK_BOT_TOKEN}
+      SLACK_APP_TOKEN: ${SLACK_APP_TOKEN:?set SLACK_APP_TOKEN}
+      NVD_API_KEY: ${NVD_API_KEY:-}
+    logging:
+      driver: local
+      options:
+        max-size: 10m
