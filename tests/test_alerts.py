@@ -71,7 +71,8 @@ def test_first_run_seeds_without_posting(cfg, tmp_path, monkeypatch):
     items = source(cfg).parse(load_bytes("alerts_breaches.xml"))
     code, changed, posted, state = run(cfg, tmp_path, monkeypatch, items)
     assert (code, changed, posted) == (0, True, [])
-    assert len(json.loads(state.read_text())["seen"]) == 3
+    seen = json.loads(state.read_text())["seen"]
+    assert len(seen) == 4 and "au_breaches:_seeded" in seen  # 3 items + the seeded marker
     # Nothing new on the next run: no post, no state change (so no commit)
     code, changed, posted, _ = run(cfg, tmp_path, monkeypatch, items)
     assert (code, changed, posted) == (0, False, [])

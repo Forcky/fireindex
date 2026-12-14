@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel><title>Palo Alto Networks Security Advisories</title>
+<item><title>CVE-2026-0342 PAN-OS: Improper Signature Validation Vulnerability (Severity: HIGH)</title><link>https://security.paloaltonetworks.com/CVE-2026-0342</link><guid>https://security.paloaltonetworks.com/CVE-2026-0342</guid><pubDate>2026-12-14T04:45:00.000Z</pubDate></item>
+<item><title>CVE-2026-0343 PAN-OS: Authenticated Remote Code Execution (RCE) (Severity: MEDIUM)</title><link>https://security.paloaltonetworks.com/CVE-2026-0343</link><guid>https://security.paloaltonetworks.com/CVE-2026-0343</guid><pubDate>2026-12-14T04:45:00.000Z</pubDate></item>
+<item><title>CVE-2026-0328 PAN-OS: User Impersonation through GlobalProtect Portal (Severity: LOW)</title><link>https://security.paloaltonetworks.com/CVE-2026-0328</link><guid>https://security.paloaltonetworks.com/CVE-2026-0328</guid><pubDate>2026-11-11T17:00:00.000Z</pubDate></item>
+<item><title>PAN-SA-2026-0015 Security Bulletin: OSS CVEs Fixed in PAN-OS (Severity: INFORMATIONAL)</title><link>https://security.paloaltonetworks.com/PAN-SA-2026-0015</link><guid>https://security.paloaltonetworks.com/PAN-SA-2026-0015</guid><pubDate>2026-11-24T23:10:00.000Z</pubDate></item>
+</channel></rss>
