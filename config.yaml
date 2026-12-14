@@ -146,3 +146,11 @@ bot:
   kev_cache_hours: 6         # refresh the KEV catalogue this often
   cve_response: in_channel   # in_channel = everyone sees it; ephemeral = only the person who asked
   max_description_chars: 400
+  ioc_response: ephemeral    # /ioc replies only to the asker; "/ioc share <x>" posts to the channel
+  ioc_cache_minutes: 60      # same indicator within this time reuses the last answer
+  virustotal_per_minute: 4   # free public API limits
+  virustotal_per_day: 500
+  ioc_thresholds:
+    vt_malicious: 3          # this many VirusTotal engines saying malicious = Malicious
+    abuseipdb_malicious: 75  # AbuseIPDB confidence of abuse (%) for Malicious
+    abuseipdb_suspicious: 25 # ...and for Suspicious

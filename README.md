@@ -68,32 +68,54 @@ investigating, claimed), a short summary, sector, people affected and who report
 python -m fireindex.alerts.main --dry-run
 ```
 
-### Ransomware claims against Australian organisations
+## Slash commands
 
-The `au_ransomware` source posts each new [ransomware.live](https://www.ransomware.live) leak-site victim
-listed with country AU to the breach alerts channel. These claims often show up before a breach is
-public. Each post names the victim, the gang, the sector and website where given, and when it was listed,
-says the claim is unverified, and credits "Source: Ransomware.live" as their terms require. It uses the
-same PRO API key as the gauge (`RANSOMWARE_LIVE_API_KEY`) and only tracks claims listed in the last
-30 days. Change `country` in `config.yaml` to follow another country.
+A small always-on listener answers slash commands in Slack. It uses
+[Socket Mode](https://api.slack.com/apis/socket-mode): the bot opens an outbound connection to Slack,
+so it needs no public URL, open port or certificate and can run on any always-on box (a home
+server, a small VM). GitHub Actions can't do this, because Slack needs an answer within 3 seconds.
 
-### Advisories channel: CISA KEV and ACSC
+- **`/cve CVE-2026-1234`** replies in the channel with the CVSS score (NVD's own rating, else the
+  vendor's), whether it's in [CISA KEV](https://www.cisa.gov/known-exploited-vulnerabilities-catalog)
+  (and linked to ransomware), the [EPSS](https://www.first.org/epss/) chance of exploitation in the next
+  30 days, whether NVD links a public exploit, a plain-English line built from the CVSS vector and
+  weakness type, and NVD's description. Set `bot.cve_response: ephemeral` to make replies private.
+- **`/ioc <indicator>`** checks an IP, domain, URL or MD5/SHA-1/SHA-256 hash against
+  [AbuseIPDB](https://www.abuseipdb.com) (IPs), [VirusTotal](https://www.virustotal.com) and
+  [URLhaus](https://urlhaus.abuse.ch), and gives a verdict (malicious, suspicious, no hits) with each
+  source's detail. Defanged input (`1.2.3[.]4`, `hxxps://`) is fine, and replies always show the
+  indicator defanged. Replies go only to the person who asked, since they may be working an incident;
+  `/ioc share <indicator>` posts to the channel. Private and reserved IPs are refused. Answers are cached
+  for an hour, and VirusTotal's free limits (4 a minute, 500 a day) are enforced locally.
 
-The same job can post to a separate, opt-in advisories channel:
+### Running the listener
 
-- **CISA KEV** (`kev`): each CVE added to the [Known Exploited Vulnerabilities catalogue](https://www.cisa.gov/known-exploited-vulnerabilities-catalog),
-  with the product, CISA's description, a ransomware-use flag, the US federal fix-by date and a link to NVD.
-  Only entries added in the last 30 days are tracked (`recent_days`).
-- **ASD's ACSC** (`acsc`): each new alert or advisory from cyber.gov.au (both RSS feeds, de-duplicated by link).
-  Titles starting "CRITICAL ALERT" get a siren.
-- **Opt-in:** both sources post to `SLACK_ADVISORIES_CHANNEL_ID`. Until that secret is set they're
-  switched off. Create the channel, `/invite` the bot, then add the secret. The first run after that
-  records what's already there without posting.
-- **ACSC and GitHub:** cyber.gov.au blocks GitHub Actions runners, so ACSC is `optional`: a failure there
-  never fails the job or changes the state file. To post ACSC items, run the job from an Australian IP
-  with `--only acsc` (and its own `--state` file), then set the repo variable `ALERTS_SKIP` to `acsc`
-  under **Settings → Secrets and variables → Actions → Variables** so GitHub stops trying.
-- **Any source** can have its own channel with `channel_env: <SECRET_NAME>` in `config.yaml`.
+```bash
+# Docker (recommended): secrets from the environment or a .env file next to compose.yaml
+SLACK_BOT_TOKEN=xoxb-... SLACK_APP_TOKEN=xapp-... NVD_API_KEY=... docker compose up -d --build
+
+# or straight from a checkout
+pip install -r requirements-bot.txt
+python -m fireindex.bot
+```
+
+| Variable | What it's for |
+|---|---|
+| `SLACK_BOT_TOKEN` | Same bot token as the scheduled jobs |
+| `SLACK_APP_TOKEN` | App-level token (`xapp-…`) with `connections:write`, from **Basic Information → App-Level Tokens** |
+| `NVD_API_KEY` | Optional, but raises NVD's rate limit |
+| `ABUSEIPDB_API_KEY` | `/ioc`: free key from [abuseipdb.com/account/api](https://www.abuseipdb.com/account/api) |
+| `VIRUSTOTAL_API_KEY` | `/ioc`: free community key from your VirusTotal profile (not for commercial use) |
+| `ABUSECH_AUTH_KEY` | `/ioc`: free key from [auth.abuse.ch](https://auth.abuse.ch/) (URLhaus) |
+
+Each `/ioc` key is optional: a source without a key is left out of the reply.
+
+### Slack app setup for commands
+
+1. **Socket Mode:** turn it on under **Settings → Socket Mode** (this creates or uses the app-level token).
+2. **Slash Commands:** add `/cve` with the usage hint `CVE-2026-1234`, and `/ioc` with the hint
+   `1.2.3.4, domain, URL or hash`. No request URL is needed in Socket Mode.
+3. **OAuth & Permissions:** add the `commands` bot scope, then reinstall the app to the workspace.
 
 ## Running it locally
 
@@ -128,8 +150,6 @@ Add these under **Settings → Secrets and variables → Actions**:
 | `SLACK_CHANNEL_ID` | Channel details in Slack (starts with `C`) |
 | `RANSOMWARE_LIVE_API_KEY` | [my.ransomware.live](https://my.ransomware.live) |
 | `NVD_API_KEY` | [nvd.nist.gov/developers/request-an-api-key](https://nvd.nist.gov/developers/request-an-api-key) |
-| `SLACK_ALERTS_CHANNEL_ID` | Optional: channel for breach alerts (defaults to `SLACK_CHANNEL_ID`) |
-| `SLACK_ADVISORIES_CHANNEL_ID` | Optional: opt-in channel for CISA KEV and ACSC posts (unset = off) |
 
 ### Slack app setup
 
@@ -155,6 +175,7 @@ fireindex/gauge.py      gauge renderer
 fireindex/caption.py    Slack caption
 fireindex/slack.py      files_upload_v2
 fireindex/main.py       CLI: --dry-run, --date, --force
+fireindex/bot/          slash commands over Socket Mode (python -m fireindex.bot; Dockerfile, compose.yaml)
 config.yaml             every tunable number
 data/history.csv        one row per post
 assets/fonts/           Inter (SIL Open Font License, see OFL.txt)
