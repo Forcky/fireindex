@@ -68,6 +68,33 @@ investigating, claimed), a short summary, sector, people affected and who report
 python -m fireindex.alerts.main --dry-run
 ```
 
+### Ransomware claims against Australian organisations
+
+The `au_ransomware` source posts each new [ransomware.live](https://www.ransomware.live) leak-site victim
+listed with country AU to the breach alerts channel. These claims often show up before a breach is
+public. Each post names the victim, the gang, the sector and website where given, and when it was listed,
+says the claim is unverified, and credits "Source: Ransomware.live" as their terms require. It uses the
+same PRO API key as the gauge (`RANSOMWARE_LIVE_API_KEY`) and only tracks claims listed in the last
+30 days. Change `country` in `config.yaml` to follow another country.
+
+### Advisories channel: CISA KEV and ACSC
+
+The same job can post to a separate, opt-in advisories channel:
+
+- **CISA KEV** (`kev`): each CVE added to the [Known Exploited Vulnerabilities catalogue](https://www.cisa.gov/known-exploited-vulnerabilities-catalog),
+  with the product, CISA's description, a ransomware-use flag, the US federal fix-by date and a link to NVD.
+  Only entries added in the last 30 days are tracked (`recent_days`).
+- **ASD's ACSC** (`acsc`): each new alert or advisory from cyber.gov.au (both RSS feeds, de-duplicated by link).
+  Titles starting "CRITICAL ALERT" get a siren.
+- **Opt-in:** both sources post to `SLACK_ADVISORIES_CHANNEL_ID`. Until that secret is set they're
+  switched off. Create the channel, `/invite` the bot, then add the secret. The first run after that
+  records what's already there without posting.
+- **ACSC and GitHub:** cyber.gov.au blocks GitHub Actions runners, so ACSC is `optional`: a failure there
+  never fails the job or changes the state file. To post ACSC items, run the job from an Australian IP
+  with `--only acsc` (and its own `--state` file), then set the repo variable `ALERTS_SKIP` to `acsc`
+  under **Settings → Secrets and variables → Actions → Variables** so GitHub stops trying.
+- **Any source** can have its own channel with `channel_env: <SECRET_NAME>` in `config.yaml`.
+
 ## Weekly roundup
 
 [`roundup.yml`](.github/workflows/roundup.yml) posts one message to the gauge channel every Friday at
@@ -122,6 +149,8 @@ Add these under **Settings → Secrets and variables → Actions**:
 | `SLACK_CHANNEL_ID` | Channel details in Slack (starts with `C`) |
 | `RANSOMWARE_LIVE_API_KEY` | [my.ransomware.live](https://my.ransomware.live) |
 | `NVD_API_KEY` | [nvd.nist.gov/developers/request-an-api-key](https://nvd.nist.gov/developers/request-an-api-key) |
+| `SLACK_ALERTS_CHANNEL_ID` | Optional: channel for breach alerts (defaults to `SLACK_CHANNEL_ID`) |
+| `SLACK_ADVISORIES_CHANNEL_ID` | Optional: opt-in channel for CISA KEV and ACSC posts (unset = off) |
 | `SLACK_ROUNDUP_CHANNEL_ID` | Optional: channel for the weekly roundup (defaults to `SLACK_CHANNEL_ID`) |
 
 ### Slack app setup

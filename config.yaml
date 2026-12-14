@@ -101,14 +101,52 @@ alerts:
   fail_after: 8              # a source down this many runs in a row fails the job (~2h at 15 min)
   keep_days: 400             # forget seen items after this long (feeds only hold recent items)
   sources:
-    # type: ironsights = IronSights breach tracker formatting; rss = any RSS/Atom feed.
+    # type: ironsights = IronSights breach tracker formatting; kev = CISA KEV adds;
+    # acsc = ASD's ACSC alerts + advisories; ransomware_live = leak-site claims for one
+    # country (ransomware.live PRO); rss = any RSS/Atom feed.
     # Add another feed by adding an entry with a new name, type: rss, url and kind.
+    # Options for any source:
+    #   channel_env: env var/secret with this source's own Slack channel. Unset = source off.
+    #   optional: true = failures never fail the job (and aren't counted).
+    #   enabled: false = ignore the source.
     au_breaches:
       type: ironsights
       kind: New Australian data breach
       url: https://ironsights.com.au/australian-data-breach-tracker/feed.xml
       home: https://ironsights.com.au/australian-data-breach-tracker
       max_summary_chars: 500
+    au_ransomware:
+      type: ransomware_live    # needs RANSOMWARE_LIVE_API_KEY
+      kind: Ransomware claim
+      country: AU
+      recent_days: 30          # only track claims listed in the last 30 days
+      max_summary_chars: 400
+    # Advisories channel (opt-in): nothing posts until SLACK_ADVISORIES_CHANNEL_ID is set.
+    kev:
+      type: kev
+      kind: Added to CISA KEV
+      channel_env: SLACK_ADVISORIES_CHANNEL_ID
+      recent_days: 30          # only track entries added in the last 30 days
+      max_summary_chars: 400
+    acsc:
+      type: acsc
+      channel_env: SLACK_ADVISORIES_CHANNEL_ID
+      # cyber.gov.au blocks GitHub's runners, so this usually fails there. It works from
+      # an Australian IP; set the repo variable ALERTS_SKIP=acsc once something else runs it.
+      optional: true
+      critical_prefix: "CRITICAL ALERT"
+      max_summary_chars: 400
+      http:
+        timeout_seconds: 10
+        retries: 0
+
+# Slash-command listener (python -m fireindex.bot; Socket Mode, runs on an always-on host).
+bot:
+  timeout_seconds: 10        # per lookup; Slack has already been acked, the reply comes via response_url
+  kev_cache_hours: 6         # refresh the KEV catalogue this often
+  cve_response: in_channel   # in_channel = everyone sees it; ephemeral = only the person who asked
+  max_description_chars: 400
+
 
 # Weekly roundup (python -m fireindex.roundup, .github/workflows/roundup.yml).
 roundup:
