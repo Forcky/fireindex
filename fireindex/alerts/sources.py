@@ -1,19 +1,33 @@
 """Alert sources. Each one turns a feed into a list of Alert objects.
 
-To add a source: write a class with `name` and `fetch(cfg) -> list[Alert]`
-(or reuse RssSource with a `format` function), register it in KINDS, and list it
-under alerts.sources in config.yaml. Each alert needs an id that is stable
-across runs; that's what stops it being posted twice.
+To add a source: subclass Source (or RssSource and override `build`), give it
+`fetch() -> list[Alert]`, register it in KINDS, and list it under alerts.sources
+in config.yaml. Each alert needs an id that is stable across runs; that's what
+stops it being posted twice.
+
+Options every source takes in config.yaml:
+- channel_env: name of the env var/secret holding this source's Slack channel.
+  If set and empty, the source is skipped (an opt-in channel that doesn't exist yet).
+- optional: true = a failure never fails the job (e.g. ACSC, which blocks GitHub's runners).
+- enabled: false = ignore the source.
 """
 import html
 import re
 from dataclasses import dataclass, field
-from datetime import datetime, timezone
+from datetime import date, datetime, time, timedelta, timezone
+from zoneinfo import ZoneInfo
 
 import feedparser
 
-from ..sources.common import SourceError, http_get
+from ..sources import acsc as acsc_source
+from ..sources import kev as kev_source
+from ..sources import ransomware as rl_source
+from ..sources.common import SourceError, http_get, parse_ts
 from ..sources.breaches import STATUS_SUFFIX, _field
+
+EASTERN = ZoneInfo("America/New_York")
+NVD_CVE = "https://nvd.nist.gov/vuln/detail/{}"
+KEV_CATALOG = "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
 
 
 @dataclass
@@ -53,15 +67,28 @@ def shorten(text, limit):
     return cut + "…"
 
 
-class RssSource:
-    """Generic RSS/Atom source: one alert per entry, keyed by guid (or link)."""
+class Source:
+    """Base class: config plumbing shared by every source."""
 
-    def __init__(self, name, scfg, http_cfg):
+    def __init__(self, name, scfg, http_cfg, env=None):
         self.name = name
         self.cfg = scfg
         self.http_cfg = http_cfg
-        self.url = scfg["url"]
+        self.env = env or {}
         self.kind = scfg.get("kind", "New item")
+        self.channel_env = scfg.get("channel_env")
+        self.optional = bool(scfg.get("optional", False))
+
+    def fetch(self):
+        raise NotImplementedError
+
+
+class RssSource(Source):
+    """Generic RSS/Atom source: one alert per entry, keyed by guid (or link)."""
+
+    def __init__(self, name, scfg, http_cfg, env=None):
+        super().__init__(name, scfg, http_cfg, env)
+        self.url = scfg["url"]
 
     def fetch(self):
         resp = http_get(self.url, http_cfg=self.http_cfg, name=self.name)
@@ -138,10 +165,227 @@ class IronSightsBreaches(RssSource):
                      {"status": status, "sector": sector})
 
 
-KINDS = {"rss": RssSource, "ironsights": IronSightsBreaches}
+class KevSource(Source):
+    """CISA Known Exploited Vulnerabilities: one alert per CVE added to the catalogue.
+
+    Only entries added in the last `recent_days` days are returned, so the state
+    file holds weeks of KEV adds rather than the whole catalogue. `dateAdded` has
+    no time of day; it's taken as midnight US Eastern on that date.
+    """
+
+    def fetch(self):
+        resp = http_get(kev_source.URL, http_cfg=self.http_cfg, name=self.name)
+        try:
+            data = resp.json()
+        except ValueError as e:
+            raise SourceError(f"{self.name}: response wasn't JSON") from e
+        return self.parse(data)
+
+    def parse(self, data, today=None):
+        try:
+            vulns = data["vulnerabilities"]
+        except (KeyError, TypeError) as e:
+            raise SourceError(f"{self.name}: unexpected JSON shape") from e
+        today = today or datetime.now(timezone.utc).date()
+        cutoff = today - timedelta(days=int(self.cfg.get("recent_days", 30)))
+        out, seen = [], set()
+        for v in vulns:
+            cve = (v.get("cveID") or "").strip()
+            try:
+                added = date.fromisoformat((v.get("dateAdded") or "")[:10])
+            except ValueError:
+                continue
+            if not cve or cve in seen or added < cutoff:
+                continue
+            seen.add(cve)
+            published = datetime.combine(added, time(0, 0), tzinfo=EASTERN).astimezone(timezone.utc)
+            out.append(self.build(v, cve, published))
+        return out
+
+    def build(self, v, cve, published):
+        vendor, product = (v.get("vendorProject") or "").strip(), (v.get("product") or "").strip()
+        name = (v.get("vulnerabilityName") or f"{vendor} {product}").strip()
+        ransomware = str(v.get("knownRansomwareCampaignUse", "")).strip().lower() == "known"
+        link = NVD_CVE.format(cve)
+        lines = [f":warning: *{slack_escape(self.kind)}: <{link}|{cve}>* {slack_escape(name)}"]
+        desc = shorten(v.get("shortDescription") or "", self.cfg.get("max_summary_chars", 400))
+        if desc:
+            lines.append(slack_escape(desc))
+        facts = []
+        if vendor or product:
+            facts.append(f"Product: {vendor} {product}".strip())
+        if ransomware:
+            facts.append("Known ransomware use")
+        if v.get("dueDate"):
+            facts.append(f"US federal fix-by: {v['dueDate']}")
+        if facts:
+            lines.append("_" + slack_escape(" · ".join(facts)) + "_")
+        lines.append(f"<{KEV_CATALOG}|CISA KEV catalogue>")
+        return Alert(self.name, cve, self.kind, f"{cve} {name}", published, "\n".join(lines), link,
+                     {"ransomware": ransomware, "vendor": vendor, "product": product})
 
 
-def build_sources(cfg):
+class AcscSource(Source):
+    """ASD's ACSC alerts and advisories: both RSS feeds merged, de-duplicated by link
+    (as the gauge does). Titles starting with the critical prefix get a siren."""
+
+    def __init__(self, name, scfg, http_cfg, env=None):
+        super().__init__(name, scfg, http_cfg, env)
+        self.feeds = scfg.get("feeds") or acsc_source.FEEDS
+        self.critical_prefix = scfg.get("critical_prefix", "CRITICAL ALERT")
+
+    def fetch(self):
+        raw = {kind: http_get(url, http_cfg=self.http_cfg, name=f"{self.name} {kind}").content
+               for kind, url in self.feeds.items()}
+        return self.parse(raw)
+
+    def parse(self, raw):
+        out, seen = [], set()
+        for kind, body in raw.items():
+            parsed = feedparser.parse(body)
+            if parsed.bozo and not parsed.entries:
+                raise SourceError(f"{self.name}: couldn't parse {kind} feed")
+            for e in parsed.entries:
+                link = (e.get("link") or "").strip()
+                uid = link.rstrip("/").lower() or e.get("id") or (e.get("title") or "").strip()
+                if not uid or uid in seen:
+                    continue
+                seen.add(uid)
+                t = e.get("published_parsed") or e.get("updated_parsed")
+                if not t:
+                    continue
+                published = datetime(*t[:6], tzinfo=timezone.utc)
+                out.append(self.build(e, uid, published, kind, link))
+        return out
+
+    def build(self, e, uid, published, kind, link):
+        title = (e.get("title") or "").strip()
+        critical = title.upper().startswith(self.critical_prefix.upper())
+        emoji = ":rotating_light:" if critical else ":australia:"
+        label = f"ACSC {kind}"
+        head = slack_escape(title)
+        if link:
+            head = f"<{link}|{head}>"
+        lines = [f"{emoji} *{slack_escape(label)}: {head}*"]
+        summary = shorten(clean(e.get("summary") or e.get("description") or ""),
+                          self.cfg.get("max_summary_chars", 400))
+        if summary:
+            lines.append(slack_escape(summary))
+        return Alert(self.name, uid, label, title, published, "\n".join(lines), link,
+                     {"kind": kind, "critical": critical})
+
+
+class RansomwareLiveClaims(Source):
+    """Ransomware leak-site claims against organisations in one country, from the
+    ransomware.live PRO API (the same /victims/ endpoint the gauge uses).
+
+    Only victims discovered in the last `recent_days` days are returned. Their
+    terms ask us to credit "Source: Ransomware.live", which every post does.
+    """
+
+    VICTIM_URL = "https://www.ransomware.live/id/{}"
+
+    def __init__(self, name, scfg, http_cfg, env=None):
+        super().__init__(name, scfg, http_cfg, env)
+        self.country = scfg.get("country", "AU").upper()
+
+    def fetch(self, now=None):
+        key = self.env.get("RANSOMWARE_LIVE_API_KEY")
+        if not key:
+            raise SourceError(f"{self.name}: RANSOMWARE_LIVE_API_KEY not set")
+        now = now or datetime.now(timezone.utc)
+        since = now - timedelta(days=int(self.cfg.get("recent_days", 30)))
+        headers = {"X-API-KEY": key, "Accept": "application/json"}
+        records = []
+        for year, month in rl_source.months_between(since, now):
+            offset = 0
+            for _ in range(rl_source.MAX_PAGES):
+                params = {"year": year, "month": month, "limit": rl_source.PAGE_LIMIT}
+                if offset:
+                    params["offset"] = offset
+                resp = http_get(f"{rl_source.BASE}/victims/", params=params, headers=headers,
+                                http_cfg=self.http_cfg, name=self.name)
+                try:
+                    payload = resp.json()
+                except ValueError as e:
+                    raise SourceError(f"{self.name}: response wasn't JSON") from e
+                page = rl_source._records(payload)
+                records.extend(page)
+                nxt = payload.get("next_offset") if isinstance(payload, dict) else None
+                if not nxt or not page:
+                    break
+                offset = nxt
+        return self.parse(records, now)
+
+    def parse(self, records, now=None):
+        now = now or datetime.now(timezone.utc)
+        since = now - timedelta(days=int(self.cfg.get("recent_days", 30)))
+        out, seen = [], set()
+        for r in records:
+            if not isinstance(r, dict):
+                continue
+            if str(r.get("country") or "").strip().upper() != self.country:
+                continue
+            ts = None
+            for f in rl_source.DATE_FIELDS:
+                ts = parse_ts(r.get(f))
+                if ts:
+                    break
+            if ts is None or ts < since:
+                continue
+            name = (r.get("victim") or r.get("post_title") or "").strip()
+            group = (r.get("group") or r.get("group_name") or "").strip()
+            uid = str(r.get("id") or f"{group.lower()}:{name.lower()}")
+            if not name or uid in seen:
+                continue
+            seen.add(uid)
+            out.append(self.build(r, uid, ts, name, group))
+        return out
+
+    def build(self, r, uid, published, name, group):
+        link = r.get("permalink") or r.get("url") or (self.VICTIM_URL.format(r["id"]) if r.get("id") else "")
+        if not str(link).startswith("http"):
+            link = ""
+        lines = [f":skull: *{slack_escape(self.kind)}: {slack_escape(name)}*"
+                 + (f" (claimed by {slack_escape(group)})" if group else "")]
+        desc = shorten(clean(r.get("description") or ""), self.cfg.get("max_summary_chars", 400))
+        if desc:
+            lines.append(slack_escape(desc))
+        facts = []
+        sector = (r.get("activity") or r.get("sector") or "").strip()
+        if sector and sector.lower() not in ("not found", "unknown"):
+            facts.append(f"Sector: {sector}")
+        site = (r.get("website") or r.get("domain") or "").strip()
+        if looks_like_host(site):  # the field sometimes holds the company name instead
+            facts.append(f"Website: {defang(site)}")
+        facts.append(f"Listed: {published:%d %b %Y}")
+        lines.append("_" + slack_escape(" · ".join(facts)) + "_")
+        tail = "Leak-site claims are unverified. Source: Ransomware.live"
+        if link:
+            tail = f"<{link}|View on Ransomware.live> · " + tail
+        lines.append(tail)
+        return Alert(self.name, uid, self.kind, name, published, "\n".join(lines), link,
+                     {"group": group, "sector": sector})
+
+
+HOST_RE = re.compile(r"^(?:https?://)?(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}(?:[/:]\S*)?$", re.I)
+
+
+def looks_like_host(value):
+    """True for 'example.com.au' or 'https://example.com/x', not for 'H.J. Langdon & Co Pty Ltd'."""
+    return bool(value) and bool(HOST_RE.match(value))
+
+
+def defang(host):
+    """example.com.au -> example[.]com[.]au, so Slack doesn't make it a link."""
+    return host.replace("http://", "hxxp://").replace("https://", "hxxps://").replace(".", "[.]")
+
+
+KINDS = {"rss": RssSource, "ironsights": IronSightsBreaches, "kev": KevSource, "acsc": AcscSource,
+         "ransomware_live": RansomwareLiveClaims}
+
+
+def build_sources(cfg, env=None):
     acfg = cfg["alerts"]
     http_cfg = {**cfg.get("http", {}), **acfg.get("http", {})}
     out = []
@@ -151,5 +395,6 @@ def build_sources(cfg):
         kind = scfg.get("type", "rss")
         if kind not in KINDS:
             raise ValueError(f"alerts.sources.{name}: unknown type {kind!r}")
-        out.append(KINDS[kind](name, scfg, http_cfg))
+        src_http = {**http_cfg, **scfg.get("http", {})}
+        out.append(KINDS[kind](name, scfg, src_http, env))
     return out

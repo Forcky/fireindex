@@ -3,6 +3,8 @@
     python -m fireindex.alerts.main --dry-run          # print what would be posted
     python -m fireindex.alerts.main                    # post new items, record them as seen
     python -m fireindex.alerts.main --post-latest 1    # (testing) post the newest item per source again
+    python -m fireindex.alerts.main --only acsc        # just these sources (comma-separated)
+    python -m fireindex.alerts.main --skip acsc        # all sources but these (also env ALERTS_SKIP)
 
 Runs every 15 minutes on GitHub Actions (alerts.yml). Seen items are kept in
 data/alerts_seen.json, which the workflow commits when it changes.
@@ -15,7 +17,10 @@ data/alerts_seen.json, which the workflow commits when it changes.
   wait for the next run.
 - A source that fails is skipped. After alerts.fail_after consecutive failed
   runs the job exits non-zero so GitHub emails the repo owner (once per run
-  until it recovers).
+  until it recovers). Sources marked `optional` never fail the job.
+- Each source posts to its own channel if it names one (`channel_env`), else to
+  SLACK_ALERTS_CHANNEL_ID, else SLACK_CHANNEL_ID. A source whose channel_env is
+  unset is skipped: its channel is opt-in and hasn't been set up yet.
 
 Exit codes: 0 = fine; 1 = a post failed or a source has been down too long.
 """
@@ -40,6 +45,9 @@ def parse_args(argv=None):
     p.add_argument("--dry-run", action="store_true", help="print what would be posted; don't post or save state")
     p.add_argument("--post-latest", type=int, default=0, metavar="N",
                    help="testing: also post the N newest items per source, even if already seen")
+    p.add_argument("--only", default="", help="comma-separated source names to run (default: all)")
+    p.add_argument("--skip", default=None,
+                   help="comma-separated source names to leave out (default: env ALERTS_SKIP)")
     p.add_argument("--state", type=Path, default=STATE)
     p.add_argument("--config", type=Path, default=None)
     return p.parse_args(argv)
@@ -80,24 +88,58 @@ def plan(alerts, state, source_name, now, max_age_days):
     return fresh, stale
 
 
+def _names(value):
+    return {n.strip() for n in (value or "").split(",") if n.strip()}
+
+
+def select(sources, only, skip):
+    """Filter sources by --only / --skip name lists."""
+    only, skip = _names(only), _names(skip)
+    unknown = (only | skip) - {s.name for s in sources}
+    if unknown:
+        log.warning("Unknown source name(s) ignored: %s", ", ".join(sorted(unknown)))
+    return [s for s in sources if (not only or s.name in only) and s.name not in skip]
+
+
+def channel_for(src, env):
+    """Slack channel for a source, or None if its opt-in channel isn't set up."""
+    if src.channel_env:
+        return env.get(src.channel_env) or None
+    return env.get("SLACK_ALERTS_CHANNEL_ID") or env.get("SLACK_CHANNEL_ID") or None
+
+
 def run(cfg, args, env, now=None, post=None):
-    """Returns (exit_code, state_changed)."""
+    """Returns (exit_code, state_changed). post(text, channel) sends one message."""
     acfg = cfg["alerts"]
     now = now or datetime.now(timezone.utc)
     today = now.date()
     state = load_state(args.state)
     before = json.dumps(state, sort_keys=True)
-    post = post or (lambda text: slack.post_text(text, env["SLACK_BOT_TOKEN"], channel))
-    channel = env.get("SLACK_ALERTS_CHANNEL_ID") or env.get("SLACK_CHANNEL_ID")
-    if not args.dry_run and (not env.get("SLACK_BOT_TOKEN") or not channel):
-        log.error("SLACK_BOT_TOKEN and SLACK_ALERTS_CHANNEL_ID (or SLACK_CHANNEL_ID) must be set to post")
+    post = post or (lambda text, channel: slack.post_text(text, env["SLACK_BOT_TOKEN"], channel))
+    if not args.dry_run and not env.get("SLACK_BOT_TOKEN"):
+        log.error("SLACK_BOT_TOKEN must be set to post")
         return 1, False
 
+    skip = args.skip if getattr(args, "skip", None) is not None else env.get("ALERTS_SKIP", "")
+    sources = select(build_sources(cfg, env), getattr(args, "only", ""), skip)
     code, budget = 0, acfg.get("max_posts_per_run", 10)
-    for src in build_sources(cfg):
+    for src in sources:
+        channel = channel_for(src, env)
+        if channel is None and src.channel_env:
+            log.info("%s: %s isn't set, so this source is off", src.name, src.channel_env)
+            continue
+        if channel is None and not args.dry_run:
+            log.error("%s: set SLACK_ALERTS_CHANNEL_ID or SLACK_CHANNEL_ID to post", src.name)
+            code = 1
+            continue
         try:
             alerts = src.fetch()
         except Exception as e:  # one bad source mustn't stop the others
+            if src.optional:
+                # Expected to fail at times (ACSC blocks GitHub's runners): don't count it,
+                # so the state file (and a commit) doesn't change every run.
+                log.warning("%s unavailable (optional source): %s", src.name, e)
+                continue
             n = state["failures"].get(src.name, 0) + 1
             state["failures"][src.name] = n
             log.error("%s unavailable (%d run(s) in a row): %s", src.name, n, e)
@@ -124,7 +166,7 @@ def run(cfg, args, env, now=None, post=None):
             print(a.text + "\n")
             if not args.dry_run:
                 try:
-                    post(a.text)
+                    post(a.text, channel)
                 except RuntimeError as e:
                     log.error("%s", e)
                     code = 1

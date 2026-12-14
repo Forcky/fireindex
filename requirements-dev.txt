@@ -1,2 +1,2 @@
--r requirements.txt
+-r requirements-bot.txt
 pytest==9.2.0
