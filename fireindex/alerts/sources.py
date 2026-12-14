@@ -6,8 +6,15 @@ in config.yaml. Each alert needs an id that is stable across runs; that's what
 stops it being posted twice.
 
 Options every source takes in config.yaml:
-- channel_env: name of the env var/secret holding this source's Slack channel.
-  If set and empty, the source is skipped (an opt-in channel that doesn't exist yet).
+- channel_env: name of the env var/secret holding this source's Slack channel, or a
+  list of names (the first one that's set wins). If none is set, the source is
+  skipped (an opt-in channel that doesn't exist yet).
+- include / exclude: regex matched against each item's title (case-insensitive);
+  keep only matches / drop matches.
+- min_severity: drop items rated below this (low, medium, high, critical). Items
+  with no rating are kept.
+- digest_over: if more than this many new items would post in one run (a vendor's
+  monthly patch day), post one summary message listing them instead.
 - optional: true = a failure never fails the job (e.g. ACSC, which blocks GitHub's runners).
 - enabled: false = ignore the source.
 """
@@ -26,6 +33,9 @@ from ..sources.common import SourceError, http_get, parse_ts
 from ..sources.breaches import STATUS_SUFFIX, _field
 
 EASTERN = ZoneInfo("America/New_York")
+# Used by min_severity and to order digests; vendors use different words for the same level.
+SEVERITY_RANK = {"none": 0, "informational": 0, "low": 1, "moderate": 2, "medium": 2,
+                 "important": 3, "high": 3, "critical": 4}
 NVD_CVE = "https://nvd.nist.gov/vuln/detail/{}"
 KEV_CATALOG = "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
 
@@ -78,9 +88,43 @@ class Source:
         self.kind = scfg.get("kind", "New item")
         self.channel_env = scfg.get("channel_env")
         self.optional = bool(scfg.get("optional", False))
+        self.digest_over = scfg.get("digest_over")
+        self.home = scfg.get("home", "")
+        self._include = re.compile(scfg["include"], re.I) if scfg.get("include") else None
+        self._exclude = re.compile(scfg["exclude"], re.I) if scfg.get("exclude") else None
+        self.min_rank = SEVERITY_RANK.get(str(scfg.get("min_severity", "")).lower(), -1)
 
     def fetch(self):
         raise NotImplementedError
+
+    def select(self, alerts):
+        """Apply the include/exclude/min_severity filters from config."""
+        out = []
+        for a in alerts:
+            if self._include and not self._include.search(a.title):
+                continue
+            if self._exclude and self._exclude.search(a.title):
+                continue
+            r = a.meta.get("rank", -1) if isinstance(a.meta, dict) else -1
+            if r >= 0 and r < self.min_rank:
+                continue
+            out.append(a)
+        return out
+
+    def digest(self, alerts):
+        """One Slack message summarising many new items, most severe first."""
+        limit = int(self.cfg.get("digest_max_lines", 20))
+        ordered = sorted(alerts, key=lambda a: (-(a.meta or {}).get("rank", -1), a.title))
+        emoji = self.cfg.get("emoji", ":shield:")
+        lines = [f"{emoji} *{slack_escape(self.kind)}: {len(alerts)} new*"]
+        for a in ordered[:limit]:
+            item = f"<{a.link}|{slack_escape(a.title)}>" if a.link else slack_escape(a.title)
+            sev = (a.meta or {}).get("severity") or ""
+            lines.append(f"• {item}" + (f" ({slack_escape(sev.capitalize())})" if sev else ""))
+        if len(alerts) > limit:
+            more = f"…and {len(alerts) - limit} more"
+            lines.append(f"• <{self.home}|{more}>" if self.home else f"• {more}")
+        return "\n".join(lines)
 
 
 class RssSource(Source):
@@ -388,13 +432,15 @@ KINDS = {"rss": RssSource, "ironsights": IronSightsBreaches, "kev": KevSource, "
 def build_sources(cfg, env=None):
     acfg = cfg["alerts"]
     http_cfg = {**cfg.get("http", {}), **acfg.get("http", {})}
+    from .vendors import VENDOR_KINDS  # here, not at the top: vendors imports this module
+    kinds = {**KINDS, **VENDOR_KINDS}
     out = []
     for name, scfg in acfg["sources"].items():
         if not scfg.get("enabled", True):
             continue
         kind = scfg.get("type", "rss")
-        if kind not in KINDS:
+        if kind not in kinds:
             raise ValueError(f"alerts.sources.{name}: unknown type {kind!r}")
         src_http = {**http_cfg, **scfg.get("http", {})}
-        out.append(KINDS[kind](name, scfg, src_http, env))
+        out.append(kinds[kind](name, scfg, src_http, env))
     return out

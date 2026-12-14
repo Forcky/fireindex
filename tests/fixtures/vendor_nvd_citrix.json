@@ -1,0 +1,85 @@
+{
+ "vulnerabilities": [
+  {
+   "cve": {
+    "id": "CVE-2026-141123",
+    "sourceIdentifier": "secure@citrix.com",
+    "published": "2026-12-10T16:17:34.860",
+    "descriptions": [
+     {
+      "lang": "en",
+      "value": "Memory overflow in NetScaler ADC and NetScaler Gateway.\n\nDetails."
+     }
+    ],
+    "metrics": {
+     "cvssMetricV40": [
+      {
+       "cvssData": {
+        "baseScore": 9.2
+       }
+      }
+     ]
+    },
+    "references": [
+     {
+      "url": "https://support.citrix.com/support-home/kbsearch/article?articleNumber=CTX697402"
+     }
+    ]
+   }
+  },
+  {
+   "cve": {
+    "id": "CVE-2026-141122",
+    "sourceIdentifier": "secure@citrix.com",
+    "published": "2026-12-10T16:17:34.710",
+    "descriptions": [
+     {
+      "lang": "en",
+      "value": "Insufficient input validation in NetScaler Console."
+     }
+    ],
+    "metrics": {
+     "cvssMetricV40": [
+      {
+       "cvssData": {
+        "baseScore": 8.7
+       }
+      }
+     ]
+    },
+    "references": [
+     {
+      "url": "https://support.citrix.com/support-home/kbsearch/article?articleNumber=CTX697402"
+     }
+    ]
+   }
+  },
+  {
+   "cve": {
+    "id": "CVE-2026-146640",
+    "sourceIdentifier": "secure@citrix.com",
+    "published": "2026-12-10T15:18:11.813",
+    "descriptions": [
+     {
+      "lang": "en",
+      "value": "Vulnerability in Citrix SecurAccess Client on Windows.\n\nThis issue affects SecurAccess Client: before 26.12.1.5."
+     }
+    ],
+    "metrics": {
+     "cvssMetricV40": [
+      {
+       "cvssData": {
+        "baseScore": 5.1
+       }
+      }
+     ]
+    },
+    "references": [
+     {
+      "url": "https://support.citrix.com/support-home/kbsearch/article?articleNumber=CTX697414"
+     }
+    ]
+   }
+  }
+ ]
+}

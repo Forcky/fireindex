@@ -140,6 +140,86 @@ alerts:
         timeout_seconds: 10
         retries: 0
 
+    # --- Vendor advisories (same opt-in advisories channel) ---
+    # Big patch days (Fortinet's monthly batch, F5's quarterly notification) post as one
+    # digest message when more than digest_over items arrive at once.
+    microsoft:
+      type: msrc               # Patch Tuesday summary + later out-of-band exploited CVEs
+      kind: Microsoft Patch Tuesday
+      channel_env: SLACK_ADVISORIES_CHANNEL_ID
+      max_listed: 8            # CVEs named per group (exploited / disclosed / critical)
+      http:
+        timeout_seconds: 120   # the monthly CVRF document is large
+    paloalto:
+      type: paloalto
+      kind: Palo Alto Networks advisory
+      url: https://security.paloaltonetworks.com/rss.xml
+      home: https://security.paloaltonetworks.com/
+      channel_env: SLACK_ADVISORIES_CHANNEL_ID
+      min_severity: medium     # skips LOW and INFORMATIONAL bulletins
+      digest_over: 4
+    fortinet:
+      type: fortinet
+      kind: Fortinet PSIRT advisory
+      url: https://filestore.fortinet.com/fortiguard/rss/ir.xml
+      home: https://fortiguard.fortinet.com/psirt
+      channel_env: SLACK_ADVISORIES_CHANNEL_ID
+      min_severity: medium     # CVSS 4.0 and up
+      digest_over: 4
+      max_summary_chars: 400
+    f5:
+      type: f5
+      kind: F5 security advisory
+      url: https://support.apis.f5.com/articles/rss/v4/feed
+      home: https://my.f5.com/manage/s/new-updated-articles
+      channel_env: SLACK_ADVISORIES_CHANNEL_ID
+      lookback_days: 30
+      params:                  # what MyF5's "Create RSS feed" button builds; the apikey is
+        apikey: aIy8F8CUfdgqXPv6pHJ0RU64GQiYiyUK   # MyF5's public web key, not a secret
+        page: 1
+        results: 50
+        source: [kbarticles, techcomm, xctechdocs]
+        documentType: Security Advisory
+      # Most F5 advisories are third-party libraries in F5 products (glibc, OpenSSH...).
+      # Keep only ones naming F5's own products, and the security notification overviews.
+      include: "BIG-IP|BIG-IQ|F5OS|NGINX|\\bF5\\b|Distributed Cloud|Traffix|Security Notification"
+      exclude: "^K12201527:"   # the standing "Overview of F5 security notifications" page
+      digest_over: 4
+      max_summary_chars: 300
+    citrix:
+      type: nvd_bulletins      # support.citrix.com's RSS feed stopped working in 2024
+      kind: Citrix/NetScaler security bulletin
+      channel_env: SLACK_ADVISORIES_CHANNEL_ID
+      source_identifiers:      # NVD CNA ids: Citrix, and Cloud Software Group (NetScaler)
+        - secure@citrix.com
+        - 50a63c94-1ea7-4568-8c11-eb79e7c5a2b5
+      bulletin_pattern: "(CTX\\d+)"  # the CTX article each CVE cites
+      bulletin_url: https://support.citrix.com/support-home/kbsearch/article?articleNumber={}
+      lookback_days: 30
+      max_summary_chars: 400
+
+    # --- Vendor research blogs: SLACK_RESEARCH_CHANNEL_ID if set, else the advisories channel ---
+    ms_threat_intel:
+      type: research
+      kind: Microsoft Threat Intelligence
+      url: https://www.microsoft.com/en-us/security/blog/topic/threat-intelligence/feed/
+      channel_env: [SLACK_RESEARCH_CHANNEL_ID, SLACK_ADVISORIES_CHANNEL_ID]
+    unit42:
+      type: research
+      kind: Unit 42 (Palo Alto Networks)
+      url: https://unit42.paloaltonetworks.com/feed/
+      channel_env: [SLACK_RESEARCH_CHANNEL_ID, SLACK_ADVISORIES_CHANNEL_ID]
+    fortiguard_labs:
+      type: research
+      kind: FortiGuard Labs research
+      url: https://feeds.fortinet.com/fortinet/blog/threat-research
+      channel_env: [SLACK_RESEARCH_CHANNEL_ID, SLACK_ADVISORIES_CHANNEL_ID]
+    f5_labs:
+      type: research
+      kind: F5 Labs
+      url: https://www.f5.com/labs/rss-feeds/all.xml
+      channel_env: [SLACK_RESEARCH_CHANNEL_ID, SLACK_ADVISORIES_CHANNEL_ID]
+
 # Slash-command listener (python -m fireindex.bot; Socket Mode, runs on an always-on host).
 bot:
   timeout_seconds: 10        # per lookup; Slack has already been acked, the reply comes via response_url

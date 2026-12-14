@@ -55,8 +55,12 @@ jobs:
           # Optional: a separate channel for alerts. Falls back to the gauge's channel.
           SLACK_ALERTS_CHANNEL_ID: ${{ secrets.SLACK_ALERTS_CHANNEL_ID }}
           SLACK_CHANNEL_ID: ${{ secrets.SLACK_CHANNEL_ID }}
-          # Opt-in advisories channel for CISA KEV and ACSC posts. Unset = those sources are off.
+          # Opt-in advisories channel for CISA KEV, ACSC and vendor posts. Unset = those sources are off.
           SLACK_ADVISORIES_CHANNEL_ID: ${{ secrets.SLACK_ADVISORIES_CHANNEL_ID }}
+          # Optional: vendor research blogs go here instead of the advisories channel.
+          SLACK_RESEARCH_CHANNEL_ID: ${{ secrets.SLACK_RESEARCH_CHANNEL_ID }}
+          # Optional for alerts: raises NVD's rate limit for the Citrix bulletin lookup.
+          NVD_API_KEY: ${{ secrets.NVD_API_KEY }}
           # Repo variable: comma-separated sources to leave out here (e.g. "acsc" once
           # an Australian host runs it, since cyber.gov.au blocks GitHub's runners).
           ALERTS_SKIP: ${{ vars.ALERTS_SKIP }}

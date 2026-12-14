@@ -22,7 +22,7 @@ CVE or an indicator, and a Friday roundup.
 | [`/cve`](#slash-commands-cve-and-ioc) | Score, exploit status, EPSS and a plain-English summary for a CVE | On demand | Always-on listener (Docker) |
 | [`/ioc`](#slash-commands-cve-and-ioc) | A verdict on an IP, domain, URL or file hash | On demand | Always-on listener (Docker) |
 | [Weekly roundup](#weekly-roundup) | The week's gauge trend, top breaches, KEV adds and one notable read | Fridays about 3pm Hobart | GitHub Actions |
-| [Vendor advisories](#coming-soon) | Security advisories from Microsoft, Palo Alto, Fortinet, F5 and Citrix | Coming soon | GitHub Actions |
+| [Vendor advisories](#vendor-advisories-and-research) | Microsoft Patch Tuesday, Palo Alto, Fortinet, F5 and Citrix advisories, plus vendor research blogs | Checked every 15 minutes | GitHub Actions |
 
 Everything uses free or community data sources. The scheduled jobs need no server; only the
 slash commands need an always-on box, because Slack expects an answer within 3 seconds.
@@ -125,10 +125,23 @@ An opt-in advisories channel:
   post ACSC items, run the job from an Australian IP with `--only acsc` (and its own `--state`
   file), then set the repo variable `ALERTS_SKIP` to `acsc` so GitHub stops trying.
 
-### Coming soon
+### Vendor advisories and research
 
-Vendor security advisories from **Microsoft, Palo Alto Networks, Fortinet, F5 and Citrix**,
-using each vendor's free public feed, posted through the same alerts job.
+Also in the advisories channel, from each vendor's free public source:
+
+| Source | Feed | What posts |
+|---|---|---|
+| `microsoft` | MSRC CVRF API | One Patch Tuesday summary (counts, plus the exploited, publicly disclosed and critical CVEs), and a post for any exploited CVE Microsoft adds out of band later that month |
+| `paloalto` | [security.paloaltonetworks.com](https://security.paloaltonetworks.com/) RSS | Advisories rated medium or above |
+| `fortinet` | [FortiGuard PSIRT](https://fortiguard.fortinet.com/psirt) RSS | Advisories with CVSS 4.0 or above |
+| `f5` | MyF5 security advisory RSS | Advisories naming F5 products (BIG-IP, NGINX, F5OS…); third-party library notices are skipped |
+| `citrix` | NVD, CVEs filed by Citrix / Cloud Software Group | One post per CTX bulletin (Citrix's own RSS feed stopped working in 2024) |
+| `ms_threat_intel`, `unit42`, `fortiguard_labs`, `f5_labs` | Vendor research blogs | Each new post |
+
+- **Patch days:** when a vendor publishes more than a few advisories at once (`digest_over`),
+  they arrive as one message listing them, most severe first.
+- **Research blogs** go to `SLACK_RESEARCH_CHANNEL_ID` if that secret is set, otherwise the advisories channel.
+- **Tuning:** `min_severity`, `include` / `exclude` (title regexes) and `digest_over` work on any source.
 
 ## Slash commands: `/cve` and `/ioc`
 
@@ -239,7 +252,8 @@ Add these under **Settings → Secrets and variables → Actions**:
 | `RANSOMWARE_LIVE_API_KEY` | [my.ransomware.live](https://my.ransomware.live) |
 | `NVD_API_KEY` | [nvd.nist.gov/developers/request-an-api-key](https://nvd.nist.gov/developers/request-an-api-key) |
 | `SLACK_ALERTS_CHANNEL_ID` | Optional: channel for breach and ransomware alerts |
-| `SLACK_ADVISORIES_CHANNEL_ID` | Optional: opt-in channel for CISA KEV and ACSC posts (unset = off) |
+| `SLACK_ADVISORIES_CHANNEL_ID` | Optional: opt-in channel for CISA KEV, ACSC and vendor advisory posts (unset = off) |
+| `SLACK_RESEARCH_CHANNEL_ID` | Optional: channel for vendor research blog posts (defaults to the advisories channel) |
 | `SLACK_ROUNDUP_CHANNEL_ID` | Optional: channel for the weekly roundup |
 
 The listener's own variables are under [Running the listener](#running-the-listener).
@@ -267,7 +281,7 @@ fireindex/gauge.py      gauge renderer
 fireindex/caption.py    Slack caption
 fireindex/slack.py      files_upload_v2
 fireindex/main.py       gauge CLI: --dry-run, --date, --force
-fireindex/alerts/       alerts job and its sources (breaches, AU ransomware, KEV, ACSC)
+fireindex/alerts/       alerts job and its sources (breaches, AU ransomware, KEV, ACSC, vendors.py)
 fireindex/bot/          slash commands over Socket Mode (python -m fireindex.bot; Dockerfile, compose.yaml)
 fireindex/roundup.py    weekly roundup
 scripts/alerts_loop.sh  self-restarting alerts loop
@@ -278,4 +292,5 @@ tests/                  unit tests and saved sample responses
 ```
 
 Data sources: Ransomware.live, IronSights, NVD, CISA, ASD's ACSC, FIRST EPSS, AbuseIPDB,
-VirusTotal and abuse.ch URLhaus.
+VirusTotal, abuse.ch URLhaus, and Microsoft, Palo Alto Networks, Fortinet, F5 and Citrix's
+public advisory feeds and blogs.

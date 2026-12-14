@@ -9,6 +9,8 @@
 Runs every 15 minutes on GitHub Actions (alerts.yml). Seen items are kept in
 data/alerts_seen.json, which the workflow commits when it changes.
 
+- Sources can filter items (include/exclude/min_severity) and, when more than
+  `digest_over` new items arrive at once, post one digest message instead.
 - The first time a source is seen (no entries in the state file for it), every
   item currently in its feed is recorded as seen without posting, so a new
   source doesn't flood the channel with its back catalogue.
@@ -38,6 +40,7 @@ from .sources import build_sources
 
 log = logging.getLogger("fireindex.alerts")
 STATE = ROOT / "data" / "alerts_seen.json"
+SEEDED = "_seeded"  # marker id: the source's first run has happened
 
 
 def parse_args(argv=None):
@@ -102,9 +105,11 @@ def select(sources, only, skip):
 
 
 def channel_for(src, env):
-    """Slack channel for a source, or None if its opt-in channel isn't set up."""
+    """Slack channel for a source, or None if its opt-in channel isn't set up.
+    channel_env may be one env var name or a list (first one set wins)."""
     if src.channel_env:
-        return env.get(src.channel_env) or None
+        names = [src.channel_env] if isinstance(src.channel_env, str) else src.channel_env
+        return next((env[n] for n in names if env.get(n)), None)
     return env.get("SLACK_ALERTS_CHANNEL_ID") or env.get("SLACK_CHANNEL_ID") or None
 
 
@@ -126,7 +131,8 @@ def run(cfg, args, env, now=None, post=None):
     for src in sources:
         channel = channel_for(src, env)
         if channel is None and src.channel_env:
-            log.info("%s: %s isn't set, so this source is off", src.name, src.channel_env)
+            log.info("%s: %s isn't set, so this source is off", src.name,
+                     src.channel_env if isinstance(src.channel_env, str) else " / ".join(src.channel_env))
             continue
         if channel is None and not args.dry_run:
             log.error("%s: set SLACK_ALERTS_CHANNEL_ID or SLACK_CHANNEL_ID to post", src.name)
@@ -147,6 +153,8 @@ def run(cfg, args, env, now=None, post=None):
                 code = 1
             continue
         state["failures"].pop(src.name, None)
+        if hasattr(src, "select"):
+            alerts = src.select(alerts)
 
         to_post, to_mark = plan(alerts, state, src.name, now, acfg.get("max_age_days", 7))
         if to_mark and not any(k.startswith(src.name + ":") for k in state["seen"]):
@@ -158,7 +166,26 @@ def run(cfg, args, env, now=None, post=None):
             again = sorted(alerts, key=lambda a: a.published, reverse=True)[:args.post_latest]
             to_post = [a for a in to_post if a not in again] + list(reversed(again))
 
+        # Remember the source has been seeded even if its filters left nothing to record,
+        # so its first matching item later is posted rather than seeded silently.
+        state["seen"].setdefault(f"{src.name}:{SEEDED}", today.isoformat())
+
         log.info("%s: %d items, %d to post", src.name, len(alerts), len(to_post))
+        over = getattr(src, "digest_over", None)
+        if over is not None and len(to_post) > over and budget > 0:
+            text = src.digest(to_post)
+            print(text + "\n")
+            if not args.dry_run:
+                try:
+                    post(text, channel)
+                except RuntimeError as e:
+                    log.error("%s", e)
+                    code = 1
+                    continue  # leave them unseen so the next run retries
+            for a in to_post:
+                state["seen"][a.key] = today.isoformat()
+            budget -= 1
+            continue
         for a in to_post:
             if budget <= 0:
                 log.info("Post limit reached; the rest go next run")

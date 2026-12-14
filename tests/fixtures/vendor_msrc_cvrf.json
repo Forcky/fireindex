@@ -1,0 +1,357 @@
+{
+ "DocumentTitle": {
+  "Value": "December 2026 Security Updates"
+ },
+ "Vulnerability": [
+  {
+   "CVE": "CVE-2026-1001",
+   "Title": {
+    "Value": "Windows Kernel Elevation of Privilege Vulnerability"
+   },
+   "Notes": [
+    {
+     "Title": "Description",
+     "Type": 2,
+     "Value": "x"
+    },
+    {
+     "Title": "Microsoft",
+     "Type": 8,
+     "Value": "Microsoft"
+    }
+   ],
+   "Threats": [
+    {
+     "Type": 0,
+     "Description": {
+      "Value": "Remote Code Execution"
+     }
+    },
+    {
+     "Type": 3,
+     "Description": {
+      "Value": "Important"
+     }
+    },
+    {
+     "Type": 3,
+     "Description": {
+      "Value": "Important"
+     }
+    },
+    {
+     "Type": 1,
+     "Description": {
+      "Value": "Publicly Disclosed:No;Exploited:Yes;Latest Software Release:Exploitation Detected"
+     }
+    }
+   ],
+   "RevisionHistory": [
+    {
+     "Number": "1.0",
+     "Date": "2026-12-08T08:00:00"
+    }
+   ]
+  },
+  {
+   "CVE": "CVE-2026-1002",
+   "Title": {
+    "Value": "Windows Hyper-V Remote Code Execution Vulnerability"
+   },
+   "Notes": [
+    {
+     "Title": "Description",
+     "Type": 2,
+     "Value": "x"
+    },
+    {
+     "Title": "Microsoft",
+     "Type": 8,
+     "Value": "Microsoft"
+    }
+   ],
+   "Threats": [
+    {
+     "Type": 0,
+     "Description": {
+      "Value": "Remote Code Execution"
+     }
+    },
+    {
+     "Type": 3,
+     "Description": {
+      "Value": "Critical"
+     }
+    },
+    {
+     "Type": 3,
+     "Description": {
+      "Value": "Important"
+     }
+    },
+    {
+     "Type": 1,
+     "Description": {
+      "Value": "Publicly Disclosed:No;Exploited:No;Latest Software Release:Exploitation Less Likely"
+     }
+    }
+   ],
+   "RevisionHistory": [
+    {
+     "Number": "1.0",
+     "Date": "2026-12-08T08:00:00"
+    }
+   ]
+  },
+  {
+   "CVE": "CVE-2026-1003",
+   "Title": {
+    "Value": "Microsoft Office Remote Code Execution Vulnerability"
+   },
+   "Notes": [
+    {
+     "Title": "Description",
+     "Type": 2,
+     "Value": "x"
+    },
+    {
+     "Title": "Microsoft",
+     "Type": 8,
+     "Value": "Microsoft"
+    }
+   ],
+   "Threats": [
+    {
+     "Type": 0,
+     "Description": {
+      "Value": "Remote Code Execution"
+     }
+    },
+    {
+     "Type": 3,
+     "Description": {
+      "Value": "Important"
+     }
+    },
+    {
+     "Type": 3,
+     "Description": {
+      "Value": "Important"
+     }
+    },
+    {
+     "Type": 1,
+     "Description": {
+      "Value": "Publicly Disclosed:Yes;Exploited:No;Latest Software Release:Exploitation Less Likely"
+     }
+    }
+   ],
+   "RevisionHistory": [
+    {
+     "Number": "1.0",
+     "Date": "2026-12-08T08:00:00"
+    }
+   ]
+  },
+  {
+   "CVE": "CVE-2026-1004",
+   "Title": {
+    "Value": "Windows DNS Spoofing Vulnerability"
+   },
+   "Notes": [
+    {
+     "Title": "Description",
+     "Type": 2,
+     "Value": "x"
+    },
+    {
+     "Title": "Microsoft",
+     "Type": 8,
+     "Value": "Microsoft"
+    }
+   ],
+   "Threats": [
+    {
+     "Type": 0,
+     "Description": {
+      "Value": "Remote Code Execution"
+     }
+    },
+    {
+     "Type": 3,
+     "Description": {
+      "Value": "Important"
+     }
+    },
+    {
+     "Type": 3,
+     "Description": {
+      "Value": "Important"
+     }
+    },
+    {
+     "Type": 1,
+     "Description": {
+      "Value": "Publicly Disclosed:No;Exploited:No;Latest Software Release:Exploitation Less Likely"
+     }
+    }
+   ],
+   "RevisionHistory": [
+    {
+     "Number": "1.0",
+     "Date": "2026-12-08T08:00:00"
+    }
+   ]
+  },
+  {
+   "CVE": "CVE-2026-1005",
+   "Title": {
+    "Value": "Microsoft IIS Remote Code Execution Vulnerability"
+   },
+   "Notes": [
+    {
+     "Title": "Description",
+     "Type": 2,
+     "Value": "x"
+    },
+    {
+     "Title": "Microsoft",
+     "Type": 8,
+     "Value": "Microsoft"
+    }
+   ],
+   "Threats": [
+    {
+     "Type": 0,
+     "Description": {
+      "Value": "Remote Code Execution"
+     }
+    },
+    {
+     "Type": 3,
+     "Description": {
+      "Value": "Critical"
+     }
+    },
+    {
+     "Type": 3,
+     "Description": {
+      "Value": "Important"
+     }
+    },
+    {
+     "Type": 1,
+     "Description": {
+      "Value": "Publicly Disclosed:Yes;Exploited:Yes;Latest Software Release:Exploitation Detected"
+     }
+    }
+   ],
+   "RevisionHistory": [
+    {
+     "Number": "1.0",
+     "Date": "2026-12-10T08:00:00"
+    }
+   ]
+  },
+  {
+   "CVE": "CVE-2026-1006",
+   "Title": {
+    "Value": "Exchange Server Spoofing Vulnerability"
+   },
+   "Notes": [
+    {
+     "Title": "Description",
+     "Type": 2,
+     "Value": "x"
+    },
+    {
+     "Title": "Microsoft",
+     "Type": 8,
+     "Value": "Microsoft"
+    }
+   ],
+   "Threats": [
+    {
+     "Type": 0,
+     "Description": {
+      "Value": "Remote Code Execution"
+     }
+    },
+    {
+     "Type": 3,
+     "Description": {
+      "Value": "Important"
+     }
+    },
+    {
+     "Type": 3,
+     "Description": {
+      "Value": "Important"
+     }
+    },
+    {
+     "Type": 1,
+     "Description": {
+      "Value": "Publicly Disclosed:No;Exploited:No;Latest Software Release:Exploitation Less Likely"
+     }
+    }
+   ],
+   "RevisionHistory": [
+    {
+     "Number": "1.0",
+     "Date": "2026-12-11T08:00:00"
+    }
+   ]
+  },
+  {
+   "CVE": "CVE-2026-9999",
+   "Title": {
+    "Value": "Chromium: heap overflow"
+   },
+   "Notes": [
+    {
+     "Title": "Description",
+     "Type": 2,
+     "Value": "x"
+    },
+    {
+     "Title": "Chrome",
+     "Type": 8,
+     "Value": "Chrome"
+    }
+   ],
+   "Threats": [
+    {
+     "Type": 0,
+     "Description": {
+      "Value": "Remote Code Execution"
+     }
+    },
+    {
+     "Type": 3,
+     "Description": {
+      "Value": "Critical"
+     }
+    },
+    {
+     "Type": 3,
+     "Description": {
+      "Value": "Important"
+     }
+    },
+    {
+     "Type": 1,
+     "Description": {
+      "Value": "Publicly Disclosed:No;Exploited:Yes;Latest Software Release:N/A"
+     }
+    }
+   ],
+   "RevisionHistory": [
+    {
+     "Number": "1.0",
+     "Date": "2026-12-08T08:00:00"
+    }
+   ]
+  }
+ ]
+}
