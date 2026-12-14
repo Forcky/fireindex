@@ -139,3 +139,10 @@ alerts:
       http:
         timeout_seconds: 10
         retries: 0
+
+# Slash-command listener (python -m fireindex.bot; Socket Mode, runs on an always-on host).
+bot:
+  timeout_seconds: 10        # per lookup; Slack has already been acked, the reply comes via response_url
+  kev_cache_hours: 6         # refresh the KEV catalogue this often
+  cve_response: in_channel   # in_channel = everyone sees it; ephemeral = only the person who asked
+  max_description_chars: 400
