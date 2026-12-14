@@ -154,3 +154,26 @@ bot:
     vt_malicious: 3          # this many VirusTotal engines saying malicious = Malicious
     abuseipdb_malicious: 75  # AbuseIPDB confidence of abuse (%) for Malicious
     abuseipdb_suspicious: 25 # ...and for Suspicious
+
+
+
+# Weekly roundup (python -m fireindex.roundup, .github/workflows/roundup.yml).
+roundup:
+  weekday: 4                 # 0 = Monday ... 4 = Friday (Hobart time)
+  earliest_hour: 15          # post between 15:00 and 16:59 Hobart
+  latest_hour: 17
+  top_breaches: 3
+  kev_items: 5               # KEV additions named before "...and N more"
+  reads:
+    # The notable read comes from data/notable_read.txt if it has a link, else the
+    # best match from these feeds over the last 7 days: stories mentioning home_terms
+    # count double, then this week's top breached organisations, KEV vendors and keywords.
+    home_terms: [Australia, Australian]
+    keywords: [ransomware, zero-day, data breach]
+    feeds:
+      - name: Krebs on Security
+        url: https://krebsonsecurity.com/feed/
+      - name: The Record
+        url: https://therecord.media/feed
+      - name: Troy Hunt
+        url: https://www.troyhunt.com/rss/

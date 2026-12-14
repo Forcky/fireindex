@@ -1,0 +1,3 @@
+# Put one link here during the week to make it Friday's notable read:
+#   https://example.com/story | optional one-line note
+# The roundup clears this file after it posts.

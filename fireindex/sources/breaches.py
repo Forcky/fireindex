@@ -151,6 +151,7 @@ def parse(raw):
             "org": STATUS_SUFFIX.sub("", title),
             "status": (m.group(1).lower() if m else ""),
             "sector": cats[0] if cats else "",
+            "link": e.get("link") or "",
         })
     return out
 
