@@ -126,6 +126,8 @@ class ResearchBlog(RssSource):
     def build(self, e, uid, published):
         title = (e.get("title") or "").strip()
         link = e.get("link") or ""
+        if link.startswith("https://feeds.") and uid.startswith("https://"):
+            link = uid  # FortiGuard's feed links go via a tracking redirect; the guid is the article
         summary = self.BOILERPLATE.sub("", clean(e.get("summary") or e.get("description") or ""))
         emoji = self.cfg.get("emoji", ":microscope:")
         head = f"<{link}|{slack_escape(title)}>" if link else slack_escape(title)

@@ -181,3 +181,13 @@ def test_research_channel_falls_back_to_advisories():
     assert alerts.channel_for(s, {"SLACK_ADVISORIES_CHANNEL_ID": "CADV"}) == "CADV"
     assert alerts.channel_for(s, {"SLACK_ADVISORIES_CHANNEL_ID": "CADV", "SLACK_RESEARCH_CHANNEL_ID": "CRES"}) == "CRES"
     assert alerts.channel_for(s, {}) is None
+
+
+def test_research_blog_skips_tracking_redirect(cfg):
+    s = src(cfg, "fortiguard_labs", ResearchBlog)
+    raw = (b'<?xml version="1.0"?><rss version="2.0"><channel><item><title>T</title>'
+           b'<link>https://feeds.fortinet.com/~/976502435/0/fortinet/blog/threat-research~T</link>'
+           b'<guid isPermaLink="false">https://www.fortinet.com/blog/threat-research/t</guid>'
+           b'<pubDate>Thu, 10 Dec 2026 14:00:00 +0000</pubDate></item></channel></rss>')
+    (a,) = s.parse(raw)
+    assert a.link == "https://www.fortinet.com/blog/threat-research/t"
