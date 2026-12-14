@@ -1,8 +1,9 @@
 {
  "failures": {
-  "au_ransomware": 1
+  "au_ransomware": 2
  },
  "seen": {
+  "au_breaches:_seeded": "2026-12-14",
   "au_breaches:breach:00e8b113-5301-4f0a-abe8-29b2d242f81c": "2026-12-12",
   "au_breaches:breach:04951c74-a274-43a2-914d-7215649e9983": "2026-12-12",
   "au_breaches:breach:053e1ce2-ce65-42ef-b4ec-9fa2e69b7c8b": "2026-12-12",
