@@ -2,3 +2,4 @@ date,score,band,kev_raw,kev_score,ransomware_raw,ransomware_score,acsc_raw,acsc_
 2026-12-11,6.6,Running hot,21,4.38,840,9.52,,,585,2.83,48,10.00,acsc
 2026-12-14,6.5,Running hot,19,3.50,928,10.00,,,607,2.92,82.12,10.00,acsc
 2026-12-15,6.5,Running hot,19,3.50,921,10.00,,,619,2.99,86.62,10.00,acsc
+2026-12-16,6.5,Running hot,19,3.50,929,10.00,,,658,3.18,93.62,10.00,acsc
