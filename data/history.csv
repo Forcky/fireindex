@@ -4,3 +4,4 @@ date,score,band,kev_raw,kev_score,ransomware_raw,ransomware_score,acsc_raw,acsc_
 2026-12-15,6.5,Running hot,19,3.50,921,10.00,,,619,2.99,86.62,10.00,acsc
 2026-12-16,6.5,Running hot,19,3.50,929,10.00,,,658,3.18,93.62,10.00,acsc
 2026-12-17,8.9,On fire,40,10.00,988,10.00,,,799,5.07,,,breaches acsc
+2026-12-18,9.1,Dumpster fire,43,10.00,1024,10.00,,,856,6.26,,,breaches acsc
