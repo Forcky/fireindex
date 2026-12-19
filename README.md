@@ -101,6 +101,13 @@ Each new Australian data breach on the [IronSights breach tracker](https://irons
 organisation, status (confirmed, investigating, claimed), a short summary, sector, people
 affected and who reported it. Posts to `SLACK_ALERTS_CHANNEL_ID` if set.
 
+Third-party supplier breaches are grouped. When the tracker files a victim as a supplier's
+breach (for example "Bonds (…, Yotpo third-party breach)"), the first one posts a single
+alert for the supplier. Organisations named after that are held and posted together in
+one summary a day, at or after 16:00 Hobart. A supplier with no new victims for 30 days is
+forgotten, so a later breach there alerts afresh. Settings: `supplier_grouping` under
+`au_breaches` in `config.yaml`.
+
 ### Ransomware claims against Australian organisations
 
 Each new [ransomware.live](https://www.ransomware.live) leak-site victim listed with country AU,

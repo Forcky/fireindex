@@ -20,6 +20,8 @@ data/alerts_seen.json, which the workflow commits when it changes.
 - A source that fails is skipped. After alerts.fail_after consecutive failed
   runs the job exits non-zero so GitHub emails the repo owner (once per run
   until it recovers). Sources marked `optional` never fail the job.
+- A source with `supplier_grouping` posts one alert per third-party supplier
+  breach and rolls later victims of it into one daily summary (suppliers.py).
 - Each source posts to its own channel if it names one (`channel_env`), else to
   SLACK_ALERTS_CHANNEL_ID, else SLACK_CHANNEL_ID. A source whose channel_env is
   unset is skipped: its channel is opt-in and hasn't been set up yet.
@@ -36,7 +38,9 @@ from pathlib import Path
 
 from .. import slack
 from ..config import ROOT, load_config
-from .sources import build_sources
+from . import suppliers
+from .sources import build_sources, slack_escape
+from .suppliers import SupplierGrouper
 
 log = logging.getLogger("fireindex.alerts")
 STATE = ROOT / "data" / "alerts_seen.json"
@@ -125,9 +129,24 @@ def run(cfg, args, env, now=None, post=None):
         log.error("SLACK_BOT_TOKEN must be set to post")
         return 1, False
 
+    code, budget = 0, acfg.get("max_posts_per_run", 10)
+
+    def send(text, channel):
+        """Print and post one message. False (and exit code 1) if the post failed."""
+        nonlocal code
+        print(text + "\n")
+        if args.dry_run:
+            return True
+        try:
+            post(text, channel)
+            return True
+        except RuntimeError as e:
+            log.error("%s", e)
+            code = 1
+            return False
+
     skip = args.skip if getattr(args, "skip", None) is not None else env.get("ALERTS_SKIP", "")
     sources = select(build_sources(cfg, env), getattr(args, "only", ""), skip)
-    code, budget = 0, acfg.get("max_posts_per_run", 10)
     for src in sources:
         channel = channel_for(src, env)
         if channel is None and src.channel_env:
@@ -161,6 +180,31 @@ def run(cfg, args, env, now=None, post=None):
             log.info("%s: first run, recording %d existing items without posting", src.name, len(to_mark))
         for a in to_mark:
             state["seen"][a.key] = today.isoformat()
+
+        gcfg = src.cfg.get("supplier_grouping") if isinstance(getattr(src, "cfg", None), dict) else None
+        grouper = SupplierGrouper(src, gcfg, cfg, state, now, slack_escape) if gcfg else None
+        if grouper:
+            # Third-party supplier breaches: one alert per supplier, later victims in a daily roll-up
+            to_post, units, held = grouper.split(to_post)
+            for a in held:
+                state["seen"][a.key] = today.isoformat()
+            if held:
+                log.info("%s: %d held for the supplier summary", src.name, len(held))
+            for text, items, posted in units:
+                if budget <= 0:
+                    log.info("Post limit reached; the rest go next run")
+                    break
+                if not send(text, channel):
+                    continue  # leave them unseen so the next run retries
+                for a in items:
+                    state["seen"][a.key] = today.isoformat()
+                posted()
+                budget -= 1
+            if budget > 0 and grouper.summary_due():
+                text, posted = grouper.summary()
+                if send(text, channel):
+                    posted()
+                    budget -= 1
 
         if args.post_latest:
             again = sorted(alerts, key=lambda a: a.published, reverse=True)[:args.post_latest]
@@ -202,6 +246,7 @@ def run(cfg, args, env, now=None, post=None):
             budget -= 1
 
     prune(state, acfg.get("keep_days", 400), today)
+    suppliers.prune(state, today, acfg.get("supplier_keep_days", 90))
     changed = json.dumps(state, sort_keys=True) != before
     if args.dry_run:
         log.info("Dry run: nothing posted, state not saved")

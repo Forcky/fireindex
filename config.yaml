@@ -115,6 +115,11 @@ alerts:
       url: https://ironsights.com.au/australian-data-breach-tracker/feed.xml
       home: https://ironsights.com.au/australian-data-breach-tracker
       max_summary_chars: 500
+      # Third-party supplier breaches (titles like "Bonds (…, Yotpo third-party breach)"):
+      # one alert when a supplier first appears, then later victims in one daily summary.
+      supplier_grouping:
+        summary_hour: 16         # post the day's summary at or after 16:00 (schedule.timezone)
+        forget_after_days: 30    # no new victims for this long = a later breach alerts afresh
     au_ransomware:
       type: ransomware_live    # needs RANSOMWARE_LIVE_API_KEY
       kind: Ransomware claim

@@ -31,6 +31,7 @@ from ..sources import kev as kev_source
 from ..sources import ransomware as rl_source
 from ..sources.common import SourceError, http_get, parse_ts
 from ..sources.breaches import STATUS_SUFFIX, _field
+from .suppliers import supplier_of
 
 EASTERN = ZoneInfo("America/New_York")
 # Used by min_severity and to order digests; vendors use different words for the same level.
@@ -205,8 +206,11 @@ class IronSightsBreaches(RssSource):
             lines.append("_" + slack_escape(" · ".join(facts)) + "_")
         if link:
             lines.append(f"<{link}|More on IronSights>")
-        return Alert(self.name, uid, self.kind, org, published, "\n".join(lines), link,
-                     {"status": status, "sector": sector})
+        meta = {"status": status, "sector": sector}
+        supplier, short_org = supplier_of(org)
+        if supplier:  # grouped per supplier when the source has supplier_grouping
+            meta.update(supplier=supplier, org=short_org, affected=affected)
+        return Alert(self.name, uid, self.kind, org, published, "\n".join(lines), link, meta)
 
 
 class KevSource(Source):
