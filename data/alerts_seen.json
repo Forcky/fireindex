@@ -26,9 +26,11 @@
   "au_breaches:breach:229adcd6-38bd-4e52-8dca-9fc2f5b9e13b": "2026-12-12",
   "au_breaches:breach:297c3176-57a8-4d7f-b174-ec5be42729aa": "2026-12-13",
   "au_breaches:breach:298f9984-2b5d-4413-8a62-660e91d1b8d2": "2026-12-16",
+  "au_breaches:breach:33d2cffe-b07f-4be8-b7d2-036f9f00e51c": "2026-12-19",
   "au_breaches:breach:3488cd7f-6289-44b4-b549-fd750684766e": "2026-12-12",
   "au_breaches:breach:361118ba-e273-4375-9cd6-ff6ce793b6f3": "2026-12-16",
   "au_breaches:breach:36380a52-c7de-4f20-8ffc-acdff97735aa": "2026-12-12",
+  "au_breaches:breach:364dcf78-2e7d-4ba4-805c-c696e1b070a7": "2026-12-19",
   "au_breaches:breach:366215b8-8fd1-4190-a5fc-a62d63d4a594": "2026-12-17",
   "au_breaches:breach:37ddb5b5-678d-455f-bba1-5fde122e235a": "2026-12-17",
   "au_breaches:breach:3887e573-e9b3-42d7-ac96-4690646e5f34": "2026-12-12",
@@ -396,10 +398,16 @@
  "suppliers": {
   "yotpo": {
    "first": "2026-12-19",
-   "last": "2026-12-19",
+   "last": "2026-12-20",
    "name": "Yotpo",
-   "orgs": 1,
-   "pending": [],
+   "orgs": 2,
+   "pending": [
+    {
+     "affected": "",
+     "org": "Pablo & Rusty's (Sydney coffee roaster)",
+     "status": "confirmed"
+    }
+   ],
    "source": "au_breaches"
   }
  }
