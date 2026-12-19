@@ -127,6 +127,7 @@
   "au_ransomware:Q2Ftc29ucyBQdHkgTHRkQHNwYWNlYmVhcnM": "2026-12-14",
   "au_ransomware:QWxidXJ5IFdvZG9uZ2EgSGVhbHRoQDIwMjcgRGF0YWxlYWtz": "2026-12-14",
   "au_ransomware:QXJub2xkIFRob21hcyAmIEJlY2tlckAyMDI3IERhdGFsZWFrcw": "2026-12-14",
+  "au_ransomware:QmFubGF3LmNvbUBFbmRab25l": "2026-12-19",
   "au_ransomware:RXN0aWEgSGVhbHRoIFB0eSBMdGRAMjAyNyBEYXRhbGVha3M": "2026-12-14",
   "au_ransomware:Rm9ySGVhbHRoIEdyb3VwIEF1c3RyYWxpYUAyMDI3IERhdGFsZWFrcw": "2026-12-14",
   "au_ransomware:SC5KLiBMYW5nZG9uICYgQ28gUHR5IEx0ZEBhdXJvcmE": "2026-12-14",
@@ -386,5 +387,7 @@
   "unit42:https://unit42.paloaltonetworks.com/?p=190995": "2026-12-14",
   "unit42:https://unit42.paloaltonetworks.com/?p=191085": "2026-12-14",
   "unit42:https://unit42.paloaltonetworks.com/?p=191098": "2026-12-14"
- }
+ },
+ "supplier_summary": {},
+ "suppliers": {}
 }
