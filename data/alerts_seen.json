@@ -394,20 +394,16 @@
   "unit42:https://unit42.paloaltonetworks.com/?p=191085": "2026-12-14",
   "unit42:https://unit42.paloaltonetworks.com/?p=191098": "2026-12-14"
  },
- "supplier_summary": {},
+ "supplier_summary": {
+  "au_breaches": "2026-12-20"
+ },
  "suppliers": {
   "yotpo": {
    "first": "2026-12-19",
    "last": "2026-12-20",
    "name": "Yotpo",
    "orgs": 2,
-   "pending": [
-    {
-     "affected": "",
-     "org": "Pablo & Rusty's (Sydney coffee roaster)",
-     "status": "confirmed"
-    }
-   ],
+   "pending": [],
    "source": "au_breaches"
   }
  }
