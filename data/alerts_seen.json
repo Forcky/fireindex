@@ -5,6 +5,7 @@
   "au_breaches:breach:00e8b113-5301-4f0a-abe8-29b2d242f81c": "2026-12-12",
   "au_breaches:breach:04951c74-a274-43a2-914d-7215649e9983": "2026-12-12",
   "au_breaches:breach:053e1ce2-ce65-42ef-b4ec-9fa2e69b7c8b": "2026-12-12",
+  "au_breaches:breach:05b79966-c394-48b1-87a7-580c90a8352c": "2026-12-20",
   "au_breaches:breach:06ee1780-fabd-43b4-bdb6-661b00ab77f3": "2026-12-17",
   "au_breaches:breach:083313c3-ede1-41e5-bcf7-b086d7faf101": "2026-12-17",
   "au_breaches:breach:0ad92078-91d6-471b-ae82-982c9cfadfa8": "2026-12-12",
@@ -17,6 +18,7 @@
   "au_breaches:breach:1151a089-c737-415c-b444-54551307da06": "2026-12-12",
   "au_breaches:breach:12c72693-2245-4d5c-bf63-2f653a08bac5": "2026-12-13",
   "au_breaches:breach:13995318-1e44-448e-b9ca-2226a6e63a9d": "2026-12-12",
+  "au_breaches:breach:15e25581-0889-4c8a-9ba2-3c7083174396": "2026-12-20",
   "au_breaches:breach:172a0e03-90b0-4894-8bf7-ecdd60dbff69": "2026-12-16",
   "au_breaches:breach:1c4ac7fc-3cd4-405c-907b-4f814da3fa2c": "2026-12-12",
   "au_breaches:breach:1d854c22-92fd-40fd-a084-7aa2ff2864c0": "2026-12-17",
@@ -26,6 +28,7 @@
   "au_breaches:breach:229adcd6-38bd-4e52-8dca-9fc2f5b9e13b": "2026-12-12",
   "au_breaches:breach:297c3176-57a8-4d7f-b174-ec5be42729aa": "2026-12-13",
   "au_breaches:breach:298f9984-2b5d-4413-8a62-660e91d1b8d2": "2026-12-16",
+  "au_breaches:breach:323f69c2-a559-444a-8fe1-dd144897da6e": "2026-12-20",
   "au_breaches:breach:33d2cffe-b07f-4be8-b7d2-036f9f00e51c": "2026-12-19",
   "au_breaches:breach:3488cd7f-6289-44b4-b549-fd750684766e": "2026-12-12",
   "au_breaches:breach:361118ba-e273-4375-9cd6-ff6ce793b6f3": "2026-12-16",
@@ -48,6 +51,7 @@
   "au_breaches:breach:56f3de3f-481a-45cb-acd2-2f9318b708b0": "2026-12-18",
   "au_breaches:breach:58387e8f-2407-4f9f-b82e-6b591d6a8023": "2026-12-16",
   "au_breaches:breach:584b4801-866c-4eb5-8ccc-e8ebfabf4663": "2026-12-16",
+  "au_breaches:breach:59d9ecf4-f507-4827-a591-6e386e04cd14": "2026-12-20",
   "au_breaches:breach:5b190ab6-cb17-46cc-bcb7-a17d27d10ebd": "2026-12-12",
   "au_breaches:breach:5c21a06d-2e14-4313-abb1-59d2e33d8a31": "2026-12-12",
   "au_breaches:breach:5d8960c8-4160-46b0-aa2c-0407f5a4e65c": "2026-12-12",
@@ -61,11 +65,13 @@
   "au_breaches:breach:6a4e5d82-d3b1-4020-9c36-deb827682386": "2026-12-12",
   "au_breaches:breach:6baf1fd5-bf0e-4f0c-88b7-d3f7aceeb254": "2026-12-16",
   "au_breaches:breach:6cf3f8fe-dd2e-4e9f-b453-d1c05cc1ada6": "2026-12-18",
+  "au_breaches:breach:6d6ed677-5758-4701-8103-517afc609f6c": "2026-12-20",
   "au_breaches:breach:6db08399-983f-4dbf-9887-d70dda2f8b55": "2026-12-17",
   "au_breaches:breach:6dc140f8-7227-45a3-be4b-0a600469c5c7": "2026-12-16",
   "au_breaches:breach:718df890-e3d6-495d-9f55-6de6e2125e43": "2026-12-18",
   "au_breaches:breach:7288c471-b4d1-4852-8d46-67e8ba802b6f": "2026-12-12",
   "au_breaches:breach:75532c86-8533-4046-ab08-4962db478305": "2026-12-12",
+  "au_breaches:breach:756f51d5-34e8-49e3-bab5-46c969530372": "2026-12-20",
   "au_breaches:breach:75b11de1-9b86-4fcd-970f-65220eb1df79": "2026-12-17",
   "au_breaches:breach:76ae13ab-c1af-4aea-b48c-fa5c225439e6": "2026-12-15",
   "au_breaches:breach:79172629-c4b0-4229-9db3-15665e30aac6": "2026-12-17",
@@ -104,6 +110,7 @@
   "au_breaches:breach:c4043b43-1ba9-4de5-9935-ce7928fb0ded": "2026-12-18",
   "au_breaches:breach:c6421462-17cd-465c-9696-fa80c688bc02": "2026-12-17",
   "au_breaches:breach:c68daee5-89f6-49e5-800a-226b039631ae": "2026-12-12",
+  "au_breaches:breach:c8689b7b-b567-49a0-9b7b-358666291566": "2026-12-20",
   "au_breaches:breach:c9d938d9-fb81-4713-97fb-4ad8c4b383cb": "2026-12-19",
   "au_breaches:breach:cb3c6db9-3e56-48e0-b1a3-c87a7a2cf6aa": "2026-12-17",
   "au_breaches:breach:cb9ce288-2eaf-40bd-ad4e-0f3d95b4ceb5": "2026-12-17",
@@ -115,6 +122,7 @@
   "au_breaches:breach:e1362b51-9ec3-4844-8db8-167f2c996a9a": "2026-12-12",
   "au_breaches:breach:e21745a2-cc66-4b6d-8fc6-787c16297a57": "2026-12-19",
   "au_breaches:breach:e7b3dc34-f5f0-4a8b-981b-fabc0d40d67e": "2026-12-17",
+  "au_breaches:breach:ea6d107a-ca61-4f38-ad5c-d1efc407759f": "2026-12-20",
   "au_breaches:breach:ebcf1076-f263-411d-9822-ec6479c7a30d": "2026-12-12",
   "au_breaches:breach:ed29ebfb-bd3c-4180-8910-e25982be0908": "2026-12-12",
   "au_breaches:breach:eeb66162-dcdc-4b6f-90e7-4cf2644ee449": "2026-12-12",
@@ -398,12 +406,36 @@
   "au_breaches": "2026-12-20"
  },
  "suppliers": {
+  "bazaarvoice": {
+   "first": "2026-12-20",
+   "last": "2026-12-20",
+   "name": "Bazaarvoice",
+   "orgs": 1,
+   "pending": [],
+   "source": "au_breaches"
+  },
   "yotpo": {
    "first": "2026-12-19",
    "last": "2026-12-20",
    "name": "Yotpo",
-   "orgs": 2,
-   "pending": [],
+   "orgs": 5,
+   "pending": [
+    {
+     "affected": "",
+     "org": "Mr Vitamins (online health store)",
+     "status": "confirmed"
+    },
+    {
+     "affected": "",
+     "org": "Early Settler (furniture and homewares)",
+     "status": "confirmed"
+    },
+    {
+     "affected": "",
+     "org": "Henne (Melbourne fashion label)",
+     "status": "confirmed"
+    }
+   ],
    "source": "au_breaches"
   }
  }
