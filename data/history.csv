@@ -6,3 +6,4 @@ date,score,band,kev_raw,kev_score,ransomware_raw,ransomware_score,acsc_raw,acsc_
 2026-12-17,8.9,On fire,40,10.00,988,10.00,,,799,5.07,,,breaches acsc
 2026-12-18,9.1,Dumpster fire,43,10.00,1024,10.00,,,856,6.26,,,breaches acsc
 2026-12-21,8.7,On fire,50,10.00,919,8.07,,,894,6.97,,,breaches acsc
+2026-12-22,8.5,On fire,50,10.00,928,7.78,,,871,6.40,,,breaches acsc
