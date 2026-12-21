@@ -405,7 +405,7 @@
   "unit42:https://unit42.paloaltonetworks.com/?p=191098": "2026-12-14"
  },
  "supplier_summary": {
-  "au_breaches": "2026-12-20"
+  "au_breaches": "2026-12-21"
  },
  "suppliers": {
   "bazaarvoice": {
@@ -421,23 +421,7 @@
    "last": "2026-12-20",
    "name": "Yotpo",
    "orgs": 5,
-   "pending": [
-    {
-     "affected": "",
-     "org": "Mr Vitamins (online health store)",
-     "status": "confirmed"
-    },
-    {
-     "affected": "",
-     "org": "Early Settler (furniture and homewares)",
-     "status": "confirmed"
-    },
-    {
-     "affected": "",
-     "org": "Henne (Melbourne fashion label)",
-     "status": "confirmed"
-    }
-   ],
+   "pending": [],
    "source": "au_breaches"
   }
  }
