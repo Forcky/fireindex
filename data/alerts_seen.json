@@ -1,6 +1,6 @@
 {
  "failures": {
-  "f5_labs": 9
+  "f5_labs": 10
  },
  "seen": {
   "au_breaches:_seeded": "2026-12-14",
@@ -11,6 +11,7 @@
   "au_breaches:breach:06ee1780-fabd-43b4-bdb6-661b00ab77f3": "2026-12-17",
   "au_breaches:breach:083313c3-ede1-41e5-bcf7-b086d7faf101": "2026-12-17",
   "au_breaches:breach:0ad92078-91d6-471b-ae82-982c9cfadfa8": "2026-12-12",
+  "au_breaches:breach:0b23f939-8037-454d-a140-7e407e55fa2e": "2026-12-22",
   "au_breaches:breach:0b9ae58d-1d4d-490e-919b-03180c30aa11": "2026-12-17",
   "au_breaches:breach:0e07f4d7-5143-4a18-8476-76be52622516": "2026-12-12",
   "au_breaches:breach:0ea6cfed-d373-4e81-b436-c73140e8f525": "2026-12-12",
@@ -18,6 +19,7 @@
   "au_breaches:breach:1059ad79-d31b-4f95-87e1-4884acd22cfd": "2026-12-12",
   "au_breaches:breach:1061e1cf-d49c-49ec-bae5-46e06f8ab544": "2026-12-18",
   "au_breaches:breach:1151a089-c737-415c-b444-54551307da06": "2026-12-12",
+  "au_breaches:breach:1280f1c3-83fb-46db-972e-bf43ab15ffaa": "2026-12-22",
   "au_breaches:breach:12c72693-2245-4d5c-bf63-2f653a08bac5": "2026-12-13",
   "au_breaches:breach:13995318-1e44-448e-b9ca-2226a6e63a9d": "2026-12-12",
   "au_breaches:breach:15e25581-0889-4c8a-9ba2-3c7083174396": "2026-12-20",
@@ -42,6 +44,7 @@
   "au_breaches:breach:38e72a3d-dc84-4e46-bf82-721d8f77dac8": "2026-12-12",
   "au_breaches:breach:39678b93-569b-4820-82e8-7eeba51e9302": "2026-12-18",
   "au_breaches:breach:3b60cf3f-f8a4-4f09-834d-6a596023bb77": "2026-12-18",
+  "au_breaches:breach:3ee508b7-b67b-4d64-b215-eb56590539aa": "2026-12-22",
   "au_breaches:breach:46fd1412-967c-48c9-8607-f21d779f74b6": "2026-12-12",
   "au_breaches:breach:4728bdc5-bea0-4953-999c-aaf93c6c48ed": "2026-12-12",
   "au_breaches:breach:47e7ac97-f8ea-4156-82a0-e83eb65d063d": "2026-12-18",
@@ -50,6 +53,7 @@
   "au_breaches:breach:4f1ba600-1cfc-46c5-a3d7-2a9fd2d7b245": "2026-12-22",
   "au_breaches:breach:536fdcbd-ca7e-46ac-b2c2-43a4062639c2": "2026-12-12",
   "au_breaches:breach:538c98f1-ad5b-40a4-9b13-04a5238d273a": "2026-12-16",
+  "au_breaches:breach:54892472-3145-4808-8fe8-a2ecf68f108a": "2026-12-22",
   "au_breaches:breach:54e07dc9-7a5c-4265-b2ee-22283e9970bc": "2026-12-13",
   "au_breaches:breach:56f3de3f-481a-45cb-acd2-2f9318b708b0": "2026-12-18",
   "au_breaches:breach:58387e8f-2407-4f9f-b82e-6b591d6a8023": "2026-12-16",
@@ -64,6 +68,7 @@
   "au_breaches:breach:6432bbdc-a642-40d6-9a0d-7811fbbc930b": "2026-12-12",
   "au_breaches:breach:64bcdc8c-fa35-4f13-8338-18bc7ec246ec": "2026-12-12",
   "au_breaches:breach:679f3152-9355-4fba-ae50-4814d199d8ac": "2026-12-13",
+  "au_breaches:breach:686691f0-d026-4f78-957d-bf825d9a1d62": "2026-12-22",
   "au_breaches:breach:6976a83b-64f0-4139-9815-c617d89e9d05": "2026-12-12",
   "au_breaches:breach:6a4e5d82-d3b1-4020-9c36-deb827682386": "2026-12-12",
   "au_breaches:breach:6baf1fd5-bf0e-4f0c-88b7-d3f7aceeb254": "2026-12-16",
@@ -80,6 +85,7 @@
   "au_breaches:breach:79172629-c4b0-4229-9db3-15665e30aac6": "2026-12-17",
   "au_breaches:breach:79620f65-97f4-4232-804c-90e1b610f231": "2026-12-12",
   "au_breaches:breach:79f9cc0f-75d7-4419-9006-a5fe66a3c204": "2026-12-12",
+  "au_breaches:breach:7b0c1f94-7623-4d56-96b6-db53ddf4982b": "2026-12-22",
   "au_breaches:breach:7c8d73e2-7017-4d87-ba35-10af7e0d8d95": "2026-12-12",
   "au_breaches:breach:7ca013a8-ba46-4b27-9ba9-067f7315ef84": "2026-12-16",
   "au_breaches:breach:7f3fdb05-1528-4d70-9baa-cb65ac765a2b": "2026-12-15",
@@ -109,6 +115,7 @@
   "au_breaches:breach:b62b2b05-22f3-4948-8756-e848375c0482": "2026-12-15",
   "au_breaches:breach:bb5c4d21-c349-4295-a9dc-30e9133e8d00": "2026-12-15",
   "au_breaches:breach:be47853c-d4d4-4e7e-bfeb-2f95af14d1d0": "2026-12-20",
+  "au_breaches:breach:c0ea59ed-f86b-4b4a-a732-3ba1fbd30340": "2026-12-22",
   "au_breaches:breach:c2165289-b962-4f3a-bdb6-2885513535fb": "2026-12-17",
   "au_breaches:breach:c2494bfd-926e-40dd-add9-be12f6eb910d": "2026-12-12",
   "au_breaches:breach:c4043b43-1ba9-4de5-9935-ce7928fb0ded": "2026-12-18",
@@ -141,6 +148,7 @@
   "au_breaches:breach:fb071cd1-1e73-4588-ae5b-3fde4a7ac607": "2026-12-17",
   "au_breaches:breach:fbad79b2-a54d-4217-9b81-ce7fe3356dfd": "2026-12-17",
   "au_breaches:breach:fd8b564c-940e-4baa-ab9c-cf3238d02e67": "2026-12-12",
+  "au_breaches:breach:ffd15c49-9bea-4445-a12c-5625155003b9": "2026-12-22",
   "au_breaches:media:no-company-is-immune": "2026-12-19",
   "au_ransomware:NEN5dGUgUGF0aG9sb2d5QDIwMjcgRGF0YWxlYWtz": "2026-12-14",
   "au_ransomware:Q2FicmluaSBIZWFsdGggQXVzdHJhbGlhQDIwMjcgRGF0YWxlYWtz": "2026-12-14",
@@ -435,8 +443,29 @@
    "first": "2026-12-19",
    "last": "2026-12-22",
    "name": "Yotpo",
-   "orgs": 6,
-   "pending": [],
+   "orgs": 10,
+   "pending": [
+    {
+     "affected": "Not disclosed",
+     "org": "Dr. Dough Donuts",
+     "status": "confirmed"
+    },
+    {
+     "affected": "Not disclosed",
+     "org": "Archies Footwear",
+     "status": "confirmed"
+    },
+    {
+     "affected": "Not disclosed",
+     "org": "ALEXANDRA Australia (fashion retailer)",
+     "status": "confirmed"
+    },
+    {
+     "affected": "Not disclosed",
+     "org": "IKEA Australia",
+     "status": "confirmed"
+    }
+   ],
    "source": "au_breaches"
   }
  }
