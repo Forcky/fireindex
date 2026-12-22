@@ -1,7 +1,6 @@
 {
  "failures": {
-  "f5_labs": 14,
-  "microsoft": 1
+  "f5_labs": 15
  },
  "seen": {
   "au_breaches:_seeded": "2026-12-14",
