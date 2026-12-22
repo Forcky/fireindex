@@ -324,6 +324,7 @@
   "kev:CVE-2026-115731": "2026-12-14",
   "kev:CVE-2026-120705": "2026-12-14",
   "kev:CVE-2026-123890": "2026-12-14",
+  "kev:CVE-2026-123903": "2026-12-22",
   "kev:CVE-2026-125160": "2026-12-14",
   "kev:CVE-2026-129243": "2026-12-14",
   "kev:CVE-2026-129448": "2026-12-14",
@@ -343,6 +344,7 @@
   "kev:CVE-2026-136858": "2026-12-14",
   "kev:CVE-2026-139934": "2026-12-14",
   "kev:CVE-2026-140097": "2026-12-14",
+  "kev:CVE-2026-142119": "2026-12-22",
   "kev:CVE-2026-142748": "2026-12-14",
   "kev:CVE-2026-144435": "2026-12-14",
   "kev:CVE-2026-145693": "2026-12-14",
@@ -416,7 +418,7 @@
   "unit42:https://unit42.paloaltonetworks.com/?p=191348": "2026-12-21"
  },
  "supplier_summary": {
-  "au_breaches": "2026-12-21"
+  "au_breaches": "2026-12-22"
  },
  "suppliers": {
   "bazaarvoice": {
@@ -424,13 +426,7 @@
    "last": "2026-12-22",
    "name": "Bazaarvoice",
    "orgs": 2,
-   "pending": [
-    {
-     "affected": "Not disclosed",
-     "org": "JB Hi-Fi",
-     "status": "confirmed"
-    }
-   ],
+   "pending": [],
    "source": "au_breaches"
   },
   "yotpo": {
@@ -438,13 +434,7 @@
    "last": "2026-12-22",
    "name": "Yotpo",
    "orgs": 6,
-   "pending": [
-    {
-     "affected": "",
-     "org": "Ecosa (mattress and bedding retailer)",
-     "status": "confirmed"
-    }
-   ],
+   "pending": [],
    "source": "au_breaches"
   }
  }
