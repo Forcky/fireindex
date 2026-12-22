@@ -45,6 +45,7 @@
   "au_breaches:breach:47e7ac97-f8ea-4156-82a0-e83eb65d063d": "2026-12-18",
   "au_breaches:breach:4ab66a06-64ca-408e-b8e9-7b6bf471714f": "2026-12-12",
   "au_breaches:breach:4d7e9b1f-fd1f-413c-91d3-d12c50f0c432": "2026-12-12",
+  "au_breaches:breach:4f1ba600-1cfc-46c5-a3d7-2a9fd2d7b245": "2026-12-22",
   "au_breaches:breach:536fdcbd-ca7e-46ac-b2c2-43a4062639c2": "2026-12-12",
   "au_breaches:breach:538c98f1-ad5b-40a4-9b13-04a5238d273a": "2026-12-16",
   "au_breaches:breach:54e07dc9-7a5c-4265-b2ee-22283e9970bc": "2026-12-13",
@@ -434,10 +435,16 @@
   },
   "yotpo": {
    "first": "2026-12-19",
-   "last": "2026-12-20",
+   "last": "2026-12-22",
    "name": "Yotpo",
-   "orgs": 5,
-   "pending": [],
+   "orgs": 6,
+   "pending": [
+    {
+     "affected": "",
+     "org": "Ecosa (mattress and bedding retailer)",
+     "status": "confirmed"
+    }
+   ],
    "source": "au_breaches"
   }
  }
