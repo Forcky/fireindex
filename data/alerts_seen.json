@@ -130,6 +130,7 @@
   "au_breaches:breach:eeb66162-dcdc-4b6f-90e7-4cf2644ee449": "2026-12-12",
   "au_breaches:breach:ef770bff-d72b-4ba2-930a-c54cecc06407": "2026-12-12",
   "au_breaches:breach:f01ade4d-d794-484c-ab35-86b513315603": "2026-12-17",
+  "au_breaches:breach:f35008d6-c6e3-4952-9e9a-856929e27c2f": "2026-12-22",
   "au_breaches:breach:f3f3091a-f3d8-437b-85a1-dcc27a21fd38": "2026-12-12",
   "au_breaches:breach:f40ca7b6-0499-4b6e-a069-99f7ea0ffe79": "2026-12-12",
   "au_breaches:breach:f4b05a96-70b4-4c70-97a3-f960dacd7432": "2026-12-17",
@@ -419,10 +420,16 @@
  "suppliers": {
   "bazaarvoice": {
    "first": "2026-12-20",
-   "last": "2026-12-20",
+   "last": "2026-12-22",
    "name": "Bazaarvoice",
-   "orgs": 1,
-   "pending": [],
+   "orgs": 2,
+   "pending": [
+    {
+     "affected": "Not disclosed",
+     "org": "JB Hi-Fi",
+     "status": "confirmed"
+    }
+   ],
    "source": "au_breaches"
   },
   "yotpo": {
