@@ -1,6 +1,6 @@
 {
  "breach_log": {
-  "covered_from": "2026-12-18",
+  "covered_from": "2026-09-04",
   "entries": {
    "breach:05b79966-c394-48b1-87a7-580c90a8352c": {
     "date": "2026-12-19",
@@ -482,6 +482,190 @@
     "sensitive": false,
     "status": "confirmed"
    },
+   "log:alpha-h-skincare-brand-yotpo-third-party-breach": {
+    "date": "2026-12-16",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Alpha-H (skincare brand, Yotpo third-party breach)",
+    "people": null,
+    "sensitive": false,
+    "status": "confirmed"
+   },
+   "log:antler-australia-luggage-retailer-yotpo-third-party-breach": {
+    "date": "2026-12-16",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Antler Australia (luggage retailer, Yotpo third-party breach)",
+    "people": null,
+    "sensitive": false,
+    "status": "confirmed"
+   },
+   "log:bondi-sands-bazaarvoice-third-party-breach": {
+    "date": "2026-12-16",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Bondi Sands (Bazaarvoice third-party breach)",
+    "people": null,
+    "sensitive": false,
+    "status": "confirmed"
+   },
+   "log:david-jones-yotpo-third-party-breach-separate-from-its-11-de": {
+    "date": "2026-12-17",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "David Jones (Yotpo third-party breach, separate from its 11 Dec incident)",
+    "people": null,
+    "sensitive": false,
+    "status": "confirmed"
+   },
+   "log:decjuba-fashion-retailer-yotpo-third-party-breach": {
+    "date": "2026-12-17",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Decjuba (fashion retailer, Yotpo third-party breach)",
+    "people": null,
+    "sensitive": false,
+    "status": "confirmed"
+   },
+   "log:designer-appliances-bazaarvoice-third-party-breach": {
+    "date": "2026-12-17",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Designer Appliances (Bazaarvoice third-party breach)",
+    "people": null,
+    "sensitive": false,
+    "status": "confirmed"
+   },
+   "log:huxbaby-children-s-clothing-yotpo-third-party-breach": {
+    "date": "2026-12-17",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Huxbaby (children's clothing, Yotpo third-party breach)",
+    "people": null,
+    "sensitive": false,
+    "status": "confirmed"
+   },
+   "log:jag-fashion-retailer-yotpo-third-party-breach": {
+    "date": "2026-12-17",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "JAG (fashion retailer, Yotpo third-party breach)",
+    "people": null,
+    "sensitive": false,
+    "status": "confirmed"
+   },
+   "log:kikki-k-stationery-retailer-yotpo-third-party-breach": {
+    "date": "2026-12-17",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Kikki.K (stationery retailer, Yotpo third-party breach)",
+    "people": null,
+    "sensitive": false,
+    "status": "confirmed"
+   },
+   "log:kmd-brands-kathmandu-and-rip-curl-yotpo-third-party-breach": {
+    "date": "2026-12-16",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "KMD Brands (Kathmandu and Rip Curl, Yotpo third-party breach)",
+    "people": null,
+    "sensitive": false,
+    "status": "confirmed"
+   },
+   "log:lskd-activewear-brand-yotpo-third-party-breach": {
+    "date": "2026-12-17",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "LSKD (activewear brand, Yotpo third-party breach)",
+    "people": null,
+    "sensitive": false,
+    "status": "confirmed"
+   },
+   "log:miele-australia-bazaarvoice-third-party-breach": {
+    "date": "2026-12-16",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Miele Australia (Bazaarvoice third-party breach)",
+    "people": null,
+    "sensitive": false,
+    "status": "investigating"
+   },
+   "log:mode-mischief-fashion-label-yotpo-third-party-breach": {
+    "date": "2026-12-17",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Mode Mischief (fashion label, Yotpo third-party breach)",
+    "people": null,
+    "sensitive": false,
+    "status": "confirmed"
+   },
+   "log:p-e-nation-activewear-brand-yotpo-third-party-breach": {
+    "date": "2026-12-17",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "P.E Nation (activewear brand, Yotpo third-party breach)",
+    "people": null,
+    "sensitive": false,
+    "status": "confirmed"
+   },
+   "log:purebaby-yotpo-third-party-breach": {
+    "date": "2026-12-16",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Purebaby (Yotpo third-party breach)",
+    "people": null,
+    "sensitive": false,
+    "status": "confirmed"
+   },
+   "log:pushys-online-bike-retailer-yotpo-third-party-breach": {
+    "date": "2026-12-17",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Pushys (online bike retailer, Yotpo third-party breach)",
+    "people": null,
+    "sensitive": false,
+    "status": "confirmed"
+   },
+   "log:quad-lock-phone-mounts-yotpo-third-party-breach": {
+    "date": "2026-12-17",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Quad Lock (phone mounts, Yotpo third-party breach)",
+    "people": null,
+    "sensitive": false,
+    "status": "confirmed"
+   },
+   "log:saba-fashion-retailer-yotpo-third-party-breach": {
+    "date": "2026-12-17",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "SABA (fashion retailer, Yotpo third-party breach)",
+    "people": null,
+    "sensitive": false,
+    "status": "confirmed"
+   },
+   "log:selfie-leslie-fashion-retailer-yotpo-third-party-breach": {
+    "date": "2026-12-17",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Selfie Leslie (fashion retailer, Yotpo third-party breach)",
+    "people": null,
+    "sensitive": false,
+    "status": "confirmed"
+   },
+   "log:sheet-society-bedding-brand-yotpo-third-party-breach": {
+    "date": "2026-12-17",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Sheet Society (bedding brand, Yotpo third-party breach)",
+    "people": null,
+    "sensitive": false,
+    "status": "confirmed"
+   },
+   "log:simone-perele-australia-lingerie-yotpo-third-party-breach": {
+    "date": "2026-12-17",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Simone Perele Australia (lingerie, Yotpo third-party breach)",
+    "people": null,
+    "sensitive": false,
+    "status": "confirmed"
+   },
+   "log:sportscraft-fashion-retailer-yotpo-third-party-breach": {
+    "date": "2026-12-17",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Sportscraft (fashion retailer, Yotpo third-party breach)",
+    "people": null,
+    "sensitive": false,
+    "status": "confirmed"
+   },
+   "log:volcom-surf-and-skate-apparel-yotpo-third-party-breach": {
+    "date": "2026-12-17",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Volcom (surf and skate apparel, Yotpo third-party breach)",
+    "people": null,
+    "sensitive": false,
+    "status": "confirmed"
+   },
    "media:no-company-is-immune": {
     "date": "2026-12-19",
     "link": "https://ironsights.com.au/media/no-company-is-immune?utm_source=rss&utm_medium=feed",
@@ -489,6 +673,990 @@
     "people": null,
     "sensitive": false,
     "status": ""
+   },
+   "page:4cyte-pathology": {
+    "date": "2026-12-07",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "4Cyte Pathology",
+    "people": null,
+    "sensitive": false,
+    "status": "investigating"
+   },
+   "page:4wd-supacentre": {
+    "date": "2026-12-09",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "4WD Supacentre",
+    "people": null,
+    "sensitive": true,
+    "status": "confirmed"
+   },
+   "page:afg-australian-finance-group-mortgage-aggregator": {
+    "date": "2026-12-11",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "AFG (Australian Finance Group, mortgage aggregator)",
+    "people": null,
+    "sensitive": false,
+    "status": "confirmed"
+   },
+   "page:albury-wodonga-health-public-health-service": {
+    "date": "2026-12-03",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Albury Wodonga Health (public health service)",
+    "people": null,
+    "sensitive": true,
+    "status": "investigating"
+   },
+   "page:all-souls-st-gabriels-school-charters-towers-qld": {
+    "date": "2026-10-13",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "All Souls St Gabriels School (Charters Towers, QLD)",
+    "people": null,
+    "sensitive": false,
+    "status": "confirmed"
+   },
+   "page:alliance-aviation-services-asx-aqz": {
+    "date": "2026-12-16",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Alliance Aviation Services (ASX: AQZ)",
+    "people": null,
+    "sensitive": false,
+    "status": "investigating"
+   },
+   "page:arnold-thomas-becker-personal-injury-law-firm": {
+    "date": "2026-12-06",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Arnold Thomas & Becker (personal injury law firm)",
+    "people": null,
+    "sensitive": true,
+    "status": "claimed"
+   },
+   "page:attorney-general-s-department-family-dispute-resolution-regi": {
+    "date": "2026-12-11",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Attorney-General's Department (Family Dispute Resolution Register)",
+    "people": null,
+    "sensitive": false,
+    "status": "confirmed"
+   },
+   "page:austin-health-melbourne-public-health-service": {
+    "date": "2026-12-15",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Austin Health (Melbourne public health service)",
+    "people": null,
+    "sensitive": true,
+    "status": "investigating"
+   },
+   "page:australia-post": {
+    "date": "2026-12-08",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Australia Post",
+    "people": 5335000,
+    "sensitive": false,
+    "status": "confirmed"
+   },
+   "page:australian-broadcasting-corporation-abc": {
+    "date": "2026-10-23",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Australian Broadcasting Corporation (ABC)",
+    "people": null,
+    "sensitive": false,
+    "status": "confirmed"
+   },
+   "page:australian-charities-and-not-for-profits-commission-acnc-cha": {
+    "date": "2026-12-14",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Australian Charities and Not-for-profits Commission (ACNC Charity Portal)",
+    "people": null,
+    "sensitive": false,
+    "status": "confirmed"
+   },
+   "page:auto-it": {
+    "date": "2026-09-15",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Auto-IT",
+    "people": null,
+    "sensitive": false,
+    "status": "confirmed"
+   },
+   "page:bathurst-rsl": {
+    "date": "2026-10-22",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Bathurst RSL",
+    "people": null,
+    "sensitive": true,
+    "status": "confirmed"
+   },
+   "page:bell-financial-group": {
+    "date": "2026-11-20",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Bell Financial Group",
+    "people": null,
+    "sensitive": false,
+    "status": "confirmed"
+   },
+   "page:bendigo-health-public-health-service": {
+    "date": "2026-12-07",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Bendigo Health (public health service)",
+    "people": null,
+    "sensitive": true,
+    "status": "investigating"
+   },
+   "page:benedict-australian-firm": {
+    "date": "2026-09-05",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Benedict (Australian firm)",
+    "people": null,
+    "sensitive": false,
+    "status": "claimed"
+   },
+   "page:bookeasy-booking-platform-used-by-queensland-victoria-south-": {
+    "date": "2026-11-12",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Bookeasy (booking platform used by Queensland, Victoria, South Australia and ACT national parks and WA visitor centres)",
+    "people": 6000,
+    "sensitive": false,
+    "status": "confirmed"
+   },
+   "page:bunnings": {
+    "date": "2026-12-10",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Bunnings",
+    "people": 70000,
+    "sensitive": false,
+    "status": "confirmed"
+   },
+   "page:cabcharge-third-party-web-supplier-cms-breach": {
+    "date": "2026-11-18",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Cabcharge (third-party web supplier CMS breach)",
+    "people": null,
+    "sensitive": false,
+    "status": "confirmed"
+   },
+   "page:cabrini-health-australia": {
+    "date": "2026-12-03",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Cabrini Health Australia",
+    "people": null,
+    "sensitive": true,
+    "status": "confirmed"
+   },
+   "page:calvary-christian-college-townsville-qld": {
+    "date": "2026-11-05",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Calvary Christian College (Townsville, QLD)",
+    "people": null,
+    "sensitive": false,
+    "status": "investigating"
+   },
+   "page:canva": {
+    "date": "2026-10-15",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Canva",
+    "people": null,
+    "sensitive": false,
+    "status": "confirmed"
+   },
+   "page:cdg-chartered-accounting": {
+    "date": "2026-10-23",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "CDG Chartered Accounting",
+    "people": null,
+    "sensitive": false,
+    "status": "claimed"
+   },
+   "page:chadwick-switchboards": {
+    "date": "2026-10-16",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Chadwick Switchboards",
+    "people": null,
+    "sensitive": false,
+    "status": "claimed"
+   },
+   "page:coles-group": {
+    "date": "2026-11-16",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Coles Group",
+    "people": null,
+    "sensitive": false,
+    "status": "confirmed"
+   },
+   "page:community-and-public-sector-union-cpsu": {
+    "date": "2026-12-16",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Community and Public Sector Union (CPSU)",
+    "people": null,
+    "sensitive": false,
+    "status": "confirmed"
+   },
+   "page:corrective-services-nsw-just-connect-prison-visits-system": {
+    "date": "2026-12-16",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Corrective Services NSW (Just Connect prison visits system)",
+    "people": 550000,
+    "sensitive": false,
+    "status": "confirmed"
+   },
+   "page:creative-universe": {
+    "date": "2026-10-22",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Creative Universe",
+    "people": null,
+    "sensitive": true,
+    "status": "claimed"
+   },
+   "page:crown-resorts": {
+    "date": "2026-12-10",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Crown Resorts",
+    "people": 10000,
+    "sensitive": false,
+    "status": "confirmed"
+   },
+   "page:dan-murphy-s-my-dan-s-membership-platform": {
+    "date": "2026-12-03",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Dan Murphy's (My Dan's membership platform)",
+    "people": null,
+    "sensitive": false,
+    "status": "confirmed"
+   },
+   "page:david-jones": {
+    "date": "2026-12-11",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "David Jones",
+    "people": null,
+    "sensitive": false,
+    "status": "confirmed"
+   },
+   "page:doordash": {
+    "date": "2026-12-04",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "DoorDash",
+    "people": null,
+    "sensitive": false,
+    "status": "confirmed"
+   },
+   "page:energy-queensland-infodynamics-externally-hosted-usage-porta": {
+    "date": "2026-12-12",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Energy Queensland (InfoDynamics externally hosted usage portal)",
+    "people": null,
+    "sensitive": false,
+    "status": "investigating"
+   },
+   "page:epichealth-medical-clinics": {
+    "date": "2026-10-27",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Epichealth Medical Clinics",
+    "people": null,
+    "sensitive": true,
+    "status": "confirmed"
+   },
+   "page:estia-health-aged-care-provider": {
+    "date": "2026-12-06",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Estia Health (aged care provider)",
+    "people": null,
+    "sensitive": false,
+    "status": "investigating"
+   },
+   "page:everlight-radiology-teleradiology-provider": {
+    "date": "2026-12-07",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Everlight Radiology (teleradiology provider)",
+    "people": null,
+    "sensitive": false,
+    "status": "claimed"
+   },
+   "page:expedia-group-australian-customer-email-addresses-reported-i": {
+    "date": "2026-11-12",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Expedia Group (Australian customer email addresses reported in leaked data)",
+    "people": null,
+    "sensitive": false,
+    "status": "claimed"
+   },
+   "page:fair-go-finance-personal-loan-provider": {
+    "date": "2026-12-15",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Fair Go Finance (personal loan provider)",
+    "people": null,
+    "sensitive": false,
+    "status": "confirmed"
+   },
+   "page:first-state-auctions": {
+    "date": "2026-11-03",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "First State Auctions",
+    "people": null,
+    "sensitive": false,
+    "status": "confirmed"
+   },
+   "page:flight-centre-travel-group-third-party-accommodation-booking": {
+    "date": "2026-11-26",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Flight Centre Travel Group (third-party accommodation booking system)",
+    "people": null,
+    "sensitive": false,
+    "status": "confirmed"
+   },
+   "page:forhealth-group-australia-medical-centre-network": {
+    "date": "2026-12-07",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "ForHealth Group Australia (medical centre network)",
+    "people": null,
+    "sensitive": true,
+    "status": "confirmed"
+   },
+   "page:frank-body-skincare-brand-rewards-software-provider-breach": {
+    "date": "2026-12-16",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "frank body (skincare brand, rewards software provider breach)",
+    "people": null,
+    "sensitive": false,
+    "status": "confirmed"
+   },
+   "page:golf-australia-magazine-nextmedia": {
+    "date": "2026-11-19",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Golf Australia magazine (NextMedia)",
+    "people": null,
+    "sensitive": false,
+    "status": "claimed"
+   },
+   "page:gratifii-gratifii-connect-gift-card-platform": {
+    "date": "2026-11-16",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Gratifii (Gratifii Connect gift card platform)",
+    "people": null,
+    "sensitive": false,
+    "status": "confirmed"
+   },
+   "page:hitachi-vantara-employee-data-australian-arm-of-about-165-st": {
+    "date": "2026-11-20",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Hitachi Vantara (employee data, Australian arm of about 165 staff)",
+    "people": null,
+    "sensitive": false,
+    "status": "confirmed"
+   },
+   "page:hunter-neurology": {
+    "date": "2026-10-15",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Hunter Neurology",
+    "people": null,
+    "sensitive": true,
+    "status": "investigating"
+   },
+   "page:hybrytec": {
+    "date": "2026-11-16",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Hybrytec",
+    "people": null,
+    "sensitive": false,
+    "status": "claimed"
+   },
+   "page:icon-cancer-centre-icon-oncology-group": {
+    "date": "2026-10-12",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Icon Cancer Centre (Icon Oncology Group)",
+    "people": null,
+    "sensitive": false,
+    "status": "confirmed"
+   },
+   "page:ihg-hotels-resorts-69-australian-hotels-potentially-affected": {
+    "date": "2026-11-04",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "IHG Hotels & Resorts (69 Australian hotels potentially affected)",
+    "people": null,
+    "sensitive": false,
+    "status": "claimed"
+   },
+   "page:isentia-media-monitoring-company": {
+    "date": "2026-12-17",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Isentia (media monitoring company)",
+    "people": null,
+    "sensitive": false,
+    "status": "investigating"
+   },
+   "page:james-cook-university-singapore-campus": {
+    "date": "2026-12-11",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "James Cook University (Singapore campus)",
+    "people": null,
+    "sensitive": false,
+    "status": "confirmed"
+   },
+   "page:kantoko-healthcare-provider-patient-app": {
+    "date": "2026-12-15",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Kantoko (healthcare provider, patient app)",
+    "people": null,
+    "sensitive": true,
+    "status": "confirmed"
+   },
+   "page:kinatico-cited-legacy-platform": {
+    "date": "2026-11-27",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Kinatico (Cited legacy platform)",
+    "people": null,
+    "sensitive": false,
+    "status": "confirmed"
+   },
+   "page:klevo-group-flywallet-virtual-card-subsidiary": {
+    "date": "2026-12-17",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Klevo Group (FlyWallet virtual card subsidiary)",
+    "people": 1800,
+    "sensitive": false,
+    "status": "confirmed"
+   },
+   "page:latrobe-community-health-service": {
+    "date": "2026-12-07",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Latrobe Community Health Service",
+    "people": null,
+    "sensitive": true,
+    "status": "investigating"
+   },
+   "page:legal-aid-nsw": {
+    "date": "2026-12-15",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Legal Aid NSW",
+    "people": null,
+    "sensitive": false,
+    "status": "investigating"
+   },
+   "page:lorna-jane-third-party-provider": {
+    "date": "2026-11-30",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Lorna Jane (third-party provider)",
+    "people": null,
+    "sensitive": false,
+    "status": "confirmed"
+   },
+   "page:macpherson-kelley-commercial-law-firm": {
+    "date": "2026-12-16",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Macpherson Kelley (commercial law firm)",
+    "people": null,
+    "sensitive": false,
+    "status": "confirmed"
+   },
+   "page:macquarrie-corporation": {
+    "date": "2026-09-08",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Macquarrie Corporation",
+    "people": null,
+    "sensitive": false,
+    "status": "confirmed"
+   },
+   "page:mandurah-state-emergency-service-wa": {
+    "date": "2026-10-14",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Mandurah State Emergency Service (WA)",
+    "people": null,
+    "sensitive": false,
+    "status": "confirmed"
+   },
+   "page:mann-group-demolition-contractor": {
+    "date": "2026-10-27",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Mann Group (demolition contractor)",
+    "people": null,
+    "sensitive": false,
+    "status": "claimed"
+   },
+   "page:mathspace": {
+    "date": "2026-09-07",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Mathspace",
+    "people": null,
+    "sensitive": false,
+    "status": "confirmed"
+   },
+   "page:maytronics-australia-dolphin-pool-cleaners": {
+    "date": "2026-12-04",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Maytronics Australia (Dolphin pool cleaners)",
+    "people": null,
+    "sensitive": false,
+    "status": "confirmed"
+   },
+   "page:mcpherson-s-health-and-beauty-products-asx-mcp": {
+    "date": "2026-12-10",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "McPherson's (health and beauty products, ASX: MCP)",
+    "people": null,
+    "sensitive": false,
+    "status": "confirmed"
+   },
+   "page:media-entertainment-and-arts-alliance-meaa-third-party-techn": {
+    "date": "2026-12-16",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Media, Entertainment and Arts Alliance (MEAA, third-party technology provider)",
+    "people": null,
+    "sensitive": false,
+    "status": "confirmed"
+   },
+   "page:megaport-latitude-sh-cloud-computing-subsidiary": {
+    "date": "2026-12-08",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Megaport (Latitude.sh cloud computing subsidiary)",
+    "people": null,
+    "sensitive": false,
+    "status": "confirmed"
+   },
+   "page:mind-australia-community-mental-health-provider": {
+    "date": "2026-12-07",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Mind Australia (community mental health provider)",
+    "people": null,
+    "sensitive": true,
+    "status": "confirmed"
+   },
+   "page:monash-ivf-group": {
+    "date": "2026-12-03",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Monash IVF Group",
+    "people": 18448,
+    "sensitive": true,
+    "status": "confirmed"
+   },
+   "page:murdoch-university-turnitin-supplier-breach": {
+    "date": "2026-12-02",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Murdoch University (Turnitin supplier breach)",
+    "people": null,
+    "sensitive": false,
+    "status": "confirmed"
+   },
+   "page:national-australia-bank-nab": {
+    "date": "2026-12-09",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "National Australia Bank (NAB)",
+    "people": null,
+    "sensitive": true,
+    "status": "resolved"
+   },
+   "page:nestl-global-breach-australian-staff-warned-local-impact-unc": {
+    "date": "2026-12-10",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Nestl\u00e9 (global breach; Australian staff warned, local impact unconfirmed)",
+    "people": null,
+    "sensitive": false,
+    "status": "confirmed"
+   },
+   "page:nsw-department-of-climate-change-energy-the-environment-and-": {
+    "date": "2026-10-02",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "NSW Department of Climate Change, Energy, the Environment and Water (National Parks and Wildlife Service Fire History service)",
+    "people": null,
+    "sensitive": false,
+    "status": "confirmed"
+   },
+   "page:nsw-health": {
+    "date": "2026-09-03",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "NSW Health",
+    "people": null,
+    "sensitive": true,
+    "status": "claimed"
+   },
+   "page:nsw-health-oral-health-fee-for-service-scheme-website": {
+    "date": "2026-11-04",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "NSW Health (Oral Health Fee For Service Scheme website)",
+    "people": null,
+    "sensitive": true,
+    "status": "confirmed"
+   },
+   "page:nsw-police-force-third-party-insurance-service-on-the-police": {
+    "date": "2026-12-15",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "NSW Police Force (third-party insurance service on the police website)",
+    "people": null,
+    "sensitive": false,
+    "status": "investigating"
+   },
+   "page:o-brien-group-australia-obriengroupaustralia-com-au": {
+    "date": "2026-11-23",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "O'Brien Group Australia (obriengroupaustralia.com.au)",
+    "people": null,
+    "sensitive": false,
+    "status": "claimed"
+   },
+   "page:ofx-group-limited": {
+    "date": "2026-10-07",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "OFX Group Limited",
+    "people": null,
+    "sensitive": false,
+    "status": "investigating"
+   },
+   "page:optimizely-website-testing-tool-compromise-affecting-austral": {
+    "date": "2026-11-17",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Optimizely (website testing tool compromise affecting Australian brands' sites)",
+    "people": null,
+    "sensitive": false,
+    "status": "confirmed"
+   },
+   "page:origin-energy-1bill-bill-payment-subsidiary": {
+    "date": "2026-12-14",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Origin Energy (1Bill bill payment subsidiary)",
+    "people": null,
+    "sensitive": false,
+    "status": "confirmed"
+   },
+   "page:origin-energy-online-customer-portal-second-incident": {
+    "date": "2026-12-16",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Origin Energy (online customer portal, second incident)",
+    "people": null,
+    "sensitive": false,
+    "status": "investigating"
+   },
+   "page:petsure-pet-insurance-administrator": {
+    "date": "2026-12-05",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "PetSure (pet insurance administrator)",
+    "people": null,
+    "sensitive": false,
+    "status": "confirmed"
+   },
+   "page:poole-group": {
+    "date": "2026-10-16",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Poole Group",
+    "people": null,
+    "sensitive": false,
+    "status": "confirmed"
+   },
+   "page:power-equipment-powerequipment-com-au": {
+    "date": "2026-11-16",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Power Equipment (powerequipment.com.au)",
+    "people": null,
+    "sensitive": false,
+    "status": "claimed"
+   },
+   "page:professionals-australia-stem-union": {
+    "date": "2026-12-17",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Professionals Australia (STEM union)",
+    "people": null,
+    "sensitive": false,
+    "status": "investigating"
+   },
+   "page:prospect-hill-camberwell-retirement-community": {
+    "date": "2026-11-04",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Prospect Hill Camberwell (retirement community)",
+    "people": null,
+    "sensitive": false,
+    "status": "claimed"
+   },
+   "page:qantas-amadeus-third-party-booking-system-breach": {
+    "date": "2026-11-03",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Qantas (Amadeus third-party booking system breach)",
+    "people": null,
+    "sensitive": false,
+    "status": "investigating"
+   },
+   "page:queensland-department-of-justice": {
+    "date": "2026-12-10",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Queensland Department of Justice",
+    "people": null,
+    "sensitive": false,
+    "status": "confirmed"
+   },
+   "page:queensland-parliament-public-website": {
+    "date": "2026-12-11",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Queensland Parliament (public website)",
+    "people": null,
+    "sensitive": false,
+    "status": "confirmed"
+   },
+   "page:queensland-rural-and-industry-development-authority-qrida": {
+    "date": "2026-12-12",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Queensland Rural and Industry Development Authority (QRIDA)",
+    "people": 12,
+    "sensitive": false,
+    "status": "confirmed"
+   },
+   "page:racetrakka": {
+    "date": "2026-10-26",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "RaceTrakka",
+    "people": null,
+    "sensitive": false,
+    "status": "claimed"
+   },
+   "page:reddrop-group": {
+    "date": "2026-09-28",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Reddrop Group",
+    "people": null,
+    "sensitive": false,
+    "status": "claimed"
+   },
+   "page:regional-australia-bank": {
+    "date": "2026-12-11",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Regional Australia Bank",
+    "people": null,
+    "sensitive": false,
+    "status": "investigating"
+   },
+   "page:regis-healthcare-aged-care-provider": {
+    "date": "2026-12-04",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Regis Healthcare (aged care provider)",
+    "people": null,
+    "sensitive": false,
+    "status": "confirmed"
+   },
+   "page:retail-zoo-boost-juice-loyalty-program-third-party-provider": {
+    "date": "2026-12-10",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Retail Zoo (Boost Juice loyalty program third-party provider)",
+    "people": null,
+    "sensitive": false,
+    "status": "confirmed"
+   },
+   "page:rms-cloud-holiday-park-and-accommodation-booking-software": {
+    "date": "2026-10-27",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "RMS Cloud (holiday park and accommodation booking software)",
+    "people": null,
+    "sensitive": false,
+    "status": "investigating"
+   },
+   "page:scanlan-theodore": {
+    "date": "2026-12-07",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Scanlan Theodore",
+    "people": null,
+    "sensitive": false,
+    "status": "confirmed"
+   },
+   "page:sea-life-melbourne-aquarium-third-party-booking-provider-bre": {
+    "date": "2026-12-04",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "SEA LIFE Melbourne Aquarium (third-party booking provider breach)",
+    "people": null,
+    "sensitive": false,
+    "status": "confirmed"
+   },
+   "page:services-australia-medicare-statistics-reporting-service": {
+    "date": "2026-09-24",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Services Australia (Medicare Statistics Reporting Service)",
+    "people": null,
+    "sensitive": true,
+    "status": "confirmed"
+   },
+   "page:st-andrew-s-hospital-adelaide": {
+    "date": "2026-10-08",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "St Andrew's Hospital (Adelaide)",
+    "people": null,
+    "sensitive": false,
+    "status": "confirmed"
+   },
+   "page:st-james-anglican-school-alkimos-wa": {
+    "date": "2026-10-01",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "St James' Anglican School (Alkimos, WA)",
+    "people": null,
+    "sensitive": false,
+    "status": "investigating"
+   },
+   "page:st-peter-s-anglican-school-campbelltown-anglican-schools-cou": {
+    "date": "2026-10-22",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "St Peter's Anglican School (Campbelltown Anglican Schools Council)",
+    "people": null,
+    "sensitive": false,
+    "status": "confirmed"
+   },
+   "page:st-vincent-s-hospital-melbourne": {
+    "date": "2026-12-09",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "St Vincent's Hospital Melbourne",
+    "people": null,
+    "sensitive": true,
+    "status": "confirmed"
+   },
+   "page:tafe-nsw-student-management-system": {
+    "date": "2026-12-15",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "TAFE NSW (student management system)",
+    "people": 1600,
+    "sensitive": false,
+    "status": "confirmed"
+   },
+   "page:tasmanian-aged-care-and-disability-not-for-profit-unnamed": {
+    "date": "2026-09-03",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Tasmanian aged care and disability not-for-profit (unnamed)",
+    "people": null,
+    "sensitive": false,
+    "status": "confirmed"
+   },
+   "page:tasmanian-government-internal-it-system": {
+    "date": "2026-12-12",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Tasmanian Government (internal IT system)",
+    "people": null,
+    "sensitive": false,
+    "status": "confirmed"
+   },
+   "page:tca-accountants-bookkeepers-darwin": {
+    "date": "2026-11-10",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "TCA Accountants & Bookkeepers (Darwin)",
+    "people": null,
+    "sensitive": false,
+    "status": "confirmed"
+   },
+   "page:tfe-hotels-third-party-reservation-platform-breach": {
+    "date": "2026-12-10",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "TFE Hotels (third-party reservation platform breach)",
+    "people": null,
+    "sensitive": false,
+    "status": "confirmed"
+   },
+   "page:universal-store-youth-fashion-retailer-asx-uni": {
+    "date": "2026-12-16",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Universal Store (youth fashion retailer, ASX: UNI)",
+    "people": null,
+    "sensitive": false,
+    "status": "confirmed"
+   },
+   "page:university-of-sydney-school-of-mathematics-and-statistics": {
+    "date": "2026-12-11",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "University of Sydney (School of Mathematics and Statistics)",
+    "people": null,
+    "sensitive": false,
+    "status": "confirmed"
+   },
+   "page:verve-portraits": {
+    "date": "2026-09-08",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Verve Portraits",
+    "people": null,
+    "sensitive": false,
+    "status": "confirmed"
+   },
+   "page:vettrak": {
+    "date": "2026-09-04",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "VETtrak",
+    "people": null,
+    "sensitive": false,
+    "status": "investigating"
+   },
+   "page:victorian-curriculum-and-assessment-authority-vcaa": {
+    "date": "2026-11-11",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Victorian Curriculum and Assessment Authority (VCAA)",
+    "people": null,
+    "sensitive": false,
+    "status": "confirmed"
+   },
+   "page:village-roadshow-theme-parks-accesso-ticketing-platform-brea": {
+    "date": "2026-12-04",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Village Roadshow Theme Parks (accesso ticketing platform breach)",
+    "people": null,
+    "sensitive": false,
+    "status": "confirmed"
+   },
+   "page:virgin-australia-third-party-platform-staff-data": {
+    "date": "2026-12-11",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Virgin Australia (third-party platform, staff data)",
+    "people": null,
+    "sensitive": false,
+    "status": "confirmed"
+   },
+   "page:virtual-ideas": {
+    "date": "2026-09-30",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Virtual Ideas",
+    "people": null,
+    "sensitive": false,
+    "status": "claimed"
+   },
+   "page:wagd-shopify-store": {
+    "date": "2026-10-16",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "WAGD (Shopify store)",
+    "people": null,
+    "sensitive": false,
+    "status": "confirmed"
+   },
+   "page:who-gives-a-crap-third-party-marketing-software-provider-bre": {
+    "date": "2026-11-07",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Who Gives A Crap (third-party marketing software provider breach)",
+    "people": null,
+    "sensitive": false,
+    "status": "confirmed"
+   },
+   "page:woolworths-digital-wish-e-gift-cards": {
+    "date": "2026-11-16",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Woolworths (digital WISH e-gift cards)",
+    "people": null,
+    "sensitive": false,
+    "status": "investigating"
+   },
+   "page:woolworths-group-everyday-rewards-customer-database": {
+    "date": "2026-12-04",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Woolworths Group (Everyday Rewards customer database)",
+    "people": 14000000,
+    "sensitive": false,
+    "status": "confirmed"
+   },
+   "page:workforce-health-assessors-workplace-health-assessment-provi": {
+    "date": "2026-12-15",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Workforce Health Assessors (workplace health assessment provider)",
+    "people": null,
+    "sensitive": true,
+    "status": "confirmed"
+   },
+   "page:world-nomads-travel-insurance-web-service-run-by-nib-travel": {
+    "date": "2026-12-16",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "World Nomads travel insurance (web service run by nib Travel)",
+    "people": null,
+    "sensitive": false,
+    "status": "confirmed"
+   },
+   "page:zig-inge-group-prospect-hill-camberwell-retirement-community": {
+    "date": "2026-09-28",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Zig Inge Group (Prospect Hill Camberwell retirement community)",
+    "people": null,
+    "sensitive": false,
+    "status": "claimed"
    }
   }
  },
