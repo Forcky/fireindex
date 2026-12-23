@@ -1,6 +1,6 @@
 {
  "failures": {
-  "f5_labs": 13
+  "f5_labs": 14
  },
  "seen": {
   "au_breaches:_seeded": "2026-12-14",
@@ -178,6 +178,7 @@
   "au_breaches:breach:ffd15c49-9bea-4445-a12c-5625155003b9": "2026-12-22",
   "au_breaches:media:no-company-is-immune": "2026-12-19",
   "au_ransomware:NEN5dGUgUGF0aG9sb2d5QDIwMjcgRGF0YWxlYWtz": "2026-12-14",
+  "au_ransomware:Q29sbGlucyBMYXdAcWlsaW4": "2026-12-23",
   "au_ransomware:Q2FicmluaSBIZWFsdGggQXVzdHJhbGlhQDIwMjcgRGF0YWxlYWtz": "2026-12-14",
   "au_ransomware:Q2Ftc29ucyBQdHkgTHRkQHNwYWNlYmVhcnM": "2026-12-14",
   "au_ransomware:QWxidXJ5IFdvZG9uZ2EgSGVhbHRoQDIwMjcgRGF0YWxlYWtz": "2026-12-14",
