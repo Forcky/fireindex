@@ -45,7 +45,8 @@ ransomware:
 # Aussie breaches: each breach in the window scores impact points, and the
 # window's total is normalised against its baseline like KEV/ransomware/NVD.
 breaches:
-  min_baseline_windows: 14   # need at least this many baseline windows inside the feed's history
+  min_baseline_windows: 14   # need at least this many baseline windows inside the recorded history
+  keep_days: 120             # how long the bot keeps its own record of entries (window + baseline, plus spare)
   size_points:               # [people affected at least, points]; highest match wins
     - [0, 1]
     - [10000, 2]

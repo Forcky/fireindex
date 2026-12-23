@@ -16,9 +16,10 @@ Breaches are weighted by impact, not just counted (config: breaches section):
 - x claimed_multiplier while the breach is only an attacker's claim
 - a breach affecting mega_people or more sets the signal to 10.
 
-The feed only holds the last ~60 entries, so the baseline uses only the rolling
-windows that start on or after the oldest entry in the feed. Windows before
-that would be undercounted and drag the baseline down.
+The feed only holds the last ~60 entries, which can be less than a week's worth,
+so fetch() adds the bot's own record of earlier ones (breach_log.py). The baseline
+uses only the rolling windows that start once that record is complete. Windows
+before that would be undercounted and drag the baseline down.
 """
 import re
 from datetime import date
@@ -26,6 +27,7 @@ from zoneinfo import ZoneInfo
 
 import feedparser
 
+from .. import breach_log
 from .common import Item, SourceError, SourceResult, http_get
 
 URL = "https://ironsights.com.au/australian-data-breach-tracker/feed.xml"
@@ -108,6 +110,13 @@ def is_sensitive(description, bcfg, org=""):
     return bool(sensitive_hits(description, bcfg, org))
 
 
+def sensitive(entry, bcfg):
+    """Recorded entries carry the answer; live ones are judged from their description."""
+    if "sensitive" in entry:
+        return entry["sensitive"]
+    return is_sensitive(entry["description"], bcfg, entry.get("org", ""))
+
+
 def impact(entry, bcfg):
     """Points for one breach."""
     people = entry["people"]
@@ -118,7 +127,7 @@ def impact(entry, bcfg):
         for threshold, p in bcfg["size_points"]:
             if people >= threshold:
                 pts = float(p)
-    if is_sensitive(entry["description"], bcfg, entry.get("org", "")):
+    if sensitive(entry, bcfg):
         pts *= bcfg["sensitive_multiplier"]
     if entry["status"] == "claimed":
         pts *= bcfg["claimed_multiplier"]
@@ -145,6 +154,7 @@ def parse(raw):
         desc = e.get("description") or e.get("summary") or ""
         affected = _field(desc, "Affected") or desc
         out.append({
+            "id": key,
             "people": affected_people(affected),
             "description": desc,
             "date": date(t.tm_year, t.tm_mon, t.tm_mday),
@@ -165,14 +175,15 @@ def entries_in(entries, window):
     return [e for e in entries if start <= e["date"] <= end]
 
 
-def compute(entries, current, baseline, cfg):
+def compute(entries, current, baseline, cfg, covered_from=None):
+    """covered_from: first date `entries` is complete for (default: the oldest entry)."""
     bcfg = cfg.get("breaches", {})
     if not entries:
         raise SourceError("breaches: feed has no entries")
-    oldest = min(e["date"] for e in entries)
+    oldest = covered_from or min(e["date"] for e in entries)
     covered = [w for w in baseline if _dates(w)[0] >= oldest]
     if len(covered) < bcfg.get("min_baseline_windows", 14):
-        raise SourceError(f"breaches: only {len(covered)} baseline windows covered by feed history")
+        raise SourceError(f"breaches: only {len(covered)} baseline windows covered by history since {oldest}")
     pts = lambda es: round(sum(impact(e, bcfg) for e in es), 2)
     now = entries_in(entries, current)
     # Biggest first so the caption names the ones that matter
@@ -190,4 +201,5 @@ def compute(entries, current, baseline, cfg):
 
 def fetch(current, baseline, cfg, env):
     resp = http_get(URL, http_cfg=cfg["http"], name="breaches")
-    return compute(parse(resp.content), current, baseline, cfg)
+    log = breach_log.merge(breach_log.load(), parse(resp.content), cfg["breaches"])
+    return compute(breach_log.entries_of(log), current, baseline, cfg, breach_log.covered_from(log))

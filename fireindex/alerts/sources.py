@@ -134,10 +134,11 @@ class RssSource(Source):
     def __init__(self, name, scfg, http_cfg, env=None):
         super().__init__(name, scfg, http_cfg, env)
         self.url = scfg["url"]
+        self.raw = None  # the last feed fetched
 
     def fetch(self):
-        resp = http_get(self.url, http_cfg=self.http_cfg, name=self.name)
-        return self.parse(resp.content)
+        self.raw = http_get(self.url, http_cfg=self.http_cfg, name=self.name).content
+        return self.parse(self.raw)
 
     def parse(self, raw):
         parsed = feedparser.parse(raw)

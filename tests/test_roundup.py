@@ -101,7 +101,7 @@ def test_build_whole_message(cfg, tmp_path):
             return (FIX / "kev.json").read_bytes()
         return FEED
 
-    text, ok, used_file = roundup.build(FRIDAY, cfg, {}, fetch=fetch, history=hist, notable=notable)
+    text, ok, used_file = roundup.build(FRIDAY, cfg, {}, fetch=fetch, history=hist, notable=notable, state=tmp_path / "seen.json")
     assert ok == 4 and not used_file
     assert text.startswith("*:newspaper: Week in review, 5 Dec to 11 Dec 2026*")
     for heading in ("*How on fire was the world?*", "*Top breaches*", "*New on CISA KEV*", "*One notable read*"):
@@ -111,7 +111,7 @@ def test_build_whole_message(cfg, tmp_path):
     def broken(url, name):
         raise RuntimeError("down")
 
-    text, ok, _ = roundup.build(FRIDAY, cfg, {}, fetch=broken, history=tmp_path / "none.csv", notable=notable)
+    text, ok, _ = roundup.build(FRIDAY, cfg, {}, fetch=broken, history=tmp_path / "none.csv", notable=notable, state=tmp_path / "seen.json")
     assert ok == 0 and "Breach tracker unavailable" in text
 
 
@@ -119,10 +119,10 @@ def test_build_uses_file_and_url(cfg, tmp_path):
     notable = tmp_path / "notable.txt"
     notable.write_text("https://example.com/pick | Worth a read\n")
     fetch = lambda url, name: FEED if name not in ("breaches", "KEV") else (_ for _ in ()).throw(RuntimeError())
-    text, _, used_file = roundup.build(FRIDAY, cfg, {}, fetch=fetch, history=tmp_path / "x.csv", notable=notable)
+    text, _, used_file = roundup.build(FRIDAY, cfg, {}, fetch=fetch, history=tmp_path / "x.csv", notable=notable, state=tmp_path / "seen.json")
     assert used_file and "<https://example.com/pick|https://example.com/pick>: Worth a read" in text
     text, _, used_file = roundup.build(FRIDAY, cfg, {}, read_url="https://x.example/y", fetch=fetch,
-                                       history=tmp_path / "x.csv", notable=notable)
+                                       history=tmp_path / "x.csv", notable=notable, state=tmp_path / "seen.json")
     assert not used_file and "<https://x.example/y|" in text
 
 
