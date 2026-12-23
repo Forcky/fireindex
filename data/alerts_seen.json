@@ -1,5 +1,6 @@
 {
  "failures": {
+  "citrix": 1,
   "f5_labs": 14
  },
  "seen": {
