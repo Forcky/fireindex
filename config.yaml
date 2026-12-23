@@ -224,6 +224,7 @@ alerts:
       kind: F5 Labs
       url: https://www.f5.com/labs/rss-feeds/all.xml
       channel_env: [SLACK_RESEARCH_CHANNEL_ID, SLACK_ADVISORIES_CHANNEL_ID]
+      optional: true           # f5.com blocks some GitHub runners (HTTP 403) for hours at a time
 
 # Slash-command listener (python -m fireindex.bot; Socket Mode, runs on an always-on host).
 bot:

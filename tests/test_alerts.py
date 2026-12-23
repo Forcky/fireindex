@@ -239,6 +239,11 @@ def test_optional_source_failure_never_fails_or_changes_state(cfg, tmp_path, mon
     assert (code, changed) == (0, False)
 
 
+def test_feeds_that_block_github_runners_are_optional(cfg):
+    sources = cfg["alerts"]["sources"]
+    assert sources["acsc"]["optional"] and sources["f5_labs"]["optional"]
+
+
 def test_only_and_skip(cfg, tmp_path, monkeypatch):
     a = FakeSource(error=RuntimeError("down"), name="a")
     b = FakeSource(error=RuntimeError("down"), name="b")
