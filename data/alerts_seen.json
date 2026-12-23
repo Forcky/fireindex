@@ -297,6 +297,7 @@
   "fortiguard_labs:https://www.fortinet.com/blog/threat-research/casbaneiro-a-banking-trojan-with-distributed-data-receiving-servers": "2026-12-14",
   "fortiguard_labs:https://www.fortinet.com/blog/threat-research/clingstun-linux-backdoor-abuses-public-stun-infrastructure": "2026-12-14",
   "fortiguard_labs:https://www.fortinet.com/blog/threat-research/fake-delivery-notices-stolen-logins-and-malicious-domains-threaten-holiday-shoppers": "2026-12-14",
+  "fortiguard_labs:https://www.fortinet.com/blog/threat-research/from-edge-device-to-backdoor-inside-multi-architecture-vshell-campaign": "2026-12-23",
   "fortiguard_labs:https://www.fortinet.com/blog/threat-research/malicious-customer-complaints-deliver-a-new-rmm-tool-and-purehvnc-rat": "2026-12-14",
   "fortiguard_labs:https://www.fortinet.com/blog/threat-research/multi-functional-linux-botnet-evooo1bot": "2026-12-14",
   "fortiguard_labs:https://www.fortinet.com/blog/threat-research/someone-else-is-using-your-ai": "2026-12-14",
@@ -458,6 +459,10 @@
   "ms_threat_intel:https://www.microsoft.com/en-us/security/blog/?p=151358": "2026-12-14",
   "ms_threat_intel:https://www.microsoft.com/en-us/security/blog/?p=151381": "2026-12-14",
   "ms_threat_intel:https://www.microsoft.com/en-us/security/blog/?p=151401": "2026-12-21",
+  "ms_threat_intel:https://www.microsoft.com/en-us/security/blog/?p=151541": "2026-12-23",
+  "ms_threat_intel:https://www.microsoft.com/en-us/security/blog/?p=151599": "2026-12-23",
+  "ms_threat_intel:https://www.microsoft.com/en-us/security/blog/?p=151607": "2026-12-23",
+  "ms_threat_intel:https://www.microsoft.com/en-us/security/blog/?p=151623": "2026-12-23",
   "paloalto:_seeded": "2026-12-14",
   "paloalto:https://security.paloaltonetworks.com/CVE-2026-0324": "2026-12-14",
   "paloalto:https://security.paloaltonetworks.com/CVE-2026-0329": "2026-12-14",
@@ -475,6 +480,7 @@
   "paloalto:https://security.paloaltonetworks.com/CVE-2026-0341": "2026-12-14",
   "paloalto:https://security.paloaltonetworks.com/CVE-2026-0342": "2026-12-14",
   "paloalto:https://security.paloaltonetworks.com/CVE-2026-0343": "2026-12-14",
+  "paloalto:https://security.paloaltonetworks.com/CVE-2026-109618": "2026-12-23",
   "paloalto:https://security.paloaltonetworks.com/CVE-2026-111497": "2026-12-23",
   "paloalto:https://security.paloaltonetworks.com/CVE-2026-114938": "2026-12-14",
   "paloalto:https://security.paloaltonetworks.com/CVE-2026-123633": "2026-12-14",
@@ -498,7 +504,11 @@
   "unit42:https://unit42.paloaltonetworks.com/?p=191085": "2026-12-14",
   "unit42:https://unit42.paloaltonetworks.com/?p=191098": "2026-12-14",
   "unit42:https://unit42.paloaltonetworks.com/?p=191348": "2026-12-21",
-  "unit42:https://unit42.paloaltonetworks.com/?p=191375": "2026-12-22"
+  "unit42:https://unit42.paloaltonetworks.com/?p=191375": "2026-12-22",
+  "unit42:https://unit42.paloaltonetworks.com/?p=191523": "2026-12-23",
+  "unit42:https://unit42.paloaltonetworks.com/?p=192372": "2026-12-23",
+  "unit42:https://unit42.paloaltonetworks.com/?p=192474": "2026-12-23",
+  "unit42:https://unit42.paloaltonetworks.com/?p=192679": "2026-12-23"
  },
  "supplier_summary": {
   "au_breaches": "2026-12-23"
