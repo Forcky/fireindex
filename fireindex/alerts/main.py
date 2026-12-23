@@ -36,10 +36,11 @@ import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from .. import slack
+from .. import breach_log, slack
 from ..config import ROOT, load_config
+from ..sources import breaches
 from . import suppliers
-from .sources import build_sources, slack_escape
+from .sources import IronSightsBreaches, build_sources, slack_escape
 from .suppliers import SupplierGrouper
 
 log = logging.getLogger("fireindex.alerts")
@@ -172,6 +173,13 @@ def run(cfg, args, env, now=None, post=None):
                 code = 1
             continue
         state["failures"].pop(src.name, None)
+        if isinstance(src, IronSightsBreaches) and src.raw:
+            # Keep every entry for the gauge: the feed drops old ones within days
+            try:
+                state[breach_log.KEY] = breach_log.merge(
+                    state.get(breach_log.KEY, {}), breaches.parse(src.raw), cfg["breaches"])
+            except Exception as e:  # mustn't stop the alerts
+                log.error("%s: couldn't update the breach record: %s", src.name, e)
         if hasattr(src, "select"):
             alerts = src.select(alerts)
 

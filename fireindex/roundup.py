@@ -34,7 +34,7 @@ from zoneinfo import ZoneInfo
 
 import feedparser
 
-from . import slack
+from . import breach_log, slack
 from .caption import CVE_URL, esc
 from .config import ROOT, load_config
 from .sources import breaches, kev
@@ -124,7 +124,7 @@ def breaches_section(entries, today, cfg, n):
         if e["status"]:
             bits.append(e["status"])
         bits.append(f"{_people(e['people'])} people" if e["people"] else "size not disclosed")
-        if breaches.is_sensitive(e["description"], cfg["breaches"], e["org"]):
+        if breaches.sensitive(e, cfg["breaches"]):
             bits.append("sensitive data")
         name = esc(e["org"])
         if e.get("link"):
@@ -242,7 +242,8 @@ def in_window(local, rcfg):
     return local.weekday() == rcfg.get("weekday", 4) and rcfg["earliest_hour"] <= local.hour < rcfg["latest_hour"]
 
 
-def build(local, cfg, env, read_url="", fetch=None, history=HISTORY, notable=NOTABLE):
+def build(local, cfg, env, read_url="", fetch=None, history=HISTORY, notable=NOTABLE,
+          state=breach_log.STATE):
     """-> (text, sections_ok, used_file_read). `fetch(url, name)` returns bytes (for tests)."""
     rcfg = cfg["roundup"]
     fetch = fetch or (lambda url, name: http_get(url, http_cfg=cfg["http"], name=name).content)
@@ -257,7 +258,8 @@ def build(local, cfg, env, read_url="", fetch=None, history=HISTORY, notable=NOT
 
     breach_entries, kev_entries = [], []
     try:
-        breach_entries = breaches.parse(fetch(breaches.URL, "breaches"))
+        live = breaches.parse(fetch(breaches.URL, "breaches"))
+        breach_entries = breach_log.entries_of(breach_log.merge(breach_log.load(state), live, cfg["breaches"]))
         parts.append("*Top breaches* (<https://ironsights.com.au/australian-data-breach-tracker|IronSights>)\n"
                      + breaches_section(breach_entries, today, cfg, rcfg.get("top_breaches", 3)))
         ok += 1

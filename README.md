@@ -49,7 +49,9 @@ Five public signals, weighted (all numbers live in [`config.yaml`](config.yaml))
   tracker's "Affected" text; "Not disclosed" scores 1.5), doubled if sensitive data is involved
   (ID documents, Medicare, health, card or bank details…), and cut by a quarter while it's
   only an attacker's claim. The fortnight's total is normalised like the others, against the
-  baseline windows the feed's history covers. A single breach of 5 million people or more sets
+  baseline windows the bot's history covers. The feed only lists the newest 60 or so entries,
+  so the alerts job keeps its own record of them (`breach_log` in `data/alerts_seen.json`);
+  until that covers four weeks, the signal shows as unavailable. A single breach of 5 million people or more sets
   the signal to 10.
 - **NVD:** NVD's own analysts now score only a few percent of new CVEs, and the API's severity
   filter only sees those. So the bot fetches every CVE in the range and rates each one itself:
@@ -283,6 +285,7 @@ python -m fireindex.roundup --dry-run --force
 ```
 .github/workflows/      daily.yml (gauge), alerts.yml (alerts loop), roundup.yml (Friday), tests.yml (CI)
 fireindex/sources/      kev, ransomware, breaches, acsc, nvd: raw value + baseline series + top items
+fireindex/breach_log.py  the bot's own record of tracker entries
 fireindex/scoring.py    normalisation, weights, floor, bands
 fireindex/gauge.py      gauge renderer
 fireindex/caption.py    Slack caption
