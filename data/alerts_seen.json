@@ -1,4 +1,497 @@
 {
+ "breach_log": {
+  "covered_from": "2026-12-18",
+  "entries": {
+   "breach:05b79966-c394-48b1-87a7-580c90a8352c": {
+    "date": "2026-12-19",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Golf Australia (GA CONNECT handicapping platform)",
+    "people": null,
+    "sensitive": false,
+    "status": "confirmed"
+   },
+   "breach:06ee1780-fabd-43b4-bdb6-661b00ab77f3": {
+    "date": "2026-12-17",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "MS Plus (Funraisin donation platform breach)",
+    "people": null,
+    "sensitive": false,
+    "status": "confirmed"
+   },
+   "breach:0b23f939-8037-454d-a140-7e407e55fa2e": {
+    "date": "2026-12-21",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Redcat (hospitality technology and loyalty program provider)",
+    "people": null,
+    "sensitive": false,
+    "status": "confirmed"
+   },
+   "breach:0f056b96-8d14-4eaa-b372-5110ddd58fbc": {
+    "date": "2026-12-17",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Orange Sherbet (online boutique, Yotpo third-party breach)",
+    "people": null,
+    "sensitive": false,
+    "status": "confirmed"
+   },
+   "breach:11a0a8b1-87d4-4e63-ab84-8c93589c9bfb": {
+    "date": "2026-12-17",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Beserk (online alternative fashion retailer)",
+    "people": null,
+    "sensitive": false,
+    "status": "confirmed"
+   },
+   "breach:1280f1c3-83fb-46db-972e-bf43ab15ffaa": {
+    "date": "2026-12-18",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Dr. Dough Donuts (Yotpo third-party breach)",
+    "people": null,
+    "sensitive": false,
+    "status": "confirmed"
+   },
+   "breach:323f69c2-a559-444a-8fe1-dd144897da6e": {
+    "date": "2026-12-19",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Henne (Melbourne fashion label, Yotpo third-party breach)",
+    "people": null,
+    "sensitive": false,
+    "status": "confirmed"
+   },
+   "breach:3291291d-5a2c-46f3-8b56-870a15235641": {
+    "date": "2026-12-23",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Petbarn (pet supplies retailer)",
+    "people": null,
+    "sensitive": true,
+    "status": "confirmed"
+   },
+   "breach:339daeac-584e-49b4-b844-78bd381482b0": {
+    "date": "2026-12-22",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Maggie Beer Holdings (Maggie Beer, The Hamper Emporium and Gifts Australia, Yotpo third-party breach)",
+    "people": null,
+    "sensitive": false,
+    "status": "confirmed"
+   },
+   "breach:33d2cffe-b07f-4be8-b7d2-036f9f00e51c": {
+    "date": "2026-12-19",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "ALDI Australia (internal applications and supplier systems)",
+    "people": null,
+    "sensitive": false,
+    "status": "confirmed"
+   },
+   "breach:364dcf78-2e7d-4ba4-805c-c696e1b070a7": {
+    "date": "2026-12-19",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Pablo & Rusty's (Sydney coffee roaster, Yotpo third-party breach)",
+    "people": null,
+    "sensitive": false,
+    "status": "confirmed"
+   },
+   "breach:37ddb5b5-678d-455f-bba1-5fde122e235a": {
+    "date": "2026-12-17",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Australian Nursing and Midwifery Federation (ANMF)",
+    "people": 350000,
+    "sensitive": true,
+    "status": "confirmed"
+   },
+   "breach:39678b93-569b-4820-82e8-7eeba51e9302": {
+    "date": "2026-12-18",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "AMP Bank (Simpology home loan platform, third-party breach)",
+    "people": 4950,
+    "sensitive": true,
+    "status": "confirmed"
+   },
+   "breach:3ee508b7-b67b-4d64-b215-eb56590539aa": {
+    "date": "2026-12-18",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Sunshine Coast Council",
+    "people": null,
+    "sensitive": false,
+    "status": "confirmed"
+   },
+   "breach:4073cf9d-c2fd-4bac-8539-27f5e322d7c8": {
+    "date": "2026-12-17",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Independence Australia (health products retailer, Yotpo third-party breach)",
+    "people": null,
+    "sensitive": false,
+    "status": "confirmed"
+   },
+   "breach:47e7ac97-f8ea-4156-82a0-e83eb65d063d": {
+    "date": "2026-12-18",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "The Future Collective Company (Nourished Life and Flora & Fauna, Yotpo third-party breach)",
+    "people": null,
+    "sensitive": false,
+    "status": "confirmed"
+   },
+   "breach:4f1ba600-1cfc-46c5-a3d7-2a9fd2d7b245": {
+    "date": "2026-12-22",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Ecosa (mattress and bedding retailer, Yotpo third-party breach)",
+    "people": null,
+    "sensitive": false,
+    "status": "confirmed"
+   },
+   "breach:527a1547-117e-4f09-94ac-13eff3be3f61": {
+    "date": "2026-12-22",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Queensland Health (MAPLE licensing platform, third-party provider)",
+    "people": 28965,
+    "sensitive": false,
+    "status": "confirmed"
+   },
+   "breach:54892472-3145-4808-8fe8-a2ecf68f108a": {
+    "date": "2026-12-21",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Wild Secrets (online adult retailer, PHE International)",
+    "people": null,
+    "sensitive": true,
+    "status": "confirmed"
+   },
+   "breach:56f3de3f-481a-45cb-acd2-2f9318b708b0": {
+    "date": "2026-12-17",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "4WD Supacentre (Yotpo third-party breach, separate from its 9 Dec incident)",
+    "people": null,
+    "sensitive": false,
+    "status": "confirmed"
+   },
+   "breach:67712611-adfc-4399-9eaa-231b2b794649": {
+    "date": "2026-12-18",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Hearing Australia",
+    "people": null,
+    "sensitive": false,
+    "status": "investigating"
+   },
+   "breach:686691f0-d026-4f78-957d-bf825d9a1d62": {
+    "date": "2026-12-22",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "nib Group (internal document storage system and GU Health supplier breach)",
+    "people": null,
+    "sensitive": true,
+    "status": "confirmed"
+   },
+   "breach:6cf3f8fe-dd2e-4e9f-b453-d1c05cc1ada6": {
+    "date": "2026-12-18",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Kidstuff (toy retailer, Yotpo third-party breach)",
+    "people": null,
+    "sensitive": false,
+    "status": "confirmed"
+   },
+   "breach:6d6ed677-5758-4701-8103-517afc609f6c": {
+    "date": "2026-12-17",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "San Churro (el Social loyalty program, third-party supplier breach)",
+    "people": null,
+    "sensitive": false,
+    "status": "confirmed"
+   },
+   "breach:6d807d95-fcab-48da-a94b-2b9a20269ee5": {
+    "date": "2026-12-19",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Tommee Tippee Australia (baby products, Yotpo third-party breach)",
+    "people": null,
+    "sensitive": false,
+    "status": "confirmed"
+   },
+   "breach:6db08399-983f-4dbf-9887-d70dda2f8b55": {
+    "date": "2026-12-17",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Bonds (underwear and apparel, Yotpo third-party breach)",
+    "people": null,
+    "sensitive": false,
+    "status": "confirmed"
+   },
+   "breach:6dcb9ed1-3742-4958-976d-0765371bb354": {
+    "date": "2026-12-17",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Supplement Mart (Yotpo third-party breach)",
+    "people": null,
+    "sensitive": false,
+    "status": "confirmed"
+   },
+   "breach:718df890-e3d6-495d-9f55-6de6e2125e43": {
+    "date": "2026-12-18",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Bed Threads (bedding retailer, Yotpo third-party breach)",
+    "people": null,
+    "sensitive": false,
+    "status": "confirmed"
+   },
+   "breach:756f51d5-34e8-49e3-bab5-46c969530372": {
+    "date": "2026-12-20",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Department of Home Affairs (online forms and portals)",
+    "people": null,
+    "sensitive": false,
+    "status": "investigating"
+   },
+   "breach:75b11de1-9b86-4fcd-970f-65220eb1df79": {
+    "date": "2026-12-17",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Muscle Nation (protein and supplements brand, Yotpo third-party breach)",
+    "people": null,
+    "sensitive": false,
+    "status": "confirmed"
+   },
+   "breach:7b0c1f94-7623-4d56-96b6-db53ddf4982b": {
+    "date": "2026-12-18",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Archies Footwear (Yotpo third-party breach)",
+    "people": null,
+    "sensitive": false,
+    "status": "confirmed"
+   },
+   "breach:82defdc6-ddd4-4b81-adc1-4c148ebca88f": {
+    "date": "2026-12-23",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "The Smith Family (Funraisin donation platform breach)",
+    "people": null,
+    "sensitive": false,
+    "status": "investigating"
+   },
+   "breach:8a20aee2-8c75-4f7c-841c-3e018f05818b": {
+    "date": "2026-12-17",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Mingle (seasoning brand, Yotpo third-party breach)",
+    "people": null,
+    "sensitive": false,
+    "status": "confirmed"
+   },
+   "breach:8c6a85ca-7c65-47e7-95b7-15f8401ab199": {
+    "date": "2026-12-19",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Officeworks (Bazaarvoice third-party breach)",
+    "people": null,
+    "sensitive": false,
+    "status": "confirmed"
+   },
+   "breach:8d688edb-65a1-487b-b252-393e8a40764e": {
+    "date": "2026-12-18",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Billini (footwear and accessories, Yotpo third-party breach)",
+    "people": null,
+    "sensitive": false,
+    "status": "confirmed"
+   },
+   "breach:8f6163ed-dd24-41eb-8877-457c2dda48d5": {
+    "date": "2026-12-18",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Mocka (furniture and homewares, Yotpo third-party breach)",
+    "people": null,
+    "sensitive": false,
+    "status": "confirmed"
+   },
+   "breach:93719932-5e77-4656-af59-384bd8dc1c8a": {
+    "date": "2026-12-17",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Loop Australia (earplugs brand, Yotpo third-party breach)",
+    "people": null,
+    "sensitive": false,
+    "status": "confirmed"
+   },
+   "breach:95761ded-711d-4166-9fd5-357895e63a73": {
+    "date": "2026-12-17",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Veritas Check (national police check provider)",
+    "people": null,
+    "sensitive": false,
+    "status": "confirmed"
+   },
+   "breach:96665eff-ec3e-428a-934f-02fc8ce27d21": {
+    "date": "2026-12-18",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Bras N Things (lingerie retailer, Yotpo third-party breach)",
+    "people": null,
+    "sensitive": false,
+    "status": "confirmed"
+   },
+   "breach:9815e576-9fc1-4c1d-8594-e238f6673a89": {
+    "date": "2026-12-17",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Industrie (menswear retailer, Yotpo third-party breach)",
+    "people": null,
+    "sensitive": false,
+    "status": "confirmed"
+   },
+   "breach:9873b188-67fe-412a-b6b3-1d0a447bd304": {
+    "date": "2026-12-23",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "WEHI (Walter and Eliza Hall Institute of Medical Research)",
+    "people": null,
+    "sensitive": true,
+    "status": "investigating"
+   },
+   "breach:9a649da5-3a07-4bf3-8dc6-9ddd465eff08": {
+    "date": "2026-12-21",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "GUESS Australia (Yotpo third-party breach)",
+    "people": null,
+    "sensitive": false,
+    "status": "confirmed"
+   },
+   "breach:9c30eb75-bd9f-40db-bb10-3e8863a24d44": {
+    "date": "2026-12-18",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Amana Living (WA aged care provider)",
+    "people": null,
+    "sensitive": false,
+    "status": "confirmed"
+   },
+   "breach:a3a69959-0c22-4b0d-886a-d0d144164909": {
+    "date": "2026-12-18",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "I.AM.GIA (fashion label, Yotpo third-party breach)",
+    "people": null,
+    "sensitive": false,
+    "status": "confirmed"
+   },
+   "breach:a9b9ebad-40a9-462d-8f13-384d888b8677": {
+    "date": "2026-12-22",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "State Trustees Victoria",
+    "people": null,
+    "sensitive": true,
+    "status": "confirmed"
+   },
+   "breach:aec95d69-0816-463b-81ef-0c1b41f03ddf": {
+    "date": "2026-12-17",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Aje (fashion label, Yotpo third-party breach)",
+    "people": null,
+    "sensitive": false,
+    "status": "confirmed"
+   },
+   "breach:be47853c-d4d4-4e7e-bfeb-2f95af14d1d0": {
+    "date": "2026-12-21",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Rolex Australia (customer data exported via Rolex SA systems)",
+    "people": null,
+    "sensitive": false,
+    "status": "confirmed"
+   },
+   "breach:c0ea59ed-f86b-4b4a-a732-3ba1fbd30340": {
+    "date": "2026-12-20",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "ALEXANDRA Australia (fashion retailer, Yotpo third-party breach)",
+    "people": null,
+    "sensitive": false,
+    "status": "confirmed"
+   },
+   "breach:c19b5dde-53a8-4f83-a758-53b3c0b423ec": {
+    "date": "2026-12-17",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Australian Services Union (ASU)",
+    "people": null,
+    "sensitive": false,
+    "status": "investigating"
+   },
+   "breach:c4043b43-1ba9-4de5-9935-ce7928fb0ded": {
+    "date": "2026-12-18",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Strandbags (bag and luggage retailer, Yotpo third-party breach)",
+    "people": null,
+    "sensitive": false,
+    "status": "confirmed"
+   },
+   "breach:c8689b7b-b567-49a0-9b7b-358666291566": {
+    "date": "2026-12-18",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Nimble (short-term lender)",
+    "people": null,
+    "sensitive": true,
+    "status": "confirmed"
+   },
+   "breach:cb6f1ffa-3fd7-40a7-b19a-cab45775c78f": {
+    "date": "2026-12-22",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "ACT Courts and Tribunal (Epiq transcription provider breach)",
+    "people": null,
+    "sensitive": false,
+    "status": "investigating"
+   },
+   "breach:cfcaa16d-5229-4937-ad6c-23ea540cb546": {
+    "date": "2026-12-21",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Dicker Data (IT distributor, partners' Microsoft tenancies)",
+    "people": null,
+    "sensitive": false,
+    "status": "confirmed"
+   },
+   "breach:dc67c085-c848-4496-aaef-f6cce9ae3697": {
+    "date": "2026-12-18",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Tiger Mist (fashion retailer, Yotpo third-party breach)",
+    "people": null,
+    "sensitive": false,
+    "status": "confirmed"
+   },
+   "breach:dcc49cad-5059-47fe-a60c-ef14c181a2c0": {
+    "date": "2026-12-18",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Beacon Lighting (Yotpo third-party breach)",
+    "people": null,
+    "sensitive": false,
+    "status": "confirmed"
+   },
+   "breach:e0afd79b-dd94-477c-abb4-bccd64894103": {
+    "date": "2026-12-19",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Minimax (homewares retailer, Yotpo third-party breach)",
+    "people": null,
+    "sensitive": false,
+    "status": "confirmed"
+   },
+   "breach:e21745a2-cc66-4b6d-8fc6-787c16297a57": {
+    "date": "2026-12-19",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Kmart (Yotpo third-party breach)",
+    "people": null,
+    "sensitive": false,
+    "status": "confirmed"
+   },
+   "breach:ea6d107a-ca61-4f38-ad5c-d1efc407759f": {
+    "date": "2026-12-18",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Early Settler (furniture and homewares, Yotpo third-party breach)",
+    "people": null,
+    "sensitive": false,
+    "status": "confirmed"
+   },
+   "breach:f35008d6-c6e3-4952-9e9a-856929e27c2f": {
+    "date": "2026-12-22",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "JB Hi-Fi (Bazaarvoice third-party breach)",
+    "people": null,
+    "sensitive": false,
+    "status": "confirmed"
+   },
+   "breach:ffd15c49-9bea-4445-a12c-5625155003b9": {
+    "date": "2026-12-21",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "IKEA Australia (Yotpo third-party breach)",
+    "people": null,
+    "sensitive": false,
+    "status": "confirmed"
+   },
+   "media:no-company-is-immune": {
+    "date": "2026-12-19",
+    "link": "https://ironsights.com.au/media/no-company-is-immune?utm_source=rss&utm_medium=feed",
+    "org": "Media statement: No company is immune",
+    "people": null,
+    "sensitive": false,
+    "status": ""
+   }
+  }
+ },
  "failures": {},
  "seen": {
   "au_breaches:_seeded": "2026-12-14",
