@@ -340,21 +340,37 @@
   "fortinet:FG-IR-26-296": "2026-12-14",
   "fortinet:FG-IR-26-297": "2026-12-21",
   "fortinet:_seeded": "2026-12-14",
+  "kev:CVE-2022-0342": "2026-12-23",
+  "kev:CVE-2022-26771": "2026-12-23",
+  "kev:CVE-2022-32793": "2026-12-23",
   "kev:CVE-2023-25914": "2026-12-14",
   "kev:CVE-2023-25915": "2026-12-14",
+  "kev:CVE-2023-45648": "2026-12-23",
   "kev:CVE-2024-10441": "2026-12-14",
+  "kev:CVE-2024-25608": "2026-12-23",
+  "kev:CVE-2024-3157": "2026-12-23",
+  "kev:CVE-2024-37152": "2026-12-23",
+  "kev:CVE-2024-38474": "2026-12-23",
+  "kev:CVE-2025-29927": "2026-12-23",
+  "kev:CVE-2025-4123": "2026-12-23",
   "kev:CVE-2025-41450": "2026-12-14",
   "kev:CVE-2025-42884": "2026-12-14",
+  "kev:CVE-2025-4388": "2026-12-23",
+  "kev:CVE-2025-4576": "2026-12-23",
+  "kev:CVE-2025-46337": "2026-12-23",
+  "kev:CVE-2025-54249": "2026-12-23",
   "kev:CVE-2026-0342": "2026-12-14",
   "kev:CVE-2026-103406": "2026-12-14",
   "kev:CVE-2026-105519": "2026-12-14",
   "kev:CVE-2026-115731": "2026-12-14",
+  "kev:CVE-2026-120017": "2026-12-23",
   "kev:CVE-2026-120705": "2026-12-14",
   "kev:CVE-2026-123890": "2026-12-14",
   "kev:CVE-2026-123903": "2026-12-22",
   "kev:CVE-2026-125160": "2026-12-14",
   "kev:CVE-2026-129243": "2026-12-14",
   "kev:CVE-2026-129448": "2026-12-14",
+  "kev:CVE-2026-131524": "2026-12-23",
   "kev:CVE-2026-131530": "2026-12-14",
   "kev:CVE-2026-131914": "2026-12-14",
   "kev:CVE-2026-132165": "2026-12-14",
@@ -372,18 +388,24 @@
   "kev:CVE-2026-139934": "2026-12-14",
   "kev:CVE-2026-140097": "2026-12-14",
   "kev:CVE-2026-142119": "2026-12-22",
+  "kev:CVE-2026-142383": "2026-12-23",
   "kev:CVE-2026-142748": "2026-12-14",
   "kev:CVE-2026-144435": "2026-12-14",
   "kev:CVE-2026-145693": "2026-12-14",
+  "kev:CVE-2026-145705": "2026-12-23",
   "kev:CVE-2026-145717": "2026-12-14",
   "kev:CVE-2026-147577": "2026-12-14",
   "kev:CVE-2026-23871": "2026-12-14",
   "kev:CVE-2026-40217": "2026-12-14",
+  "kev:CVE-2026-41225": "2026-12-23",
   "kev:CVE-2026-52910": "2026-12-14",
+  "kev:CVE-2026-58072": "2026-12-23",
+  "kev:CVE-2026-58073": "2026-12-23",
   "kev:CVE-2026-61500": "2026-12-14",
   "kev:CVE-2026-76466": "2026-12-14",
   "kev:CVE-2026-80325": "2026-12-14",
   "kev:CVE-2026-80326": "2026-12-14",
+  "kev:CVE-2026-86934": "2026-12-23",
   "kev:CVE-2026-87887": "2026-12-14",
   "kev:CVE-2026-90436": "2026-12-14",
   "kev:CVE-2026-90817": "2026-12-14",
@@ -446,7 +468,7 @@
   "unit42:https://unit42.paloaltonetworks.com/?p=191375": "2026-12-22"
  },
  "supplier_summary": {
-  "au_breaches": "2026-12-22"
+  "au_breaches": "2026-12-23"
  },
  "suppliers": {
   "bazaarvoice": {
@@ -462,83 +484,7 @@
    "last": "2026-12-23",
    "name": "Yotpo",
    "orgs": 21,
-   "pending": [
-    {
-     "affected": "Not disclosed",
-     "org": "Dr. Dough Donuts",
-     "status": "confirmed"
-    },
-    {
-     "affected": "Not disclosed",
-     "org": "Archies Footwear",
-     "status": "confirmed"
-    },
-    {
-     "affected": "Not disclosed",
-     "org": "ALEXANDRA Australia (fashion retailer)",
-     "status": "confirmed"
-    },
-    {
-     "affected": "Not disclosed",
-     "org": "IKEA Australia",
-     "status": "confirmed"
-    },
-    {
-     "affected": "Not disclosed",
-     "org": "Orange Sherbet (online boutique)",
-     "status": "confirmed"
-    },
-    {
-     "affected": "Not disclosed",
-     "org": "Supplement Mart",
-     "status": "confirmed"
-    },
-    {
-     "affected": "Not disclosed",
-     "org": "Loop Australia (earplugs brand)",
-     "status": "confirmed"
-    },
-    {
-     "affected": "Not disclosed",
-     "org": "Industrie (menswear retailer)",
-     "status": "confirmed"
-    },
-    {
-     "affected": "Not disclosed",
-     "org": "endota (day spa and skincare brand)",
-     "status": "confirmed"
-    },
-    {
-     "affected": "Not disclosed",
-     "org": "I.AM.GIA (fashion label)",
-     "status": "confirmed"
-    },
-    {
-     "affected": "Not disclosed",
-     "org": "Tiger Mist (fashion retailer)",
-     "status": "confirmed"
-    },
-    {
-     "affected": "Not disclosed",
-     "org": "Beacon Lighting",
-     "status": "confirmed"
-    },
-    {
-     "affected": "Not disclosed",
-     "org": "Tommee Tippee Australia (baby products)",
-     "status": "confirmed"
-    },
-    {
-     "affected": "Not disclosed",
-     "org": "Minimax (homewares retailer)",
-     "status": "confirmed"
-    },
-    {
-     "affected": "Not disclosed",
-     "org": "GUESS Australia",
-     "status": "confirmed"
-    }
-   ],
+   "pending": [],
    "source": "au_breaches"
   }
  }
