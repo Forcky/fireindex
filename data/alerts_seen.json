@@ -1,6 +1,6 @@
 {
  "failures": {
-  "f5_labs": 11
+  "f5_labs": 12
  },
  "seen": {
   "au_breaches:_seeded": "2026-12-14",
@@ -35,6 +35,8 @@
   "au_breaches:breach:297c3176-57a8-4d7f-b174-ec5be42729aa": "2026-12-13",
   "au_breaches:breach:298f9984-2b5d-4413-8a62-660e91d1b8d2": "2026-12-16",
   "au_breaches:breach:323f69c2-a559-444a-8fe1-dd144897da6e": "2026-12-20",
+  "au_breaches:breach:3291291d-5a2c-46f3-8b56-870a15235641": "2026-12-23",
+  "au_breaches:breach:339daeac-584e-49b4-b844-78bd381482b0": "2026-12-23",
   "au_breaches:breach:33d2cffe-b07f-4be8-b7d2-036f9f00e51c": "2026-12-19",
   "au_breaches:breach:3488cd7f-6289-44b4-b549-fd750684766e": "2026-12-12",
   "au_breaches:breach:361118ba-e273-4375-9cd6-ff6ce793b6f3": "2026-12-16",
@@ -47,6 +49,7 @@
   "au_breaches:breach:39678b93-569b-4820-82e8-7eeba51e9302": "2026-12-18",
   "au_breaches:breach:3b60cf3f-f8a4-4f09-834d-6a596023bb77": "2026-12-18",
   "au_breaches:breach:3ee508b7-b67b-4d64-b215-eb56590539aa": "2026-12-22",
+  "au_breaches:breach:4073cf9d-c2fd-4bac-8539-27f5e322d7c8": "2026-12-23",
   "au_breaches:breach:46fd1412-967c-48c9-8607-f21d779f74b6": "2026-12-12",
   "au_breaches:breach:4728bdc5-bea0-4953-999c-aaf93c6c48ed": "2026-12-12",
   "au_breaches:breach:47e7ac97-f8ea-4156-82a0-e83eb65d063d": "2026-12-18",
@@ -96,7 +99,9 @@
   "au_breaches:breach:7ca013a8-ba46-4b27-9ba9-067f7315ef84": "2026-12-16",
   "au_breaches:breach:7f3fdb05-1528-4d70-9baa-cb65ac765a2b": "2026-12-15",
   "au_breaches:breach:80eb461f-9075-42c7-aa25-4365c0e4d587": "2026-12-12",
+  "au_breaches:breach:82defdc6-ddd4-4b81-adc1-4c148ebca88f": "2026-12-23",
   "au_breaches:breach:83a0bf44-42a7-40aa-9b00-fe2f3e25e6d2": "2026-12-12",
+  "au_breaches:breach:8a20aee2-8c75-4f7c-841c-3e018f05818b": "2026-12-23",
   "au_breaches:breach:8c6a85ca-7c65-47e7-95b7-15f8401ab199": "2026-12-19",
   "au_breaches:breach:8c7e5857-7791-4ce9-b975-bef37e575530": "2026-12-12",
   "au_breaches:breach:8d688edb-65a1-487b-b252-393e8a40764e": "2026-12-18",
@@ -108,6 +113,7 @@
   "au_breaches:breach:95761ded-711d-4166-9fd5-357895e63a73": "2026-12-22",
   "au_breaches:breach:96665eff-ec3e-428a-934f-02fc8ce27d21": "2026-12-18",
   "au_breaches:breach:9815e576-9fc1-4c1d-8594-e238f6673a89": "2026-12-22",
+  "au_breaches:breach:9873b188-67fe-412a-b6b3-1d0a447bd304": "2026-12-23",
   "au_breaches:breach:9a649da5-3a07-4bf3-8dc6-9ddd465eff08": "2026-12-22",
   "au_breaches:breach:9ba98f86-1c5f-4151-9956-63f2b798e313": "2026-12-12",
   "au_breaches:breach:9c30eb75-bd9f-40db-bb10-3e8863a24d44": "2026-12-22",
@@ -121,6 +127,8 @@
   "au_breaches:breach:a6b94789-d13b-4e24-9c88-3f14c58dc5e6": "2026-12-12",
   "au_breaches:breach:a7b6482a-6b27-4c8a-bea3-1ed3a7d376df": "2026-12-12",
   "au_breaches:breach:a7f55834-b51f-48df-a41c-2eea4a357d9a": "2026-12-12",
+  "au_breaches:breach:a9b9ebad-40a9-462d-8f13-384d888b8677": "2026-12-23",
+  "au_breaches:breach:aec95d69-0816-463b-81ef-0c1b41f03ddf": "2026-12-23",
   "au_breaches:breach:b030d266-20c0-46b8-8133-371e5f77f0b8": "2026-12-17",
   "au_breaches:breach:b0ea3150-bd3c-4e55-91c0-372cc5c54fd0": "2026-12-12",
   "au_breaches:breach:b4f5dfe3-2f3a-4d4a-a31d-136f60bc12e1": "2026-12-15",
@@ -138,6 +146,7 @@
   "au_breaches:breach:c9d938d9-fb81-4713-97fb-4ad8c4b383cb": "2026-12-19",
   "au_breaches:breach:cb3c6db9-3e56-48e0-b1a3-c87a7a2cf6aa": "2026-12-17",
   "au_breaches:breach:cb52cd05-582a-4cb4-8eea-72351c4c4f94": "2026-12-22",
+  "au_breaches:breach:cb6f1ffa-3fd7-40a7-b19a-cab45775c78f": "2026-12-23",
   "au_breaches:breach:cb9ce288-2eaf-40bd-ad4e-0f3d95b4ceb5": "2026-12-17",
   "au_breaches:breach:cefbffaa-f791-445c-a4e1-1fa85aeba7ea": "2026-12-17",
   "au_breaches:breach:cf0a57e1-406d-4e0f-8a52-5006563e34f0": "2026-12-13",
@@ -486,8 +495,29 @@
    "first": "2026-12-19",
    "last": "2026-12-23",
    "name": "Yotpo",
-   "orgs": 21,
-   "pending": [],
+   "orgs": 25,
+   "pending": [
+    {
+     "affected": "Not disclosed",
+     "org": "Independence Australia (health products retailer)",
+     "status": "confirmed"
+    },
+    {
+     "affected": "Not disclosed",
+     "org": "Mingle (seasoning brand)",
+     "status": "confirmed"
+    },
+    {
+     "affected": "Not disclosed",
+     "org": "Aje (fashion label)",
+     "status": "confirmed"
+    },
+    {
+     "affected": "Not disclosed",
+     "org": "Maggie Beer Holdings (Maggie Beer, The Hamper Emporium and Gifts Australia)",
+     "status": "confirmed"
+    }
+   ],
    "source": "au_breaches"
   }
  }
