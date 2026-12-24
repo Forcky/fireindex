@@ -516,7 +516,9 @@
    }
   }
  },
- "failures": {},
+ "failures": {
+  "f5": 1
+ },
  "seen": {
   "au_breaches:_seeded": "2026-12-14",
   "au_breaches:breach:00e8b113-5301-4f0a-abe8-29b2d242f81c": "2026-12-12",
