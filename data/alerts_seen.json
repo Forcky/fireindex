@@ -1004,7 +1004,7 @@
   "unit42:https://unit42.paloaltonetworks.com/?p=192679": "2026-12-23"
  },
  "supplier_summary": {
-  "au_breaches": "2026-12-23"
+  "au_breaches": "2026-12-24"
  },
  "suppliers": {
   "bazaarvoice": {
@@ -1020,28 +1020,7 @@
    "last": "2026-12-23",
    "name": "Yotpo",
    "orgs": 25,
-   "pending": [
-    {
-     "affected": "Not disclosed",
-     "org": "Independence Australia (health products retailer)",
-     "status": "confirmed"
-    },
-    {
-     "affected": "Not disclosed",
-     "org": "Mingle (seasoning brand)",
-     "status": "confirmed"
-    },
-    {
-     "affected": "Not disclosed",
-     "org": "Aje (fashion label)",
-     "status": "confirmed"
-    },
-    {
-     "affected": "Not disclosed",
-     "org": "Maggie Beer Holdings (Maggie Beer, The Hamper Emporium and Gifts Australia)",
-     "status": "confirmed"
-    }
-   ],
+   "pending": [],
    "source": "au_breaches"
   }
  }
