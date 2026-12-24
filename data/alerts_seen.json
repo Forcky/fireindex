@@ -50,6 +50,14 @@
     "sensitive": false,
     "status": "confirmed"
    },
+   "breach:12cd7651-5d2d-4613-b6f8-584f5d4cc7cb": {
+    "date": "2026-12-22",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Fantastic Furniture (Yotpo third-party breach)",
+    "people": null,
+    "sensitive": false,
+    "status": "confirmed"
+   },
    "breach:323f69c2-a559-444a-8fe1-dd144897da6e": {
     "date": "2026-12-19",
     "link": "https://ironsights.com.au/australian-data-breach-tracker",
@@ -226,6 +234,14 @@
     "sensitive": false,
     "status": "confirmed"
    },
+   "breach:7430406b-72f1-4e1b-89ac-5cb7be97fba7": {
+    "date": "2026-12-24",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Praemium (Powerwrap wealth platform, ASX: PPS)",
+    "people": null,
+    "sensitive": false,
+    "status": "confirmed"
+   },
    "breach:756f51d5-34e8-49e3-bab5-46c969530372": {
     "date": "2026-12-20",
     "link": "https://ironsights.com.au/australian-data-breach-tracker",
@@ -378,6 +394,14 @@
     "sensitive": false,
     "status": "confirmed"
    },
+   "breach:c0e3a1c2-2c46-43e2-b694-faf03ff3fd3c": {
+    "date": "2026-12-24",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Supr\u00e9 (fashion retailer)",
+    "people": null,
+    "sensitive": false,
+    "status": "confirmed"
+   },
    "breach:c0ea59ed-f86b-4b4a-a732-3ba1fbd30340": {
     "date": "2026-12-20",
     "link": "https://ironsights.com.au/australian-data-breach-tracker",
@@ -514,6 +538,7 @@
   "au_breaches:breach:11a0a8b1-87d4-4e63-ab84-8c93589c9bfb": "2026-12-22",
   "au_breaches:breach:1280f1c3-83fb-46db-972e-bf43ab15ffaa": "2026-12-22",
   "au_breaches:breach:12c72693-2245-4d5c-bf63-2f653a08bac5": "2026-12-13",
+  "au_breaches:breach:12cd7651-5d2d-4613-b6f8-584f5d4cc7cb": "2026-12-24",
   "au_breaches:breach:13995318-1e44-448e-b9ca-2226a6e63a9d": "2026-12-12",
   "au_breaches:breach:15e25581-0889-4c8a-9ba2-3c7083174396": "2026-12-20",
   "au_breaches:breach:172a0e03-90b0-4894-8bf7-ecdd60dbff69": "2026-12-16",
@@ -578,6 +603,7 @@
   "au_breaches:breach:6dcb9ed1-3742-4958-976d-0765371bb354": "2026-12-22",
   "au_breaches:breach:718df890-e3d6-495d-9f55-6de6e2125e43": "2026-12-18",
   "au_breaches:breach:7288c471-b4d1-4852-8d46-67e8ba802b6f": "2026-12-12",
+  "au_breaches:breach:7430406b-72f1-4e1b-89ac-5cb7be97fba7": "2026-12-24",
   "au_breaches:breach:75532c86-8533-4046-ab08-4962db478305": "2026-12-12",
   "au_breaches:breach:756f51d5-34e8-49e3-bab5-46c969530372": "2026-12-20",
   "au_breaches:breach:75b11de1-9b86-4fcd-970f-65220eb1df79": "2026-12-17",
@@ -626,6 +652,7 @@
   "au_breaches:breach:b62b2b05-22f3-4948-8756-e848375c0482": "2026-12-15",
   "au_breaches:breach:bb5c4d21-c349-4295-a9dc-30e9133e8d00": "2026-12-15",
   "au_breaches:breach:be47853c-d4d4-4e7e-bfeb-2f95af14d1d0": "2026-12-20",
+  "au_breaches:breach:c0e3a1c2-2c46-43e2-b694-faf03ff3fd3c": "2026-12-24",
   "au_breaches:breach:c0ea59ed-f86b-4b4a-a732-3ba1fbd30340": "2026-12-22",
   "au_breaches:breach:c19b5dde-53a8-4f83-a758-53b3c0b423ec": "2026-12-22",
   "au_breaches:breach:c2165289-b962-4f3a-bdb6-2885513535fb": "2026-12-17",
@@ -1017,10 +1044,16 @@
   },
   "yotpo": {
    "first": "2026-12-19",
-   "last": "2026-12-23",
+   "last": "2026-12-24",
    "name": "Yotpo",
-   "orgs": 25,
-   "pending": [],
+   "orgs": 26,
+   "pending": [
+    {
+     "affected": "",
+     "org": "Fantastic Furniture",
+     "status": "confirmed"
+    }
+   ],
    "source": "au_breaches"
   }
  }
