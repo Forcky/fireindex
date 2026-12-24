@@ -386,6 +386,14 @@
     "sensitive": false,
     "status": "confirmed"
    },
+   "breach:b917a1e2-073a-4163-9a60-b001eeb7400e": {
+    "date": "2026-12-22",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "MiClub (golf club management software provider)",
+    "people": null,
+    "sensitive": false,
+    "status": "confirmed"
+   },
    "breach:be47853c-d4d4-4e7e-bfeb-2f95af14d1d0": {
     "date": "2026-12-21",
     "link": "https://ironsights.com.au/australian-data-breach-tracker",
@@ -441,6 +449,14 @@
     "people": null,
     "sensitive": false,
     "status": "investigating"
+   },
+   "breach:cdd37b76-84f6-43e0-8e06-d7a4453fe3ed": {
+    "date": "2026-12-24",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Canberra Health Services (Everlight Radiology third-party breach)",
+    "people": null,
+    "sensitive": true,
+    "status": "confirmed"
    },
    "breach:cfcaa16d-5229-4937-ad6c-23ea540cb546": {
     "date": "2026-12-21",
@@ -1818,6 +1834,7 @@
   "au_breaches:breach:b0ea3150-bd3c-4e55-91c0-372cc5c54fd0": "2026-12-12",
   "au_breaches:breach:b4f5dfe3-2f3a-4d4a-a31d-136f60bc12e1": "2026-12-15",
   "au_breaches:breach:b62b2b05-22f3-4948-8756-e848375c0482": "2026-12-15",
+  "au_breaches:breach:b917a1e2-073a-4163-9a60-b001eeb7400e": "2026-12-24",
   "au_breaches:breach:bb5c4d21-c349-4295-a9dc-30e9133e8d00": "2026-12-15",
   "au_breaches:breach:be47853c-d4d4-4e7e-bfeb-2f95af14d1d0": "2026-12-20",
   "au_breaches:breach:c0e3a1c2-2c46-43e2-b694-faf03ff3fd3c": "2026-12-24",
@@ -1834,6 +1851,7 @@
   "au_breaches:breach:cb52cd05-582a-4cb4-8eea-72351c4c4f94": "2026-12-22",
   "au_breaches:breach:cb6f1ffa-3fd7-40a7-b19a-cab45775c78f": "2026-12-23",
   "au_breaches:breach:cb9ce288-2eaf-40bd-ad4e-0f3d95b4ceb5": "2026-12-17",
+  "au_breaches:breach:cdd37b76-84f6-43e0-8e06-d7a4453fe3ed": "2026-12-24",
   "au_breaches:breach:cefbffaa-f791-445c-a4e1-1fa85aeba7ea": "2026-12-17",
   "au_breaches:breach:cf0a57e1-406d-4e0f-8a52-5006563e34f0": "2026-12-13",
   "au_breaches:breach:cfcaa16d-5229-4937-ad6c-23ea540cb546": "2026-12-21",
@@ -2207,6 +2225,14 @@
    "last": "2026-12-22",
    "name": "Bazaarvoice",
    "orgs": 2,
+   "pending": [],
+   "source": "au_breaches"
+  },
+  "everlight radiology": {
+   "first": "2026-12-25",
+   "last": "2026-12-25",
+   "name": "Everlight Radiology",
+   "orgs": 1,
    "pending": [],
    "source": "au_breaches"
   },
