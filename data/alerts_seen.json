@@ -34,6 +34,14 @@
     "sensitive": false,
     "status": "confirmed"
    },
+   "breach:103e8716-d711-4a02-bc2a-0b0fc85adfac": {
+    "date": "2026-12-23",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Queensland Health (IAG infrastructure advisory service, third-party breach)",
+    "people": 20,
+    "sensitive": false,
+    "status": "confirmed"
+   },
    "breach:11a0a8b1-87d4-4e63-ab84-8c93589c9bfb": {
     "date": "2026-12-17",
     "link": "https://ironsights.com.au/australian-data-breach-tracker",
@@ -1812,6 +1820,7 @@
   "au_breaches:breach:0ea6cfed-d373-4e81-b436-c73140e8f525": "2026-12-12",
   "au_breaches:breach:0f056b96-8d14-4eaa-b372-5110ddd58fbc": "2026-12-22",
   "au_breaches:breach:0fec63c3-97ef-4191-b0cd-7e772559c4fa": "2026-12-12",
+  "au_breaches:breach:103e8716-d711-4a02-bc2a-0b0fc85adfac": "2026-12-25",
   "au_breaches:breach:1059ad79-d31b-4f95-87e1-4884acd22cfd": "2026-12-12",
   "au_breaches:breach:1061e1cf-d49c-49ec-bae5-46e06f8ab544": "2026-12-18",
   "au_breaches:breach:1151a089-c737-415c-b444-54551307da06": "2026-12-12",
@@ -2342,6 +2351,14 @@
    "last": "2026-12-25",
    "name": "Everlight Radiology",
    "orgs": 2,
+   "pending": [],
+   "source": "au_breaches"
+  },
+  "iag": {
+   "first": "2026-12-26",
+   "last": "2026-12-26",
+   "name": "IAG",
+   "orgs": 1,
    "pending": [],
    "source": "au_breaches"
   },
