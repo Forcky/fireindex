@@ -2316,7 +2316,7 @@
   "unit42:https://unit42.paloaltonetworks.com/?p=192679": "2026-12-23"
  },
  "supplier_summary": {
-  "au_breaches": "2026-12-24"
+  "au_breaches": "2026-12-25"
  },
  "suppliers": {
   "bazaarvoice": {
@@ -2332,13 +2332,7 @@
    "last": "2026-12-25",
    "name": "Everlight Radiology",
    "orgs": 2,
-   "pending": [
-    {
-     "affected": "15 patients",
-     "org": "Queensland Health",
-     "status": "confirmed"
-    }
-   ],
+   "pending": [],
    "source": "au_breaches"
   },
   "triple whale": {
@@ -2354,13 +2348,7 @@
    "last": "2026-12-24",
    "name": "Yotpo",
    "orgs": 26,
-   "pending": [
-    {
-     "affected": "",
-     "org": "Fantastic Furniture",
-     "status": "confirmed"
-    }
-   ],
+   "pending": [],
    "source": "au_breaches"
   }
  }
