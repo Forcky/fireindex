@@ -58,6 +58,22 @@
     "sensitive": false,
     "status": "confirmed"
    },
+   "breach:1f8a755e-c471-47c0-9c54-2af7cae10d43": {
+    "date": "2026-12-24",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "IPC Health (Melbourne community health provider)",
+    "people": null,
+    "sensitive": false,
+    "status": "confirmed"
+   },
+   "breach:2a7b561d-4373-4227-adf8-129a014393be": {
+    "date": "2026-12-23",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Nous Group (management consultancy)",
+    "people": null,
+    "sensitive": false,
+    "status": "investigating"
+   },
    "breach:323f69c2-a559-444a-8fe1-dd144897da6e": {
     "date": "2026-12-19",
     "link": "https://ironsights.com.au/australian-data-breach-tracker",
@@ -96,6 +112,14 @@
     "org": "Pablo & Rusty's (Sydney coffee roaster, Yotpo third-party breach)",
     "people": null,
     "sensitive": false,
+    "status": "confirmed"
+   },
+   "breach:37c80466-1f59-4778-98ef-fc2655159103": {
+    "date": "2026-12-23",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Queensland Health (Everlight Radiology third-party breach)",
+    "people": 15,
+    "sensitive": true,
     "status": "confirmed"
    },
    "breach:37ddb5b5-678d-455f-bba1-5fde122e235a": {
@@ -154,6 +178,14 @@
     "sensitive": false,
     "status": "confirmed"
    },
+   "breach:54342a8c-c94d-4ac8-bf8a-a724ea801faf": {
+    "date": "2026-12-24",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Entertainment Rewards (Entertainment membership program)",
+    "people": null,
+    "sensitive": true,
+    "status": "confirmed"
+   },
    "breach:54892472-3145-4808-8fe8-a2ecf68f108a": {
     "date": "2026-12-21",
     "link": "https://ironsights.com.au/australian-data-breach-tracker",
@@ -167,6 +199,14 @@
     "link": "https://ironsights.com.au/australian-data-breach-tracker",
     "org": "4WD Supacentre (Yotpo third-party breach, separate from its 9 Dec incident)",
     "people": null,
+    "sensitive": false,
+    "status": "confirmed"
+   },
+   "breach:5eaf6655-5ad8-457e-b90b-97b5a60ac1d9": {
+    "date": "2026-12-22",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "University of Queensland",
+    "people": 14861,
     "sensitive": false,
     "status": "confirmed"
    },
@@ -242,6 +282,14 @@
     "sensitive": false,
     "status": "confirmed"
    },
+   "breach:75555926-fce1-4d8d-8ff6-7f9689fe884f": {
+    "date": "2026-12-24",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Papinelle (sleepwear retailer, Triple Whale third-party breach)",
+    "people": null,
+    "sensitive": false,
+    "status": "confirmed"
+   },
    "breach:756f51d5-34e8-49e3-bab5-46c969530372": {
     "date": "2026-12-20",
     "link": "https://ironsights.com.au/australian-data-breach-tracker",
@@ -262,6 +310,14 @@
     "date": "2026-12-18",
     "link": "https://ironsights.com.au/australian-data-breach-tracker",
     "org": "Archies Footwear (Yotpo third-party breach)",
+    "people": null,
+    "sensitive": false,
+    "status": "confirmed"
+   },
+   "breach:82213efe-ba02-498d-8eb8-11dbe433a74f": {
+    "date": "2026-12-21",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "integratedliving Australia (home and aged care provider)",
     "people": null,
     "sensitive": false,
     "status": "confirmed"
@@ -378,6 +434,14 @@
     "sensitive": true,
     "status": "confirmed"
    },
+   "breach:ae61a7c0-19f9-429b-9646-df4ec04aeebd": {
+    "date": "2026-12-24",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Melbourne Dental Clinic (University of Melbourne subsidiary)",
+    "people": null,
+    "sensitive": false,
+    "status": "confirmed"
+   },
    "breach:aec95d69-0816-463b-81ef-0c1b41f03ddf": {
     "date": "2026-12-17",
     "link": "https://ironsights.com.au/australian-data-breach-tracker",
@@ -406,7 +470,7 @@
     "date": "2026-12-24",
     "link": "https://ironsights.com.au/australian-data-breach-tracker",
     "org": "Supr\u00e9 (fashion retailer)",
-    "people": null,
+    "people": 32462,
     "sensitive": false,
     "status": "confirmed"
    },
@@ -482,6 +546,14 @@
     "sensitive": false,
     "status": "confirmed"
    },
+   "breach:ddb586b2-1a33-475f-afa2-4112e623b88d": {
+    "date": "2026-12-23",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Queensland Health (Learning On-Line staff training platform)",
+    "people": 29267,
+    "sensitive": true,
+    "status": "confirmed"
+   },
    "breach:e0afd79b-dd94-477c-abb4-bccd64894103": {
     "date": "2026-12-19",
     "link": "https://ironsights.com.au/australian-data-breach-tracker",
@@ -496,6 +568,22 @@
     "org": "Kmart (Yotpo third-party breach)",
     "people": null,
     "sensitive": false,
+    "status": "confirmed"
+   },
+   "breach:e4354eb3-8f7c-428e-be12-d852032ede02": {
+    "date": "2026-12-23",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Priceline Pharmacy (Wesfarmers Health, Pulse Rewards)",
+    "people": null,
+    "sensitive": true,
+    "status": "confirmed"
+   },
+   "breach:e9f7f15c-2258-4a5d-b628-9a140fd0d3bb": {
+    "date": "2026-12-23",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "MatchWorks (employment services provider, genU)",
+    "people": 25000,
+    "sensitive": true,
     "status": "confirmed"
    },
    "breach:ea6d107a-ca61-4f38-ad5c-d1efc407759f": {
@@ -1729,11 +1817,13 @@
   "au_breaches:breach:1c4ac7fc-3cd4-405c-907b-4f814da3fa2c": "2026-12-12",
   "au_breaches:breach:1d854c22-92fd-40fd-a084-7aa2ff2864c0": "2026-12-17",
   "au_breaches:breach:1e5c9920-52eb-4962-ba40-d285debbe53a": "2026-12-12",
+  "au_breaches:breach:1f8a755e-c471-47c0-9c54-2af7cae10d43": "2026-12-25",
   "au_breaches:breach:20e84e94-0558-4632-b3d6-1733517ffda7": "2026-12-12",
   "au_breaches:breach:21888f26-aced-48e7-9740-7e3e6b48cf89": "2026-12-12",
   "au_breaches:breach:229adcd6-38bd-4e52-8dca-9fc2f5b9e13b": "2026-12-12",
   "au_breaches:breach:297c3176-57a8-4d7f-b174-ec5be42729aa": "2026-12-13",
   "au_breaches:breach:298f9984-2b5d-4413-8a62-660e91d1b8d2": "2026-12-16",
+  "au_breaches:breach:2a7b561d-4373-4227-adf8-129a014393be": "2026-12-25",
   "au_breaches:breach:323f69c2-a559-444a-8fe1-dd144897da6e": "2026-12-20",
   "au_breaches:breach:3291291d-5a2c-46f3-8b56-870a15235641": "2026-12-23",
   "au_breaches:breach:339daeac-584e-49b4-b844-78bd381482b0": "2026-12-23",
@@ -1743,6 +1833,7 @@
   "au_breaches:breach:36380a52-c7de-4f20-8ffc-acdff97735aa": "2026-12-12",
   "au_breaches:breach:364dcf78-2e7d-4ba4-805c-c696e1b070a7": "2026-12-19",
   "au_breaches:breach:366215b8-8fd1-4190-a5fc-a62d63d4a594": "2026-12-17",
+  "au_breaches:breach:37c80466-1f59-4778-98ef-fc2655159103": "2026-12-25",
   "au_breaches:breach:37ddb5b5-678d-455f-bba1-5fde122e235a": "2026-12-17",
   "au_breaches:breach:3887e573-e9b3-42d7-ac96-4690646e5f34": "2026-12-12",
   "au_breaches:breach:38e72a3d-dc84-4e46-bf82-721d8f77dac8": "2026-12-12",
@@ -1759,6 +1850,7 @@
   "au_breaches:breach:527a1547-117e-4f09-94ac-13eff3be3f61": "2026-12-22",
   "au_breaches:breach:536fdcbd-ca7e-46ac-b2c2-43a4062639c2": "2026-12-12",
   "au_breaches:breach:538c98f1-ad5b-40a4-9b13-04a5238d273a": "2026-12-16",
+  "au_breaches:breach:54342a8c-c94d-4ac8-bf8a-a724ea801faf": "2026-12-25",
   "au_breaches:breach:54892472-3145-4808-8fe8-a2ecf68f108a": "2026-12-22",
   "au_breaches:breach:54e07dc9-7a5c-4265-b2ee-22283e9970bc": "2026-12-13",
   "au_breaches:breach:56f3de3f-481a-45cb-acd2-2f9318b708b0": "2026-12-18",
@@ -1769,6 +1861,7 @@
   "au_breaches:breach:5c21a06d-2e14-4313-abb1-59d2e33d8a31": "2026-12-12",
   "au_breaches:breach:5d8960c8-4160-46b0-aa2c-0407f5a4e65c": "2026-12-12",
   "au_breaches:breach:5e187c22-a67c-40fc-ac40-36c29b370a07": "2026-12-13",
+  "au_breaches:breach:5eaf6655-5ad8-457e-b90b-97b5a60ac1d9": "2026-12-25",
   "au_breaches:breach:62052595-b0c7-4b86-85a2-bd3a7d31bdd0": "2026-12-12",
   "au_breaches:breach:6308204f-eb28-4448-9178-813bf5ae7703": "2026-12-12",
   "au_breaches:breach:6432bbdc-a642-40d6-9a0d-7811fbbc930b": "2026-12-12",
@@ -1789,6 +1882,7 @@
   "au_breaches:breach:7288c471-b4d1-4852-8d46-67e8ba802b6f": "2026-12-12",
   "au_breaches:breach:7430406b-72f1-4e1b-89ac-5cb7be97fba7": "2026-12-24",
   "au_breaches:breach:75532c86-8533-4046-ab08-4962db478305": "2026-12-12",
+  "au_breaches:breach:75555926-fce1-4d8d-8ff6-7f9689fe884f": "2026-12-25",
   "au_breaches:breach:756f51d5-34e8-49e3-bab5-46c969530372": "2026-12-20",
   "au_breaches:breach:75b11de1-9b86-4fcd-970f-65220eb1df79": "2026-12-17",
   "au_breaches:breach:76ae13ab-c1af-4aea-b48c-fa5c225439e6": "2026-12-15",
@@ -1800,6 +1894,7 @@
   "au_breaches:breach:7ca013a8-ba46-4b27-9ba9-067f7315ef84": "2026-12-16",
   "au_breaches:breach:7f3fdb05-1528-4d70-9baa-cb65ac765a2b": "2026-12-15",
   "au_breaches:breach:80eb461f-9075-42c7-aa25-4365c0e4d587": "2026-12-12",
+  "au_breaches:breach:82213efe-ba02-498d-8eb8-11dbe433a74f": "2026-12-25",
   "au_breaches:breach:82defdc6-ddd4-4b81-adc1-4c148ebca88f": "2026-12-23",
   "au_breaches:breach:83a0bf44-42a7-40aa-9b00-fe2f3e25e6d2": "2026-12-12",
   "au_breaches:breach:8a20aee2-8c75-4f7c-841c-3e018f05818b": "2026-12-23",
@@ -1829,6 +1924,7 @@
   "au_breaches:breach:a7b6482a-6b27-4c8a-bea3-1ed3a7d376df": "2026-12-12",
   "au_breaches:breach:a7f55834-b51f-48df-a41c-2eea4a357d9a": "2026-12-12",
   "au_breaches:breach:a9b9ebad-40a9-462d-8f13-384d888b8677": "2026-12-23",
+  "au_breaches:breach:ae61a7c0-19f9-429b-9646-df4ec04aeebd": "2026-12-25",
   "au_breaches:breach:aec95d69-0816-463b-81ef-0c1b41f03ddf": "2026-12-23",
   "au_breaches:breach:b030d266-20c0-46b8-8133-371e5f77f0b8": "2026-12-17",
   "au_breaches:breach:b0ea3150-bd3c-4e55-91c0-372cc5c54fd0": "2026-12-12",
@@ -1858,12 +1954,15 @@
   "au_breaches:breach:d65e50cb-836d-41fc-a9b8-cb17b08cb375": "2026-12-12",
   "au_breaches:breach:dc67c085-c848-4496-aaef-f6cce9ae3697": "2026-12-22",
   "au_breaches:breach:dcc49cad-5059-47fe-a60c-ef14c181a2c0": "2026-12-22",
+  "au_breaches:breach:ddb586b2-1a33-475f-afa2-4112e623b88d": "2026-12-25",
   "au_breaches:breach:de6d9820-0609-4ff9-87f7-46474c2c9269": "2026-12-17",
   "au_breaches:breach:e0579b24-cd39-4bcf-a55c-275f302e41a3": "2026-12-17",
   "au_breaches:breach:e0afd79b-dd94-477c-abb4-bccd64894103": "2026-12-22",
   "au_breaches:breach:e1362b51-9ec3-4844-8db8-167f2c996a9a": "2026-12-12",
   "au_breaches:breach:e21745a2-cc66-4b6d-8fc6-787c16297a57": "2026-12-19",
+  "au_breaches:breach:e4354eb3-8f7c-428e-be12-d852032ede02": "2026-12-25",
   "au_breaches:breach:e7b3dc34-f5f0-4a8b-981b-fabc0d40d67e": "2026-12-17",
+  "au_breaches:breach:e9f7f15c-2258-4a5d-b628-9a140fd0d3bb": "2026-12-25",
   "au_breaches:breach:ea6d107a-ca61-4f38-ad5c-d1efc407759f": "2026-12-20",
   "au_breaches:breach:ea76e369-346f-46b9-9850-30494f19b48a": "2026-12-22",
   "au_breaches:breach:ebcf1076-f263-411d-9822-ec6479c7a30d": "2026-12-12",
@@ -2232,6 +2331,20 @@
    "first": "2026-12-25",
    "last": "2026-12-25",
    "name": "Everlight Radiology",
+   "orgs": 2,
+   "pending": [
+    {
+     "affected": "15 patients",
+     "org": "Queensland Health",
+     "status": "confirmed"
+    }
+   ],
+   "source": "au_breaches"
+  },
+  "triple whale": {
+   "first": "2026-12-25",
+   "last": "2026-12-25",
+   "name": "Triple Whale",
    "orgs": 1,
    "pending": [],
    "source": "au_breaches"
