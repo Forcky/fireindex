@@ -210,6 +210,14 @@
     "sensitive": false,
     "status": "confirmed"
    },
+   "breach:65397690-10cd-412c-a474-ea3db0483161": {
+    "date": "2026-12-25",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Electrolux Australia (Electrolux, Westinghouse, AEG, Beefeater and Unilux online stores)",
+    "people": null,
+    "sensitive": false,
+    "status": "investigating"
+   },
    "breach:67712611-adfc-4399-9eaa-231b2b794649": {
     "date": "2026-12-18",
     "link": "https://ironsights.com.au/australian-data-breach-tracker",
@@ -1866,6 +1874,7 @@
   "au_breaches:breach:6308204f-eb28-4448-9178-813bf5ae7703": "2026-12-12",
   "au_breaches:breach:6432bbdc-a642-40d6-9a0d-7811fbbc930b": "2026-12-12",
   "au_breaches:breach:64bcdc8c-fa35-4f13-8338-18bc7ec246ec": "2026-12-12",
+  "au_breaches:breach:65397690-10cd-412c-a474-ea3db0483161": "2026-12-25",
   "au_breaches:breach:67712611-adfc-4399-9eaa-231b2b794649": "2026-12-22",
   "au_breaches:breach:679f3152-9355-4fba-ae50-4814d199d8ac": "2026-12-13",
   "au_breaches:breach:686691f0-d026-4f78-957d-bf825d9a1d62": "2026-12-22",
