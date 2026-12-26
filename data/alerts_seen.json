@@ -202,6 +202,14 @@
     "sensitive": true,
     "status": "confirmed"
    },
+   "breach:558e7e8b-e326-40b9-8b07-a9ae75818134": {
+    "date": "2026-12-25",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "Officeworks (Fujifilm photo printing third-party breach)",
+    "people": null,
+    "sensitive": false,
+    "status": "confirmed"
+   },
    "breach:56f3de3f-481a-45cb-acd2-2f9318b708b0": {
     "date": "2026-12-17",
     "link": "https://ironsights.com.au/australian-data-breach-tracker",
@@ -530,6 +538,14 @@
     "sensitive": false,
     "status": "investigating"
    },
+   "breach:cd4d0002-140b-475d-9676-647f451d54ae": {
+    "date": "2026-12-24",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "HelloFresh (meal kit company, global breach)",
+    "people": null,
+    "sensitive": false,
+    "status": "confirmed"
+   },
    "breach:cdd37b76-84f6-43e0-8e06-d7a4453fe3ed": {
     "date": "2026-12-24",
     "link": "https://ironsights.com.au/australian-data-breach-tracker",
@@ -606,6 +622,14 @@
     "date": "2026-12-18",
     "link": "https://ironsights.com.au/australian-data-breach-tracker",
     "org": "Early Settler (furniture and homewares, Yotpo third-party breach)",
+    "people": null,
+    "sensitive": false,
+    "status": "confirmed"
+   },
+   "breach:eeb326af-0a1d-4b12-97c9-a5db69e19252": {
+    "date": "2026-12-23",
+    "link": "https://ironsights.com.au/australian-data-breach-tracker",
+    "org": "SW Accountants & Advisors (sw-au.com)",
     "people": null,
     "sensitive": false,
     "status": "confirmed"
@@ -1870,6 +1894,7 @@
   "au_breaches:breach:54342a8c-c94d-4ac8-bf8a-a724ea801faf": "2026-12-25",
   "au_breaches:breach:54892472-3145-4808-8fe8-a2ecf68f108a": "2026-12-22",
   "au_breaches:breach:54e07dc9-7a5c-4265-b2ee-22283e9970bc": "2026-12-13",
+  "au_breaches:breach:558e7e8b-e326-40b9-8b07-a9ae75818134": "2026-12-26",
   "au_breaches:breach:56f3de3f-481a-45cb-acd2-2f9318b708b0": "2026-12-18",
   "au_breaches:breach:58387e8f-2407-4f9f-b82e-6b591d6a8023": "2026-12-16",
   "au_breaches:breach:584b4801-866c-4eb5-8ccc-e8ebfabf4663": "2026-12-16",
@@ -1965,6 +1990,7 @@
   "au_breaches:breach:cb52cd05-582a-4cb4-8eea-72351c4c4f94": "2026-12-22",
   "au_breaches:breach:cb6f1ffa-3fd7-40a7-b19a-cab45775c78f": "2026-12-23",
   "au_breaches:breach:cb9ce288-2eaf-40bd-ad4e-0f3d95b4ceb5": "2026-12-17",
+  "au_breaches:breach:cd4d0002-140b-475d-9676-647f451d54ae": "2026-12-26",
   "au_breaches:breach:cdd37b76-84f6-43e0-8e06-d7a4453fe3ed": "2026-12-24",
   "au_breaches:breach:cefbffaa-f791-445c-a4e1-1fa85aeba7ea": "2026-12-17",
   "au_breaches:breach:cf0a57e1-406d-4e0f-8a52-5006563e34f0": "2026-12-13",
@@ -1985,6 +2011,7 @@
   "au_breaches:breach:ea76e369-346f-46b9-9850-30494f19b48a": "2026-12-22",
   "au_breaches:breach:ebcf1076-f263-411d-9822-ec6479c7a30d": "2026-12-12",
   "au_breaches:breach:ed29ebfb-bd3c-4180-8910-e25982be0908": "2026-12-12",
+  "au_breaches:breach:eeb326af-0a1d-4b12-97c9-a5db69e19252": "2026-12-26",
   "au_breaches:breach:eeb66162-dcdc-4b6f-90e7-4cf2644ee449": "2026-12-12",
   "au_breaches:breach:ef770bff-d72b-4ba2-930a-c54cecc06407": "2026-12-12",
   "au_breaches:breach:f01ade4d-d794-484c-ab35-86b513315603": "2026-12-17",
@@ -2351,6 +2378,14 @@
    "last": "2026-12-25",
    "name": "Everlight Radiology",
    "orgs": 2,
+   "pending": [],
+   "source": "au_breaches"
+  },
+  "fujifilm photo printing": {
+   "first": "2026-12-26",
+   "last": "2026-12-26",
+   "name": "Fujifilm photo printing",
+   "orgs": 1,
    "pending": [],
    "source": "au_breaches"
   },
